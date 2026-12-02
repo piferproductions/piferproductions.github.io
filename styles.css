@@ -100,9 +100,14 @@ body {
   min-width: 0;
 }
 
+.brand picture {
+  display: block;
+  min-width: 0;
+}
+
 .brand-logo {
   display: block;
-  width: min(9.75rem, 52vw);
+  width: min(10.75rem, 50vw);
   height: auto;
   filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.55));
 }
@@ -133,6 +138,8 @@ body {
 .hero-copy {
   max-width: 36rem;
 }
+
+.hero-copy picture:has(.hero-logo) { display: none; }
 
 .hero-logo {
   display: none;
@@ -299,7 +306,7 @@ footer {
 @media (min-width: 860px) {
   .page { padding-top: max(1.5rem, env(safe-area-inset-top)); }
 
-  .brand-logo { width: 14.5rem; }
+  .brand-logo { width: 15rem; }
 
   .locale-theme { display: inline; }
 
@@ -310,6 +317,7 @@ footer {
 
   .hero-copy { max-width: 38rem; }
 
+  .hero-copy picture:has(.hero-logo) { display: block; }
   .hero-logo { display: block; width: min(100%, 30rem); margin-bottom: 1.4rem; }
 
   h1 { font-size: clamp(3rem, 5vw, 4.5rem); }
