@@ -368,15 +368,14 @@ footer {
   .locale-theme { display: inline; }
 
   .hero {
-    min-height: calc(100svh - 6.5rem);
+    min-height: calc(100svh - 10.5rem);
     padding-top: 0;
-    padding-bottom: 2.5rem;
+    padding-bottom: 1rem;
   }
 
-  .hero-copy { max-width: 38rem; }
-
-  .hero-copy picture:has(.hero-logo) { display: block; }
-  .hero-logo { display: block; width: min(100%, 30rem); margin-bottom: 1.4rem; }
+  /* Keep the copy in the lower-left dark area, clear of the walleye's head.
+     The mid-page hero logo stays hidden so only the centered header mark shows. */
+  .hero-copy { max-width: 32rem; }
 
   h1 { font-size: clamp(3rem, 5vw, 4.5rem); }
 
@@ -398,16 +397,13 @@ footer {
         rgba(4, 9, 12, 0.48) 10%,
         rgba(4, 9, 12, 0.16) 20%,
         rgba(4, 9, 12, 0.04) 32%,
-        rgba(4, 9, 12, 0.08) 50%,
-        rgba(4, 9, 12, 0.36) 68%,
-        rgba(4, 9, 12, 0.72) 84%,
-        rgba(4, 9, 12, 0.92) 93%,
+        rgba(4, 9, 12, 0.10) 52%,
+        rgba(4, 9, 12, 0.42) 66%,
+        rgba(4, 9, 12, 0.78) 82%,
+        rgba(4, 9, 12, 0.94) 92%,
         #04090c 100%
       ),
-      linear-gradient(90deg, rgba(4, 9, 12, 0.28) 0%, rgba(4, 9, 12, 0.08) 36%, transparent 62%);
+      linear-gradient(90deg, rgba(4, 9, 12, 0.42) 0%, rgba(4, 9, 12, 0.16) 32%, transparent 58%);
   }
 }
 
-@media (min-width: 1100px) {
-  .hero-logo { width: min(100%, 34rem); }
-}
