@@ -52,7 +52,7 @@ body {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 68% 18%;
+  object-position: 50% 0%;
 }
 
 .scene::after {
@@ -225,88 +225,63 @@ h1 em {
   color: var(--ivory-dim);
 }
 
-/* Save card */
+/* Save — a quiet line, not a card */
 .save {
-  display: grid;
-  gap: 0.7rem;
-  margin: 0 0 1.5rem;
-  padding: 1.1rem 1.15rem 1.2rem;
-  border: 1px solid var(--line);
-  border-radius: 1rem;
-  background:
-    linear-gradient(180deg, rgba(18, 52, 62, 0.55), rgba(7, 20, 26, 0.72));
-  box-shadow:
-    inset 0 1px 0 rgba(243, 237, 217, 0.06),
-    0 16px 40px rgba(0, 0, 0, 0.28);
-  backdrop-filter: blur(10px);
+  margin: 0;
+  padding: 1.05rem 0 1.15rem;
 }
 
-.save h2 {
+.save__line {
   margin: 0;
-  font-family: var(--font-display);
-  font-optical-sizing: auto;
-  font-weight: 500;
-  font-size: 1.45rem;
-  letter-spacing: -0.02em;
-}
-
-.save__lead {
-  margin: 0;
+  max-width: 36rem;
   font-size: 0.95rem;
   font-weight: 300;
+  line-height: 1.55;
   color: var(--ivory-dim);
-}
-
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.7rem 1rem;
-  align-items: center;
+  text-wrap: pretty;
 }
 
 button.copy {
   appearance: none;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  min-height: 2.85rem;
-  padding: 0.6rem 1.15rem;
-  border: 1px solid rgba(224, 177, 58, 0.55);
-  border-radius: 999px;
-  background: var(--gold-soft);
+  display: inline;
+  margin: 0 0 0 0.15em;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
   color: var(--ivory);
-  font-family: var(--font-body);
-  font-size: 0.92rem;
-  font-weight: 500;
-  letter-spacing: 0.04em;
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: inherit;
+  text-decoration: underline;
+  text-decoration-color: rgba(243, 237, 217, 0.38);
+  text-underline-offset: 0.18em;
   cursor: pointer;
-  transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+  transition: color 0.15s ease, text-decoration-color 0.15s ease;
 }
 
 button.copy:hover,
 button.copy:focus-visible {
-  background: rgba(224, 177, 58, 0.26);
-  border-color: var(--gold);
+  color: var(--ivory);
+  text-decoration-color: var(--ivory);
+  background: none;
   outline: none;
 }
 
 button.copy:focus-visible {
-  box-shadow: 0 0 0 3px rgba(224, 177, 58, 0.35);
+  outline: 1px dotted rgba(243, 237, 217, 0.55);
+  outline-offset: 3px;
 }
 
-button.copy:active { transform: translateY(1px); }
+button.copy:active { transform: none; }
 
 button.copy.is-copied {
-  border-color: var(--olive);
-  background: rgba(125, 138, 78, 0.22);
-}
-
-.hint {
-  margin: 0;
-  font-size: 0.8rem;
-  line-height: 1.45;
+  border: 0;
+  background: none;
   color: var(--ivory-mute);
+  text-decoration-color: rgba(243, 237, 217, 0.22);
 }
 
 footer {
@@ -402,22 +377,10 @@ footer {
   }
 
   .save {
-    grid-template-columns: 1fr auto;
-    grid-template-areas:
-      "title action"
-      "lead  action"
-      "hint  action";
-    column-gap: 2.25rem;
-    row-gap: 0.45rem;
-    align-items: center;
-    padding: 1.4rem 1.6rem;
-    margin-bottom: 2rem;
+    padding: 1.25rem 0 1.4rem;
   }
 
-  .save h2 { grid-area: title; }
-  .save__lead { grid-area: lead; }
-  .save .actions { grid-area: action; align-self: center; }
-  .save .hint { grid-area: hint; margin: 0; max-width: 40rem; text-align: left; }
+  .save__line { max-width: 42rem; }
 
   .scene img { object-position: 58% 16%; }
 

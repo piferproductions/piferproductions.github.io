@@ -13,7 +13,8 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="icon" href="img/favicon-32.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <link rel="preload" as="image" href="img/walleye-shad-background.webp" type="image/webp">
+  <link rel="preload" as="image" href="img/walleye-shad-background-mobile.webp" type="image/webp" media="(max-width: 859px)">
+  <link rel="preload" as="image" href="img/walleye-shad-background.webp" type="image/webp" media="(min-width: 860px)">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Outfit:wght@300;400;500&display=swap">
@@ -22,6 +23,8 @@
 <body>
   <div class="scene" aria-hidden="true">
     <picture>
+      <source media="(max-width: 859px)" srcset="img/walleye-shad-background-mobile.webp" type="image/webp">
+      <source media="(max-width: 859px)" srcset="img/walleye-shad-background-mobile.jpg">
       <source srcset="img/walleye-shad-background.webp" type="image/webp">
       <img src="img/walleye-shad-background.jpg" width="1672" height="941" alt="" fetchpriority="high">
     </picture>
@@ -46,12 +49,7 @@
       </section>
 
       <section class="save" aria-labelledby="save-title">
-        <h2 id="save-title">Save this page</h2>
-        <p class="save__lead">You likely got here from a QR code on the gear. That code points to a lasting address on this site. Bookmark this page, or copy the link, and you’ll have the shop when it opens.</p>
-        <div class="actions">
-          <button class="copy" type="button" id="copy-link">Copy the lasting link</button>
-        </div>
-        <p class="hint">On a phone, you can also use Share → Add to Home Screen, or the bookmark star in your browser.</p>
+        <p id="save-title" class="save__line">Bookmark this page — new gear drops here first. <button class="copy" type="button" id="copy-link">Copy the link</button></p>
       </section>
 
       <section class="coming" aria-label="What’s coming">
@@ -96,10 +94,10 @@
 
       function sayCopied() {
         btn.classList.add("is-copied");
-        btn.textContent = "Copied — keep it somewhere safe";
+        btn.textContent = "Copied";
         setTimeout(function () {
           btn.classList.remove("is-copied");
-          btn.textContent = "Copy the lasting link";
+          btn.textContent = "Copy the link";
         }, 2400);
       }
 
