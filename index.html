@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Pifer — 3D printed fishing gear, coming soon</title>
+  <meta name="description" content="Pifer is 3D printed fishing gear and tackle accessories, designed in Saginaw, Michigan for walleye, the Great Lakes, and the rivers around them. Coming soon.">
+  <meta name="theme-color" content="#07141a">
+  <meta name="color-scheme" content="dark">
+  <meta property="og:title" content="Pifer — coming soon">
+  <meta property="og:description" content="3D printed fishing gear and tackle accessories from Saginaw, Michigan. Built for walleye, the Great Lakes, and the rivers around them.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="img/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="preload" as="image" href="img/walleye-shad-background.webp" type="image/webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Outfit:wght@300;400;500&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="scene" aria-hidden="true">
+    <picture>
+      <source srcset="img/walleye-shad-background.webp" type="image/webp">
+      <img src="img/walleye-shad-background.jpg" width="1672" height="941" alt="" fetchpriority="high">
+    </picture>
+  </div>
+
+  <div class="page">
+    <header class="masthead">
+      <a class="brand" href="./">
+        <img class="brand-logo" src="img/pifer-logo.svg" width="710" height="262" alt="Pifer">
+      </a>
+      <p class="locale"><span class="locale-theme">Walleye · Great Lakes &amp; Rivers<br></span>Saginaw, Michigan</p>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <img class="hero-logo" src="img/pifer-logo.svg" width="710" height="262" alt="">
+          <p class="kicker">3D printed fishing gear</p>
+          <h1>The lakes come first.<br><em>The gear is almost&nbsp;ready.</em></h1>
+          <p class="lede">Fishing gear and tackle accessories, designed and printed in Saginaw, Michigan — for walleye, the Great Lakes, and the rivers that feed them.</p>
+        </div>
+      </section>
+
+      <section class="save" aria-labelledby="save-title">
+        <h2 id="save-title">Save this page</h2>
+        <p class="save__lead">You likely got here from a QR code on the gear. That code points to a lasting address on this site. Bookmark this page, or copy the link, and you’ll have the shop when it opens.</p>
+        <div class="actions">
+          <button class="copy" type="button" id="copy-link">Copy the lasting link</button>
+        </div>
+        <p class="hint">On a phone, you can also use Share → Add to Home Screen, or the bookmark star in your browser.</p>
+      </section>
+
+      <section class="coming" aria-label="What’s coming">
+        <article>
+          <span class="num" aria-hidden="true">01</span>
+          <h2>Fishing gear</h2>
+          <p>Practical pieces meant to be used on the water — in the boat, on the bank, and in the box.</p>
+        </article>
+        <article>
+          <span class="num" aria-hidden="true">02</span>
+          <h2>Tackle accessories</h2>
+          <p>Small, useful prints designed to earn a place in a kit, not just sit on a shelf.</p>
+        </article>
+        <article>
+          <span class="num" aria-hidden="true">03</span>
+          <h2>Made in Saginaw</h2>
+          <p>Designed and 3D printed here, for Great Lakes and river fishing.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer>
+      <span>Pifer</span>
+      <span>Saginaw, Michigan</span>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var btn = document.getElementById("copy-link");
+      if (!btn) return;
+
+      function lastingUrl() {
+        var path = location.pathname.replace(/index\.html$/i, "");
+        if (/\/go\/?$/.test(path)) {
+          if (path.slice(-1) !== "/") path += "/";
+          return location.origin + path;
+        }
+        if (path.slice(-1) !== "/") path += "/";
+        return location.origin + path + "go/";
+      }
+
+      function sayCopied() {
+        btn.classList.add("is-copied");
+        btn.textContent = "Copied — keep it somewhere safe";
+        setTimeout(function () {
+          btn.classList.remove("is-copied");
+          btn.textContent = "Copy the lasting link";
+        }, 2400);
+      }
+
+      btn.addEventListener("click", function () {
+        var url = lastingUrl();
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url).then(sayCopied).catch(fallback);
+        } else {
+          fallback();
+        }
+        function fallback() {
+          var input = document.createElement("input");
+          input.value = url;
+          document.body.appendChild(input);
+          input.select();
+          try { document.execCommand("copy"); sayCopied(); }
+          catch (e) { btn.textContent = url; }
+          document.body.removeChild(input);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
