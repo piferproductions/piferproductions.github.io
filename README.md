@@ -6,7 +6,7 @@ The QR code on products should point at the `/go/` path. That page redirects to 
 
 ## Assets
 
-- `img/walleye-shad-background.webp` (and `.jpg` fallback): hero photograph from the earlier ChatGPT-hosted site (`/assets/walleye-shad-background.webp`).
+- `img/walleye-hero.webp` (and `.jpg` fallback): wide hero photograph (sunset over water, walleye and baitfish below). `img/walleye-hero-mobile.webp` is a crop of the same wide image, framed for phones so the walleye’s open mouth and some baitfish stay in view.
 - `img/pifer-logo.webp` (and `.png` fallback): header logo — a full-color walleye over a chrome PIFER plate. `img/pifer-logo-full.webp` is the higher-resolution version used in the desktop hero.
 - `img/pifer-social.png`: square social share image (black background) for `og:image`.
 - Favicon (`favicon.ico`, `img/favicon-32.png`) and Apple touch icon are the fish-head crop from the same mark.
