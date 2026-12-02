@@ -56,6 +56,17 @@
           <p class="kicker">Fishing gear</p>
           <h1><em>Gear coming&nbsp;soon.</em></h1>
           <p class="lede">New fishing gear is on the way. Join the mailing list to be the first to know when it drops.</p>
+
+          <form class="signup" id="signup-form" action="#" method="post" novalidate>
+            <label class="visually-hidden" for="signup-email">Email</label>
+            <input id="signup-email" type="email" name="email" autocomplete="email" inputmode="email" placeholder="Your email" required>
+            <div class="signup__hp" aria-hidden="true">
+              <label for="signup-company">Company</label>
+              <input id="signup-company" type="text" name="company" tabindex="-1" autocomplete="off">
+            </div>
+            <button type="submit">Join the list</button>
+            <p class="signup__status" id="signup-status" role="status" aria-live="polite" hidden></p>
+          </form>
         </div>
       </section>
 
@@ -80,6 +91,68 @@
 
   <script>
     (function () {
+      var form = document.getElementById("signup-form");
+      if (form) {
+        /* Posts to the Pifer Mailing List Google Form (responses go to its linked Sheet).
+           Honeypot field blocks simple bots. */
+        var SIGNUP = {
+          formAction: "https://docs.google.com/forms/d/e/1FAIpQLSfNVKwmb2kiYMTM2a1_v9UoGiR4wu8ydF0cFxgq52Jr7_ekmw/formResponse",
+          emailEntry: "entry.1923812773",
+          sourceEntry: "entry.1126205002",
+          sourceValue: "pifer-site"
+        };
+        var emailInput = document.getElementById("signup-email");
+        var honey = document.getElementById("signup-company");
+        var status = document.getElementById("signup-status");
+        var submitBtn = form.querySelector("button[type='submit']");
+        var emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        function showStatus(kind, text) {
+          status.hidden = false;
+          status.className = "signup__status" + (kind ? " is-" + kind : "");
+          status.textContent = text;
+        }
+
+        form.addEventListener("submit", function (e) {
+          e.preventDefault();
+          var email = (emailInput.value || "").trim();
+
+          if (honey && honey.value) {
+            form.classList.add("is-success");
+            showStatus("success", "You're on the list. Watch for new gear drops.");
+            return;
+          }
+
+          if (!email || !emailRe.test(email)) {
+            emailInput.setAttribute("aria-invalid", "true");
+            showStatus("error", "Enter a valid email.");
+            emailInput.focus();
+            return;
+          }
+
+          emailInput.removeAttribute("aria-invalid");
+
+          if (!SIGNUP.formAction || !SIGNUP.emailEntry) {
+            showStatus("error", "Signup isn’t connected to the list yet.");
+            return;
+          }
+
+          submitBtn.disabled = true;
+          var body = new FormData();
+          body.append(SIGNUP.emailEntry, email);
+          if (SIGNUP.sourceEntry) body.append(SIGNUP.sourceEntry, SIGNUP.sourceValue);
+          fetch(SIGNUP.formAction, { method: "POST", mode: "no-cors", body: body })
+            .then(function () {
+              form.classList.add("is-success");
+              showStatus("success", "You're on the list. Watch for new gear drops.");
+            })
+            .catch(function () {
+              submitBtn.disabled = false;
+              showStatus("error", "Something went wrong. Try again.");
+            });
+        });
+      }
+
       var btn = document.getElementById("copy-link");
       if (!btn) return;
 
