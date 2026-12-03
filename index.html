@@ -74,12 +74,39 @@
         <p id="save-title" class="save__line">Bookmark this page — new gear drops here first. <button class="copy" type="button" id="copy-link">Copy the link</button></p>
       </section>
 
-      <section class="made">
-        <img src="img/michigan-made-metal@2x.png"
-             srcset="img/michigan-made-metal.webp 400w, img/michigan-made-metal@2x.png 400w, img/michigan-made-metal.png 1281w"
-             sizes="(max-width: 859px) min(11.5rem, 58vw), 12.5rem"
-             width="1281" height="1302" alt="Michigan Made">
-      </section>
+      <div class="below">
+        <section class="contact" aria-labelledby="contact-title">
+          <h2 id="contact-title">Custom work, questions, ideas?</h2>
+          <p class="contact__lede">Send us a message and we&rsquo;ll get back to you.</p>
+
+          <form class="contact-form" id="contact-form" action="#" method="post" novalidate>
+            <label class="visually-hidden" for="contact-name">Name (optional)</label>
+            <input id="contact-name" type="text" name="name" autocomplete="name" placeholder="Your name (optional)">
+
+            <label class="visually-hidden" for="contact-email">Email</label>
+            <input id="contact-email" type="email" name="email" autocomplete="email" inputmode="email" placeholder="Your email" required>
+
+            <label class="visually-hidden" for="contact-message">Message</label>
+            <textarea id="contact-message" name="message" rows="5" placeholder="Your message" required></textarea>
+
+            <div class="contact-form__hp" aria-hidden="true">
+              <label for="contact-company">Company</label>
+              <input id="contact-company" type="text" name="company" tabindex="-1" autocomplete="off">
+            </div>
+
+            <button type="submit">Send message</button>
+            <p class="contact-form__status" id="contact-status" role="status" aria-live="polite" hidden></p>
+          </form>
+        </section>
+
+        <section class="made">
+          <img src="img/michigan-made-metal@2x.png"
+               srcset="img/michigan-made-metal.webp 400w, img/michigan-made-metal@2x.png 400w, img/michigan-made-metal.png 1281w"
+               sizes="(max-width: 859px) min(11.5rem, 58vw), 12.5rem"
+               width="1281" height="1302" alt="Michigan Made">
+        </section>
+
+      </div>
 
     </main>
 
@@ -149,6 +176,78 @@
             .catch(function () {
               submitBtn.disabled = false;
               showStatus("error", "Something went wrong. Try again.");
+            });
+        });
+      }
+
+      var contactForm = document.getElementById("contact-form");
+      if (contactForm) {
+        var CONTACT = {
+          formAction: "https://docs.google.com/forms/d/e/1FAIpQLSdNNpgxHazDwoCTTkfk9XQLyutl-suVzUrtJir_0JizKzUnJw/formResponse",
+          nameEntry: "entry.1733856806",
+          emailEntry: "entry.783835526",
+          messageEntry: "entry.683380521"
+        };
+        var nameInput = document.getElementById("contact-name");
+        var contactEmail = document.getElementById("contact-email");
+        var messageInput = document.getElementById("contact-message");
+        var contactHoney = document.getElementById("contact-company");
+        var contactStatus = document.getElementById("contact-status");
+        var contactBtn = contactForm.querySelector("button[type='submit']");
+        var contactEmailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        function showContactStatus(kind, msg) {
+          contactStatus.hidden = false;
+          contactStatus.className = "contact-form__status" + (kind ? " is-" + kind : "");
+          contactStatus.textContent = msg;
+        }
+
+        contactForm.addEventListener("submit", function (e) {
+          e.preventDefault();
+          var name = (nameInput.value || "").trim();
+          var email = (contactEmail.value || "").trim();
+          var message = (messageInput.value || "").trim();
+
+          if (contactHoney && contactHoney.value) {
+            contactForm.classList.add("is-success");
+            showContactStatus("success", "Thanks! We got your message and will get back to you soon.");
+            return;
+          }
+
+          var emailOk = email && contactEmailRe.test(email);
+          if (emailOk) contactEmail.removeAttribute("aria-invalid");
+          else contactEmail.setAttribute("aria-invalid", "true");
+
+          if (message) messageInput.removeAttribute("aria-invalid");
+          else messageInput.setAttribute("aria-invalid", "true");
+
+          if (!emailOk || !message) {
+            if (!emailOk && !message) showContactStatus("error", "Enter a valid email and a message.");
+            else if (!emailOk) showContactStatus("error", "Enter a valid email.");
+            else showContactStatus("error", "Enter a message.");
+            if (!emailOk) contactEmail.focus();
+            else messageInput.focus();
+            return;
+          }
+
+          if (!CONTACT.formAction || !CONTACT.emailEntry || !CONTACT.messageEntry) {
+            showContactStatus("error", "The contact form isn’t connected yet.");
+            return;
+          }
+
+          contactBtn.disabled = true;
+          var body = new FormData();
+          body.append(CONTACT.nameEntry, name);
+          body.append(CONTACT.emailEntry, email);
+          body.append(CONTACT.messageEntry, message);
+          fetch(CONTACT.formAction, { method: "POST", mode: "no-cors", body: body })
+            .then(function () {
+              contactForm.classList.add("is-success");
+              showContactStatus("success", "Thanks! We got your message and will get back to you soon.");
+            })
+            .catch(function () {
+              contactBtn.disabled = false;
+              showContactStatus("error", "Something went wrong. Try again.");
             });
         });
       }

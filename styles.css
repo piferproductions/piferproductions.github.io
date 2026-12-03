@@ -388,8 +388,179 @@ button.copy.is-copied {
   display: none;
 }
 
+/* Full-bleed dark band under the hero, so the contact form,
+   badge, and the rest of the page never sit over the fish. */
+.below {
+  position: relative;
+  margin-top: 0.35rem;
+  padding-top: 1.85rem;
+  background: var(--depth-0);
+}
+
+.below::before,
+footer::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -100vw;
+  right: -100vw;
+  background: var(--depth-0);
+  z-index: -1;
+}
+
+.contact {
+  padding: 0 0 0.25rem;
+  border-top: 1px solid var(--line);
+  padding-top: 1.85rem;
+}
+
+.contact h2 {
+  margin: 0 0 0.65rem;
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  font-weight: 500;
+  font-size: clamp(1.55rem, 5.8vw, 2.35rem);
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+  color: var(--ivory);
+}
+
+.contact h2 em {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--gold);
+}
+
+.contact__lede {
+  margin: 0;
+  max-width: 34rem;
+  font-size: 1.05rem;
+  font-weight: 300;
+  line-height: 1.65;
+  color: var(--ivory-dim);
+  text-wrap: pretty;
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.85rem;
+  margin: 1.15rem 0 0;
+  width: 100%;
+  max-width: 28rem;
+}
+
+.contact-form__hp {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.contact-form input[type="text"],
+.contact-form input[type="email"],
+.contact-form textarea {
+  appearance: none;
+  width: 100%;
+  margin: 0;
+  padding: 0.65rem 0;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+  color: var(--ivory);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 300;
+  line-height: 1.4;
+}
+
+.contact-form textarea {
+  min-height: 7.25rem;
+  resize: none;
+  line-height: 1.55;
+}
+
+.contact-form input[type="text"]::placeholder,
+.contact-form input[type="email"]::placeholder,
+.contact-form textarea::placeholder {
+  color: var(--ivory-mute);
+  opacity: 1;
+}
+
+.contact-form input[type="text"]:focus,
+.contact-form input[type="text"]:focus-visible,
+.contact-form input[type="email"]:focus,
+.contact-form input[type="email"]:focus-visible,
+.contact-form textarea:focus,
+.contact-form textarea:focus-visible {
+  outline: none;
+  border-bottom-color: var(--gold);
+}
+
+.contact-form input[aria-invalid="true"],
+.contact-form textarea[aria-invalid="true"] {
+  border-bottom-color: #c45c4a;
+}
+
+.contact-form button[type="submit"] {
+  appearance: none;
+  align-self: flex-start;
+  margin: 0.25rem 0 0;
+  padding: 0.7rem 1.2rem;
+  border: 0;
+  border-radius: 2px;
+  background: var(--gold);
+  color: var(--depth-0);
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.contact-form button[type="submit"]:hover,
+.contact-form button[type="submit"]:focus-visible {
+  background: #f0c25a;
+  outline: none;
+}
+
+.contact-form button[type="submit"]:focus-visible {
+  outline: 1px dotted rgba(243, 237, 217, 0.7);
+  outline-offset: 3px;
+}
+
+.contact-form button[type="submit"]:disabled {
+  opacity: 0.65;
+  cursor: default;
+}
+
+.contact-form__status {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 300;
+  line-height: 1.55;
+  color: var(--ivory-dim);
+}
+
+.contact-form__status.is-error { color: #e8a89e; }
+.contact-form__status.is-success { color: var(--ivory); }
+
+.contact-form.is-success input,
+.contact-form.is-success textarea,
+.contact-form.is-success button[type="submit"] {
+  display: none;
+}
+
 footer {
   margin-top: auto;
+  position: relative;
+  background: var(--depth-0);
   padding-top: 1.75rem;
   display: flex;
   justify-content: space-between;
@@ -517,6 +688,25 @@ footer {
   }
 
   .save__line { max-width: 42rem; }
+
+  .contact {
+    padding-top: 2.1rem;
+    max-width: 32rem;
+  }
+
+  .contact h2 { font-size: clamp(1.85rem, 2.6vw, 2.5rem); }
+
+  .contact__lede { font-size: 1.125rem; }
+
+  .contact-form {
+    max-width: 32rem;
+    margin-top: 1.35rem;
+  }
+
+  .contact-form input[type="text"],
+  .contact-form input[type="email"] {
+    padding: 0.55rem 0;
+  }
 
   .scene img { object-position: 52% 42%; }
 
