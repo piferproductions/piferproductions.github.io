@@ -23,6 +23,7 @@ html {
   color-scheme: dark;
   background: var(--depth-0);
   -webkit-text-size-adjust: 100%;
+  overflow-x: hidden;
 }
 
 body {
@@ -100,9 +101,10 @@ body {
   z-index: 2;
   flex: none;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: max(0.75rem, env(safe-area-inset-top)) max(var(--pad), env(safe-area-inset-right)) 0.45rem max(var(--pad), env(safe-area-inset-left));
+  padding: max(0.75rem, env(safe-area-inset-top)) max(var(--pad), env(safe-area-inset-right)) 0.2rem max(var(--pad), env(safe-area-inset-left));
   background: #04090c;
 }
 
@@ -728,6 +730,7 @@ footer {
   }
 }
 
+
 /* Michigan Made badge */
 .made {
   display: flex;
@@ -745,3 +748,269 @@ footer {
   .made img { width: 12.5rem; }
 }
 
+/* Site-wide navigation */
+.site-nav {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+}
+
+.nav-menu {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.nav-toggle {
+  appearance: none;
+  list-style: none;
+  cursor: pointer;
+  box-sizing: border-box;
+  min-height: 44px;
+  min-width: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  margin: 0 0 0 auto;
+  padding: 0.25rem 0;
+  border: 0;
+  background: none;
+  color: var(--ivory);
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.nav-toggle::-webkit-details-marker,
+.nav-toggle::marker { display: none; content: ""; }
+
+.nav-toggle:hover,
+.nav-toggle:focus-visible { color: var(--gold); }
+
+.nav-toggle:focus-visible {
+  outline: 1px dotted rgba(243, 237, 217, 0.55);
+  outline-offset: 3px;
+}
+
+.nav-list--drop {
+  position: absolute;
+  left: calc(-1 * max(var(--pad), env(safe-area-inset-left)));
+  right: calc(-1 * max(var(--pad), env(safe-area-inset-right)));
+  top: 100%;
+  z-index: 5;
+  display: none;
+  margin: 0;
+  padding: 0.35rem 0 1rem;
+  list-style: none;
+  background: #04090c;
+  border-bottom: 1px solid var(--line);
+  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.5);
+}
+
+.nav-menu[open] .nav-list--drop { display: block; }
+
+.nav-list--drop a {
+  display: block;
+  padding: 0.85rem max(var(--pad), env(safe-area-inset-right)) 0.85rem max(var(--pad), env(safe-area-inset-left));
+  color: var(--ivory);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.nav-list--drop a:hover,
+.nav-list--drop a:focus-visible,
+.nav-list--drop a[aria-current="page"],
+.nav-list--bar a:hover,
+.nav-list--bar a:focus-visible,
+.nav-list--bar a[aria-current="page"] { color: var(--gold); }
+
+.nav-list--drop a:focus-visible,
+.nav-list--bar a:focus-visible {
+  outline: 1px dotted rgba(243, 237, 217, 0.55);
+  outline-offset: 3px;
+}
+
+/* Desktop inline links; hidden on the phone so they don't double up */
+.nav-list--bar { display: none; }
+
+/* Home page product link (single gold button, natural width, left-aligned) */
+.gear-links {
+  margin: 0 0 0.5rem;
+  padding: 0 0 1.85rem;
+}
+
+/* Inner product pages (no hero photo) */
+body.inner .scene { display: none; }
+
+body.inner .masthead {
+  background: #04090c;
+}
+
+body.inner .masthead::after { display: none; }
+
+body.inner .page { padding-top: 1.35rem; }
+
+.item { max-width: 40rem; }
+
+.item .kicker { text-shadow: none; }
+
+.item h1 {
+  font-size: clamp(1.85rem, 7vw, 3.1rem);
+  text-shadow: none;
+}
+
+.item .lede {
+  text-shadow: none;
+  margin-bottom: 1.25rem;
+}
+
+.item__media {
+  margin: 0 0 1.45rem;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 2px;
+  background: #0a151a;
+}
+
+.item__media picture,
+.item__media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.item__media img {
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Product entries on a category page */
+.entry {
+  margin: 0 0 2.25rem;
+  padding: 0 0 2.15rem;
+  border-bottom: 1px solid var(--line);
+  max-width: 40rem;
+}
+
+.entry:last-of-type {
+  border-bottom: 0;
+  margin-bottom: 0.35rem;
+  padding-bottom: 0.5rem;
+}
+
+.entry h2 {
+  margin: 0 0 0.5rem;
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-style: italic;
+  font-size: clamp(1.45rem, 5.6vw, 2.15rem);
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+  color: var(--gold);
+}
+
+.entry p {
+  margin: 0 0 1.15rem;
+  font-size: 1.05rem;
+  font-weight: 300;
+  line-height: 1.65;
+  color: var(--ivory-dim);
+  text-wrap: pretty;
+}
+
+.entry .item__media { margin-bottom: 0.85rem; }
+
+.entry .item__media + .item__media { margin-top: 0; }
+
+.entry .btn { margin-top: 0.35rem; }
+
+@media (min-width: 860px) {
+  .entry h2 { font-size: clamp(1.65rem, 2.2vw, 2.15rem); }
+  .entry p { font-size: 1.125rem; }
+}
+
+.btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 0.7rem 1.2rem;
+  border: 0;
+  border-radius: 2px;
+  background: var(--gold);
+  color: var(--depth-0);
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.btn:hover,
+.btn:focus-visible { background: #f0c25a; }
+
+.btn:focus-visible {
+  outline: 1px dotted rgba(243, 237, 217, 0.7);
+  outline-offset: 3px;
+}
+
+@media (min-width: 860px) {
+  .nav-menu { display: none; }
+
+  .nav-list--bar {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.15rem 1.4rem;
+    margin: 0;
+    padding: 0.65rem 0 0.15rem;
+    list-style: none;
+  }
+
+  .nav-list--bar a {
+    padding: 0.3rem 0;
+    color: var(--ivory);
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.7);
+  }
+
+  .locale {
+    top: max(1.7rem, env(safe-area-inset-top));
+    transform: none;
+  }
+
+  .gear-links {
+    padding-bottom: 2.1rem;
+  }
+
+  .item { max-width: 42rem; }
+
+  .item h1 { font-size: clamp(2.1rem, 3vw, 3.1rem); }
+
+  .item .lede { font-size: 1.125rem; }
+
+  body.inner .masthead {
+    background: #04090c;
+    padding-bottom: 1.1rem;
+  }
+
+  body.inner .brand-logo { width: 16.5rem; }
+
+  body.inner .nav-list--bar a { text-shadow: none; }
+
+  body.inner .locale { text-shadow: none; }
+}

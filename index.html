@@ -34,6 +34,21 @@
       </picture>
     </a>
     <p class="locale"><span class="locale-theme">Walleye · Great Lakes &amp; Rivers<br></span>Saginaw, Michigan</p>
+    <nav class="site-nav" aria-label="Site">
+      <details class="nav-menu" id="nav-menu">
+        <summary class="nav-toggle">Menu</summary>
+        <ul class="nav-list nav-list--drop">
+          <li><a href="index.html" aria-current="page">Home</a></li>
+          <li><a href="bait-trays.html">Bait Trays</a></li>
+          <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+      </details>
+      <ul class="nav-list nav-list--bar">
+          <li><a href="index.html" aria-current="page">Home</a></li>
+          <li><a href="bait-trays.html">Bait Trays</a></li>
+          <li><a href="index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
   </header>
 
   <div class="scene" aria-hidden="true">
@@ -75,7 +90,11 @@
       </section>
 
       <div class="below">
-        <section class="contact" aria-labelledby="contact-title">
+        <section class="gear-links" aria-label="Gear">
+          <a class="btn" href="bait-trays.html">Bait Trays</a>
+        </section>
+
+        <section class="contact" id="contact" aria-labelledby="contact-title">
           <h2 id="contact-title"><em>Custom work, questions, ideas?</em></h2>
           <p class="contact__lede">Send us a message and we&rsquo;ll get back to you.</p>
 
@@ -293,5 +312,6 @@
       });
     })();
   </script>
+  <script src="nav.js"></script>
 </body>
 </html>
