@@ -1059,13 +1059,22 @@ body.inner .page { padding-top: 1.35rem; }
 }
 
 /* Leader Station: big "Coming soon" */
-.soon {
-  margin: 0.4rem 0 0.25rem;
+.item p.soon {
+  margin: 0.35rem auto 0.4rem;
   font-family: var(--font-display);
+  font-optical-sizing: auto;
   font-style: italic;
   font-weight: 400;
-  font-size: clamp(2.2rem, 9vw, 3.4rem);
-  line-height: 1.1;
+  font-size: clamp(2.5rem, 11vw, 4rem);
+  line-height: 1.05;
   letter-spacing: -0.03em;
   color: var(--ivory);
+  text-shadow: none;
+}
+
+.item .signup-lead { text-wrap: balance; max-width: 22rem; }
+
+@media (min-width: 860px) {
+  .item p.soon { font-size: 4.25rem; }
+  .item .signup-lead { max-width: 32rem; }
 }
