@@ -1324,3 +1324,28 @@ body.inner .page { padding-top: 1.35rem; }
 @media (min-width: 1000px) {
   .photo-grid { grid-template-columns: repeat(3, 1fr); }
 }
+
+/* Switch Panels: one main product photo, shown large and centered */
+.photo-grid:has(> .photo:only-child) {
+  grid-template-columns: minmax(0, 34rem);
+  justify-content: center;
+}
+
+.cat--featured > p:has(> .btn) { margin: 1rem 0 0; }
+
+/* Before/after: portrait phone photos, kept a sensible size */
+.before-after {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  max-width: 36rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.before-after .photo figcaption {
+  text-wrap: balance;
+}
+
+@media (min-width: 700px) {
+  .before-after { gap: 1.25rem; }
+}
