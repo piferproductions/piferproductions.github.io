@@ -7,7 +7,7 @@
   <meta name="description" content="Boat accessories from Pifer in Saginaw, Michigan. Made to order. New designs coming soon.">
   <meta name="theme-color" content="#07141a">
   <meta name="color-scheme" content="dark">
-  <meta property="og:title" content="Leader Station — Pifer">
+  <meta property="og:title" content="Boat Accessories — Pifer">
   <meta property="og:description" content="Boat accessories from Pifer in Saginaw, Michigan. Made to order. New designs coming soon.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://piferproductions.github.io/img/pifer-social.png">
@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Outfit:wght@300;400;500&display=swap">
-  <link rel="stylesheet" href="styles.css?v=20261213a">
+  <link rel="stylesheet" href="styles.css?v=20261213b">
 </head>
 <body class="inner">
   <header class="masthead">
@@ -57,30 +57,94 @@
         <p class="lede">Gear for the boat, made to order in Saginaw, Michigan.</p>
       </header>
 
-      <!--
-        PRODUCT GRID
-        To add a design, copy the card template below, paste it inside
-        <div class="product-grid">, and remove the HTML comment markers around it.
-        Then delete (or comment out) the "coming soon" block that follows the grid.
+      <nav class="jump" aria-label="Boat accessory categories">
+        <a href="#switch-panels">Switch Panels</a>
+        <a href="#mounts">Mounts &amp; Quick Connects</a>
+        <a href="#lighting">Boat Lighting</a>
+        <a href="#storage">Storage &amp; Organizers</a>
+      </nav>
 
-        <article class="product-card">
-          <figure class="product-card__media">
+      <!-- 1) SWITCH PANELS: featured category -->
+      <section class="cat cat--featured" id="switch-panels" aria-labelledby="switch-panels-title">
+        <p class="cat__badge">Coming soon</p>
+        <h2 id="switch-panels-title">Switch Panels</h2>
+        <p class="cat__desc">Custom switch panels to put your boat&rsquo;s switches in one clean, easy-to-reach spot.</p>
+
+        <!--
+          SWITCH PANEL PHOTOS
+          To add a product photo, copy the PHOTO template below and paste it
+          inside <div class="photo-grid" data-photos="switch-panels">.
+          Paste it as plain HTML, not wrapped in a comment.
+          Repeat for each photo. Photos show in a grid: 1 column on phones,
+          2 on tablets, 3 on desktop.
+
+          PHOTO template:
+          <figure class="photo">
             <picture>
-              <source srcset="img/YOUR-IMAGE.webp" type="image/webp">
-              <img src="img/YOUR-IMAGE.jpg" width="800" height="600" alt="Describe the photo" loading="lazy">
+              <source srcset="img/YOUR-PHOTO.webp" type="image/webp">
+              <img src="img/YOUR-PHOTO.jpg" width="1200" height="900" alt="Describe the photo" loading="lazy">
             </picture>
+            <figcaption>Optional short caption</figcaption>
           </figure>
-          <h2>Product Name</h2>
-          <p>Short description.</p>
-          <a class="btn" href="index.html#contact">Ask about this</a>
-        </article>
-      -->
-      <div class="product-grid">
-      </div>
+
+          BEFORE / AFTER
+          Put the before and after photos in
+          <div class="before-after" data-before-after="switch-panels">
+          using this template (side by side on desktop, stacked on phones):
+
+          <figure class="photo">
+            <picture>
+              <source srcset="img/BEFORE.webp" type="image/webp">
+              <img src="img/BEFORE.jpg" width="1200" height="900" alt="Before" loading="lazy">
+            </picture>
+            <figcaption>Before</figcaption>
+          </figure>
+          <figure class="photo">
+            <picture>
+              <source srcset="img/AFTER.webp" type="image/webp">
+              <img src="img/AFTER.jpg" width="1200" height="900" alt="After" loading="lazy">
+            </picture>
+            <figcaption>After</figcaption>
+          </figure>
+
+          Empty grids and the empty before/after slot are hidden automatically,
+          so nothing shows until photos are added. Once photos are in, you can
+          remove the "Coming soon" badge above if you like.
+        -->
+        <div class="photo-grid" data-photos="switch-panels"></div>
+
+        <div class="before-after" data-before-after="switch-panels"></div>
+      </section>
+
+      <!-- 2) MOUNTS & QUICK CONNECTS -->
+      <section class="cat" id="mounts" aria-labelledby="mounts-title">
+        <h2 id="mounts-title">Mounts &amp; Quick Connects</h2>
+        <p class="cat__badge">Coming soon</p>
+        <p class="cat__desc">Mounts and quick connects for setting up and swapping gear on the boat.</p>
+        <!-- Add photos here later, same PHOTO template as Switch Panels: -->
+        <div class="photo-grid" data-photos="mounts"></div>
+      </section>
+
+      <!-- 3) BOAT LIGHTING -->
+      <section class="cat" id="lighting" aria-labelledby="lighting-title">
+        <h2 id="lighting-title">Boat Lighting</h2>
+        <p class="cat__badge">Coming soon</p>
+        <p class="cat__desc">Lighting accessories for the boat.</p>
+        <!-- Add photos here later, same PHOTO template as Switch Panels: -->
+        <div class="photo-grid" data-photos="lighting"></div>
+      </section>
+
+      <!-- 4) STORAGE & ORGANIZERS -->
+      <section class="cat" id="storage" aria-labelledby="storage-title">
+        <h2 id="storage-title">Storage &amp; Organizers</h2>
+        <p class="cat__badge">Coming soon</p>
+        <p class="cat__desc">Storage and organizers to keep gear tidy and within reach on the boat.</p>
+        <!-- Add photos here later, same PHOTO template as Switch Panels: -->
+        <div class="photo-grid" data-photos="storage"></div>
+      </section>
 
       <section class="coming" aria-labelledby="coming-title">
-        <p class="soon" id="coming-title">New designs coming soon.</p>
-        <p class="signup-lead">Join the list to hear when new boat accessories are ready.</p>
+        <p class="signup-lead" id="coming-title">Join the list to hear when new boat accessories are ready.</p>
         <form class="signup" id="signup-form" action="#" method="post" novalidate>
           <label class="visually-hidden" for="signup-email">Email</label>
           <input id="signup-email" type="email" name="email" autocomplete="email" inputmode="email" placeholder="Your email" required>
