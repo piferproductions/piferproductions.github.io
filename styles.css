@@ -1078,3 +1078,102 @@ body.inner .page { padding-top: 1.35rem; }
   .item p.soon { font-size: 4.25rem; }
   .item .signup-lead { max-width: 32rem; }
 }
+
+/* Product photos that are not 4:3: show the whole photo, no cropping */
+.item__media--natural {
+  aspect-ratio: auto;
+  overflow: visible;
+  background: none;
+}
+
+.item__media--natural img {
+  height: auto;
+  object-fit: contain;
+  border-radius: 2px;
+}
+
+/* Boat Accessories: product card grid */
+.product-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  max-width: 60rem;
+  margin: 0.5rem auto 0;
+}
+
+.product-grid:empty { display: none; }
+
+.product-card {
+  padding: 0 0 1.5rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.product-card__media {
+  margin: 0 0 0.9rem;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 2px;
+  background: #0a151a;
+}
+
+.product-card__media picture,
+.product-card__media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.product-card__media img {
+  object-fit: cover;
+  object-position: center;
+}
+
+.product-card h2 {
+  margin: 0 0 0.5rem;
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(1.45rem, 5.6vw, 2.15rem);
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  color: var(--gold);
+}
+
+.product-card p {
+  margin: 0 0 1rem;
+  font-size: 1.05rem;
+  font-weight: 300;
+  line-height: 1.65;
+  color: var(--ivory-dim);
+  text-wrap: pretty;
+}
+
+.coming {
+  max-width: 36rem;
+  margin: 0 auto;
+}
+
+.coming .soon {
+  margin: 0.35rem auto 0.4rem;
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(2.1rem, 9vw, 3.4rem);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  color: var(--ivory);
+  text-wrap: balance;
+}
+
+.coming .signup-lead { text-wrap: balance; max-width: 24rem; }
+
+@media (min-width: 700px) {
+  .product-grid { grid-template-columns: repeat(2, 1fr); gap: 2rem; }
+}
+
+@media (min-width: 1000px) {
+  .product-grid { grid-template-columns: repeat(3, 1fr); }
+}
