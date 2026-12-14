@@ -1539,3 +1539,20 @@ a.tile:focus-visible {
 @media (min-width: 860px) {
   .tiles:has(> .tile:only-child) { grid-template-columns: minmax(0, 14rem); }
 }
+
+/* Switch Panels: small layout mock-up */
+.sp-mockup {
+  max-width: 22rem;
+  margin: 1.6rem auto 0;
+}
+
+.sp-mockup__title {
+  margin: 0 0 0.6rem;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1.2rem, 4.6vw, 1.5rem);
+  line-height: 1.2;
+  color: var(--gold);
+}
+
+.sp-mockup img { border-radius: 2px; }
