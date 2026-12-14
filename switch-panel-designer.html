@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Design Your Switch Panel — Pifer</title>
+  <meta name="description" content="Design your own custom boat switch panel: pick a size, switches, labels and a style, and see it drawn to scale. Starting at $45.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#07141a">
+  <meta name="color-scheme" content="dark">
+  <meta http-equiv="Cache-Control" content="no-cache">
+  <meta property="og:title" content="Design Your Switch Panel — Pifer">
+  <meta property="og:description" content="Design your own custom boat switch panel and see it drawn to scale. Starting at $45.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://piferproductions.github.io/img/pifer-social.png">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" href="img/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Outfit:wght@300;400;500&display=swap">
+  <link rel="stylesheet" href="styles.css?v=20261213f">
+  <style>
+    .dz { max-width: 66rem; margin: 0 auto; text-align: left; }
+    .dz-intro { text-align: center; max-width: 36rem; margin: 0 auto 1rem; }
+    .dz-intro h1 { font-size: clamp(1.9rem, 7.5vw, 3rem); margin-bottom: 0.45rem; }
+    .dz-price { margin: 0.6rem 0 0; font-size: 1.05rem; font-weight: 500; color: var(--ivory); }
+    .dz-price small { display: block; font-size: 0.85rem; font-weight: 300; color: var(--ivory-dim); margin-top: 0.15rem; }
+    .dz-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; align-items: start; }
+    @media (min-width: 60rem) {
+      .dz-grid { grid-template-columns: minmax(0, 26rem) minmax(0, 1fr); gap: 2rem; }
+      .dz-grid .dz-preview { grid-column: 2; grid-row: 1; }
+      .dz-grid .dz-form { grid-column: 1; grid-row: 1; }
+    }
+    .dz-preview { position: sticky; top: 0; z-index: 5; background: var(--depth-0); padding: 0.4rem 0 0.5rem; border-bottom: 1px solid var(--line); }
+    @media (min-width: 60rem) { .dz-preview { top: 0.75rem; border-bottom: 0; padding: 0; } }
+    .dz-stage { border: 1px solid var(--line); border-radius: 4px; background: rgba(243,237,217,0.04); padding: 0.5rem; overflow: auto; text-align: center; -webkit-overflow-scrolling: touch; }
+    .dz-stage svg { display: block; margin: 0 auto; width: 100%; height: auto; max-height: 30vh; }
+    @media (min-width: 60rem) { .dz-stage svg { max-height: 68vh; } .dz-stage { padding: 1rem; } }
+    .dz-stage.is-zoom svg { max-height: none; width: 900px; max-width: none; }
+    .dz-stage.is-zoom { text-align: left; }
+    .dz-stage.is-zoom svg { margin: 0; }
+    .dz-meta { display: flex; flex-wrap: wrap; gap: 0.35rem 0.9rem; justify-content: space-between; align-items: center; margin: 0.45rem 0 0; font-size: 0.85rem; color: var(--ivory-dim); }
+    .dz-meta button { appearance: none; background: none; border: 1px solid var(--line); color: var(--ivory-dim); border-radius: 2px; font: inherit; font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.3rem 0.6rem; cursor: pointer; }
+    .dz-warn { margin: 0.45rem 0 0; padding: 0; list-style: none; font-size: 0.85rem; color: #f0c98a; }
+    .dz-warn li { margin: 0.2rem 0; padding-left: 1.1rem; position: relative; }
+    .dz-warn li::before { content: "!"; position: absolute; left: 0.1rem; font-weight: 600; }
+    .dz-sec { border: 1px solid var(--line); border-radius: 4px; padding: 1rem 0.95rem 1.05rem; margin: 0 0 1rem; background: rgba(243,237,217,0.025); min-width: 0; }
+    .dz-sec > legend { padding: 0 0.4rem; font-family: var(--font-display); font-style: italic; font-size: 1.2rem; color: var(--ivory); }
+    .dz-sec > legend span { color: var(--gold); font-style: normal; font-family: var(--font-body); font-size: 0.8rem; letter-spacing: 0.12em; margin-right: 0.45rem; }
+    .dz label.dz-l { display: block; margin: 0.8rem 0 0.3rem; font-size: 0.72rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ivory-dim); }
+    .dz label.dz-l:first-of-type { margin-top: 0; }
+    .dz input[type="text"], .dz input[type="email"], .dz input[type="tel"], .dz input[type="number"], .dz select, .dz textarea {
+      appearance: none; -webkit-appearance: none; width: 100%; margin: 0; padding: 0.6rem 0.7rem; border: 1px solid var(--line); border-radius: 3px;
+      background: rgba(243,237,217,0.05); color: var(--ivory); font-family: var(--font-body); font-size: 1rem; font-weight: 300; line-height: 1.35; text-align: left; min-width: 0;
+    }
+    .dz select { background-image: linear-gradient(45deg, transparent 50%, var(--ivory-dim) 50%), linear-gradient(135deg, var(--ivory-dim) 50%, transparent 50%); background-position: calc(100% - 1.1rem) 55%, calc(100% - 0.8rem) 55%; background-size: 0.3rem 0.3rem; background-repeat: no-repeat; padding-right: 2rem; }
+    .dz select option { color: #111; background: #fff; }
+    .dz textarea { min-height: 5.5rem; resize: vertical; }
+    .dz input:focus, .dz select:focus, .dz textarea:focus { outline: none; border-color: var(--gold); }
+    .dz input[aria-invalid="true"] { border-color: #c45c4a; }
+    .dz-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem; }
+    .dz-help { margin: 0.4rem 0 0; font-size: 0.85rem; font-weight: 300; color: var(--ivory-mute); line-height: 1.45; }
+    .dz-chips { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+    .dz-chips label { position: relative; cursor: pointer; }
+    .dz-chips input { position: absolute; opacity: 0; pointer-events: none; }
+    .dz-chips span { display: inline-block; padding: 0.5rem 0.8rem; border: 1px solid var(--line); border-radius: 999px; font-size: 0.92rem; color: var(--ivory-dim); }
+    .dz-chips input:checked + span { border-color: var(--gold); background: var(--gold-soft); color: var(--ivory); }
+    .dz-chips input:focus-visible + span { outline: 1px dotted var(--ivory); outline-offset: 2px; }
+    .dz-sw { display: flex; gap: 0.5rem; align-items: center; margin: 0 0 0.45rem; }
+    .dz-sw b { flex: 0 0 1.6rem; font-weight: 500; color: var(--gold); font-size: 0.85rem; text-align: right; }
+    .dz-rowhead { margin: 0.9rem 0 0.4rem; padding-top: 0.7rem; border-top: 1px solid var(--line); }
+    .dz-rowhead:first-child { margin-top: 0; border-top: 0; padding-top: 0; }
+    .dz-rowhead small { display: block; margin-bottom: 0.3rem; font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ivory-dim); }
+    .dz-diagram { margin: 0.8rem 0 0; padding: 0.6rem; border: 1px dashed var(--line); border-radius: 4px; background: rgba(0,0,0,0.2); }
+    .dz-diagram svg { display: block; width: 100%; height: auto; max-width: 22rem; margin: 0 auto; }
+    .dz-diagram figcaption { margin: 0.5rem 0 0; font-size: 0.88rem; line-height: 1.5; color: var(--ivory-dim); }
+    .dz-tpls { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.55rem; }
+    .dz-tpls label { cursor: pointer; position: relative; display: block; }
+    .dz-tpls input { position: absolute; opacity: 0; pointer-events: none; }
+    .dz-tpls .dz-thumb { display: block; border: 2px solid var(--line); border-radius: 4px; overflow: hidden; line-height: 0; }
+    .dz-tpls .dz-thumb svg { width: 100%; height: auto; display: block; }
+    .dz-tpls em { display: block; margin-top: 0.3rem; font-style: normal; font-size: 0.8rem; color: var(--ivory-dim); text-align: center; line-height: 1.2; }
+    .dz-tpls input:checked + .dz-thumb { border-color: var(--gold); }
+    .dz-tpls input:checked ~ em { color: var(--ivory); }
+    .dz-tpls input:focus-visible + .dz-thumb { outline: 1px dotted var(--ivory); outline-offset: 2px; }
+    .dz-hole-fields[hidden], .dz-custom[hidden], .dz-type[hidden], .dz-hp { display: none; }
+    .dz-hp { position: absolute; left: -10000px; }
+    .dz-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1rem; }
+    .dz-actions .btn { flex: 1 1 auto; }
+    .dz-btn-quiet { background: transparent; color: var(--ivory); border: 1px solid var(--line); }
+    .dz-btn-quiet:hover, .dz-btn-quiet:focus-visible { background: rgba(243,237,217,0.08); }
+    .dz-status { margin: 0.8rem 0 0; font-size: 0.98rem; line-height: 1.5; color: var(--ivory-dim); }
+    .dz-status.is-error { color: #e8a89e; }
+    .dz-status.is-success { color: var(--ivory); }
+    .dz-send { width: 100%; padding: 0.95rem 1.2rem; font-size: 0.88rem; }
+    .dz-send:disabled { opacity: 0.6; cursor: default; }
+    .dz-foot { text-align: center; margin: 0.4rem 0 0; font-size: 0.9rem; color: var(--ivory-dim); }
+  </style>
+</head>
+<body class="inner">
+  <header class="masthead">
+    <a class="brand" href="index.html">
+      <picture>
+        <source srcset="img/pifer-logo.webp?v=20261213d" type="image/webp">
+        <img class="brand-logo" src="img/pifer-logo.png?v=20261213d" width="800" height="320" alt="Pifer">
+      </picture>
+    </a>
+    <p class="locale"><span class="locale-theme">Walleye · Great Lakes &amp; Rivers<br></span>Saginaw, Michigan</p>
+    <nav class="site-nav" aria-label="Site">
+      <details class="nav-menu" id="nav-menu">
+        <summary class="nav-toggle">Menu</summary>
+        <ul class="nav-list nav-list--drop">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="fishing-accessories.html">Fishing Accessories</a></li>
+          <li><a href="boat-accessories.html" aria-current="page">Boat Accessories</a></li>
+          <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+      </details>
+      <ul class="nav-list nav-list--bar">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="fishing-accessories.html">Fishing Accessories</a></li>
+          <li><a href="boat-accessories.html" aria-current="page">Boat Accessories</a></li>
+          <li><a href="index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="page">
+    <main>
+      <p class="crumbs"><a href="switch-panels.html">&larr; Custom Switch Panels</a></p>
+
+      <header class="dz-intro">
+        <p class="cat__badge">Design it yourself</p>
+        <h1><em>Design Your Switch Panel</em></h1>
+        <p class="lede">Pick a size, your switches, your labels and a style. The drawing is to scale, and you can send it to us when it looks right.</p>
+        <p class="dz-price">Starting at $45<small>Final price confirmed after review.</small></p>
+      </header>
+
+      <div class="dz">
+        <div class="dz-grid">
+          <section class="dz-preview" aria-label="Panel preview">
+            <div class="dz-stage" id="stage" aria-live="polite"></div>
+            <p class="dz-meta"><span id="dims"></span><button type="button" id="zoom">Zoom</button></p>
+            <ul class="dz-warn" id="warn" hidden></ul>
+          </section>
+
+          <form class="dz-form" id="dz-form" novalidate>
+
+            <fieldset class="dz-sec">
+              <legend><span>1</span>Panel size</legend>
+              <label class="dz-l" for="preset">Common sizes</label>
+              <select id="preset"></select>
+              <div class="dz-custom" id="custom" hidden>
+                <div class="dz-row">
+                  <div><label class="dz-l" for="cw">Width (in)</label><input id="cw" type="number" inputmode="decimal" step="0.01" min="2" max="24" value="6"></div>
+                  <div><label class="dz-l" for="ch">Height (in)</label><input id="ch" type="number" inputmode="decimal" step="0.01" min="2" max="16" value="4"></div>
+                </div>
+              </div>
+              <p class="dz-help" id="presetNote"></p>
+            </fieldset>
+
+            <fieldset class="dz-sec">
+              <legend><span>2</span>Switches</legend>
+              <div class="dz-type" id="typeWrap" hidden>
+                <label class="dz-l" for="stype">Switch style</label>
+                <select id="stype"></select>
+              </div>
+              <div class="dz-row">
+                <div><label class="dz-l" for="count">How many switches</label>
+                  <select id="count"></select></div>
+                <div><label class="dz-l" for="arr">Arrangement</label>
+                  <select id="arr">
+                    <option value="one">One row</option>
+                    <option value="two">Two rows</option>
+                    <option value="auto" selected>Auto grid</option>
+                  </select></div>
+              </div>
+              <label class="dz-l" for="side">Switch direction (rectangular switches)</label>
+              <select id="side">
+                <option value="up" selected>Upright (tall)</option>
+                <option value="side">Sideways (wide)</option>
+              </select>
+              <p class="dz-help" id="typeNote"></p>
+            </fieldset>
+
+            <fieldset class="dz-sec">
+              <legend><span>3</span>Names</legend>
+              <label class="dz-l" for="title">Panel title (optional)</label>
+              <input id="title" type="text" maxlength="28" placeholder="Boat name, e.g. LUND ALASKAN" autocomplete="off">
+              <div id="labels" style="margin-top:0.9rem"></div>
+              <p class="dz-help">Type what each switch should say, like Bilge, Livewell or Nav. Row headers (like LIGHTS or WATER) are optional. Leave a label blank for a spare switch.</p>
+            </fieldset>
+
+            <fieldset class="dz-sec">
+              <legend><span>4</span>Mounting holes</legend>
+              <div class="dz-chips" role="radiogroup" aria-label="Mounting holes">
+                <label><input type="radio" name="holes" value="new" checked><span>New holes (we&rsquo;ll place them)</span></label>
+                <label><input type="radio" name="holes" value="reuse"><span>Reuse my existing holes</span></label>
+              </div>
+              <div class="dz-hole-fields" id="holeFields" hidden>
+                <div class="dz-row">
+                  <div><label class="dz-l" for="hc">Number of holes</label>
+                    <select id="hc"><option>2</option><option>3</option><option selected>4</option><option>6</option><option>8</option></select></div>
+                  <div></div>
+                </div>
+                <div class="dz-row">
+                  <div><label class="dz-l" for="hh">Across (in)</label><input id="hh" type="number" inputmode="decimal" step="0.01" min="0" value="4"></div>
+                  <div><label class="dz-l" for="hv">Up &amp; down (in)</label><input id="hv" type="number" inputmode="decimal" step="0.01" min="0" value="2.5"></div>
+                </div>
+                <div class="dz-row">
+                  <div><label class="dz-l" for="hox">Left edge to first hole (optional)</label><input id="hox" type="number" inputmode="decimal" step="0.01" min="0" placeholder="centered"></div>
+                  <div><label class="dz-l" for="hoy">Top edge to first hole (optional)</label><input id="hoy" type="number" inputmode="decimal" step="0.01" min="0" placeholder="centered"></div>
+                </div>
+                <p class="dz-help">Across and up &amp; down are center to center, measured between the outer holes. If the holes sit centered on the panel, leave the two edge boxes empty.</p>
+                <figure class="dz-diagram">
+                  <svg viewBox="0 0 320 190" role="img" aria-label="Diagram: measure from the center of one hole to the center of the next">
+                    <rect x="20" y="20" width="280" height="150" rx="8" fill="#1b2a30" stroke="#8d8774" stroke-width="1.5"/>
+                    <g fill="#07141a" stroke="#f3edd9" stroke-width="2">
+                      <circle cx="60" cy="55" r="11"/><circle cx="260" cy="55" r="11"/>
+                      <circle cx="60" cy="135" r="11"/><circle cx="260" cy="135" r="11"/>
+                    </g>
+                    <g stroke="#f3edd9" stroke-width="1"><path d="M54 55h12M60 49v12M254 55h12M260 49v12M54 135h12M60 129v12M254 135h12M260 129v12"/></g>
+                    <g stroke="#e0b13a" stroke-width="2" fill="#e0b13a">
+                      <path d="M64 92H256"/><path d="M64 92l8-4v8zM256 92l-8-4v8z" stroke="none"/>
+                      <path d="M92 59V131"/><path d="M92 59l-4 8h8zM92 131l-4-8h8z" stroke="none"/>
+                    </g>
+                    <g font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#e0b13a" text-anchor="middle">
+                      <text x="160" y="84">ACROSS</text>
+                    </g>
+                    <text x="98" y="97" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#e0b13a">UP &amp; DOWN</text>
+                  </svg>
+                  <figcaption>Measure from the <b>center</b> of one hole to the <b>center</b> of the next. Easy way: measure the left edge of one hole to the left edge of the other. It&rsquo;s the same number. Use the outer holes for both measurements.</figcaption>
+                </figure>
+              </div>
+              <p class="dz-help" id="holeNote">We&rsquo;ll place new mounting holes in the corners and confirm with you before we build.</p>
+            </fieldset>
+
+            <fieldset class="dz-sec">
+              <legend><span>5</span>Style</legend>
+              <div class="dz-tpls" id="tpls"></div>
+              <div class="dz-row" style="margin-top:0.9rem">
+                <div><label class="dz-l" for="tc">Text color</label><select id="tc"></select></div>
+                <div><label class="dz-l" for="ac">Light color</label><select id="ac"></select></div>
+              </div>
+            </fieldset>
+
+            <fieldset class="dz-sec">
+              <legend><span>6</span>Send it to us</legend>
+              <label class="dz-l" for="name">Your name</label>
+              <input id="name" type="text" autocomplete="name" placeholder="Your name">
+              <label class="dz-l" for="email">Email</label>
+              <input id="email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com">
+              <label class="dz-l" for="phone">Phone (optional)</label>
+              <input id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="Phone (optional)">
+              <label class="dz-l" for="boat">Boat make / model</label>
+              <input id="boat" type="text" placeholder="e.g. 2018 Lund Alaskan">
+              <label class="dz-l" for="notes">Notes</label>
+              <textarea id="notes" placeholder="Anything else: where it mounts, special wording, colors…"></textarea>
+              <div class="dz-hp" aria-hidden="true"><label for="company">Company</label><input id="company" type="text" tabindex="-1" autocomplete="off"></div>
+              <div class="dz-actions">
+                <button type="submit" class="btn dz-send" id="send">Send my design</button>
+              </div>
+              <div class="dz-actions">
+                <button type="button" class="btn dz-btn-quiet" id="dlPng">Download PNG</button>
+                <button type="button" class="btn dz-btn-quiet" id="dlSvg">Download SVG</button>
+              </div>
+              <p class="dz-status" id="status" role="status" aria-live="polite" hidden></p>
+              <p class="dz-help">Starting at $45. Final price is confirmed after we review your design. Nothing is charged when you send it.</p>
+            </fieldset>
+          </form>
+        </div>
+      </div>
+
+      <section class="made made--compact">
+        <img src="img/michigan-made-metal@2x.png?v=20261213d"
+             srcset="img/michigan-made-metal.webp?v=20261213d 400w, img/michigan-made-metal@2x.png?v=20261213d 400w, img/michigan-made-metal.png?v=20261213d 1281w"
+             sizes="(max-width: 859px) min(11.5rem, 58vw), 12.5rem"
+             width="1281" height="1302" alt="Michigan Made">
+      </section>
+    </main>
+
+    <footer>
+      <span>Pifer</span>
+      <span>Saginaw, Michigan</span>
+    </footer>
+  </div>
+
+  <script>
+  (function () {
+    "use strict";
+
+    /* ---------- CONFIG: easy to change ---------- */
+
+    /* Switch styles customers can choose from. Edit this list to add, remove or change a style.
+         shape: "round" (d = hole diameter, inches) or "rect" (w x h cutout in inches, shown upright; w is the short side)
+         look:  how the switch is drawn in the preview ("round", "round3", "slim", "wide")
+         colors: light colors offered for this switch (ids from SWITCH_COLORS below; "black" = no light)
+         mm:    the real cutout in millimeters, shown to the customer */
+    var SWITCH_TYPES = [
+      { id: "round-lit", name: "Round lighted rocker, 20 mm hole", shape: "round", d: 0.79, look: "round",
+        colors: ["red", "blue"], mm: "20 mm round hole",
+        note: "Waterproof round rocker with a lit LED, 12V, ON/OFF. Fits a 20 mm (0.79 in) round hole." },
+      { id: "slim-lit", name: "Slim snap-in rocker, blue LED", shape: "rect", w: 0.43, h: 1.1, look: "slim",
+        colors: ["blue"], mm: "11 x 28 mm slot",
+        note: "Slim snap-in rocker with a blue LED, 12V, ON/OFF. Fits an 11 x 28 mm (0.43 x 1.10 in) slot." },
+      { id: "round-3pos", name: "Round 3-position rocker (on / off / on)", shape: "round", d: 0.79, look: "round3",
+        colors: ["black"], mm: "20 mm round hole",
+        note: "Round rocker with three positions: ON / OFF / ON. No light. Fits a 20 mm (0.79 in) round hole." },
+      { id: "wide-led", name: "Large lighted rocker, 2 LEDs", shape: "rect", w: 0.84, h: 1.43, look: "wide",
+        colors: ["red", "blue"], mm: "21.3 x 37 mm cutout",
+        note: "Large 5-pin rocker with two LEDs, 12V, ON/OFF. Fits a 21.3 x 37 mm (0.84 x 1.43 in) cutout." }
+    ];
+
+    /* Common marine panel sizes, width x height in inches. suggest = switch count to preselect. */
+    var PRESETS = [
+      { id: "bs8262", name: "4-switch Contura panel: 5.25 x 3.75 in", w: 5.25, h: 3.75, n: 4, src: "Blue Sea Systems 8262, Contura 4 Position" },
+      { id: "tx6",    name: "6-switch Contura panel: 8.30 x 3.17 in", w: 8.30, h: 3.17, n: 6, src: "Techno Express 6 Switch Contura V Panel" },
+      { id: "bs8261", name: "8-switch Contura panel: 9.37 x 3.75 in", w: 9.37, h: 3.75, n: 8, src: "Blue Sea Systems 8261, Contura 8 Position" },
+      { id: "bs1216", name: "4-switch 360 panel: 4.88 x 4.75 in", w: 4.88, h: 4.75, n: 4, src: "Blue Sea Systems 1216, 360 Panel 4 Position" },
+      { id: "bs1225", name: "8-switch 360 panel, wide: 9.25 x 4.75 in", w: 9.25, h: 4.75, n: 8, src: "Blue Sea Systems 1225, 360 Panel 8 Position" },
+      { id: "bs1200", name: "8-switch 360 panel, tall: 4.88 x 7.75 in", w: 4.88, h: 7.75, n: 8, src: "Blue Sea Systems 1200, 360 Panel 8 Position" },
+      { id: "bs1217", name: "12-switch 360 panel: 9.25 x 7.75 in", w: 9.25, h: 7.75, n: 12, src: "Blue Sea Systems 1217, 360 Panel 12 Position" },
+      { id: "bs8263", name: "Single bilge-style panel: 2.25 x 3.75 in", w: 2.25, h: 3.75, n: 1, src: "Blue Sea Systems 8263, Contura Bilge Pump Control" },
+      { id: "custom", name: "Custom size (enter your own)", custom: true }
+    ];
+
+    var TEMPLATES = [
+      { id: "black",   name: "Clean Black",      text: "#ffffff" },
+      { id: "walleye", name: "Pifer Walleye",    text: "#f3edd9" },
+      { id: "bay",     name: "Saginaw Bay Map",  text: "#e6f1f3" },
+      { id: "camo",    name: "Camo",             text: "#f4f0e0" },
+      { id: "carbon",  name: "Carbon Fiber",     text: "#ffffff" },
+      { id: "brushed", name: "Brushed Aluminum", text: "#14181b" }
+    ];
+    var TEXT_COLORS = [
+      { id: "auto", name: "Match the style", hex: null },
+      { id: "white", name: "White", hex: "#ffffff" },
+      { id: "cream", name: "Cream", hex: "#f3edd9" },
+      { id: "gold", name: "Gold", hex: "#e0b13a" },
+      { id: "black", name: "Black", hex: "#111111" },
+      { id: "red", name: "Red", hex: "#e04848" },
+      { id: "blue", name: "Light blue", hex: "#8fd0f0" }
+    ];
+    var SWITCH_COLORS = [
+      { id: "red", name: "Red", hex: "#c0262d" },
+      { id: "blue", name: "Blue", hex: "#1f5fbf" },
+      { id: "green", name: "Green", hex: "#1f9a4a" },
+      { id: "amber", name: "Amber", hex: "#d98a12" },
+      { id: "white", name: "White", hex: "#e8e8e8" },
+      { id: "black", name: "No light", hex: "#2b2b2b" }
+    ];
+
+    var FORM_ENDPOINT = {   /* same Google Form the site's contact form uses */
+      formAction: "https://docs.google.com/forms/d/e/1FAIpQLSdNNpgxHazDwoCTTkfk9XQLyutl-suVzUrtJir_0JizKzUnJw/formResponse",
+      nameEntry: "entry.1733856806",
+      emailEntry: "entry.783835526",
+      messageEntry: "entry.683380521"
+    };
+    var LOGO_SRC = "img/pifer-logo.webp?v=20261213f";
+    var FONT = "Helvetica Neue, Helvetica, Arial, sans-serif";
+    var MM = 25.4;
+
+    /* ---------- helpers ---------- */
+    function $(id) { return document.getElementById(id); }
+    function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+    function num(v, d) { var x = parseFloat(v); return isFinite(x) ? x : d; }
+    function f2(x) { return (Math.round(x * 100) / 100).toString(); }
+    function byId(list, id) { for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i]; return list[0]; }
+    function rng(seed) { var s = seed >>> 0; return function () { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; }
+    function shade(hex, f) {
+      var n = parseInt(hex.slice(1), 16), c = [n >> 16 & 255, n >> 8 & 255, n & 255], i;
+      for (i = 0; i < 3; i++) c[i] = Math.max(0, Math.min(255, Math.round(f >= 0 ? c[i] + (255 - c[i]) * f : c[i] * (1 + f))));
+      return "#" + ((1 << 24) + (c[0] << 16) + (c[1] << 8) + c[2]).toString(16).slice(1);
+    }
+    function rowCounts(n, r) {
+      var base = Math.floor(n / r), extra = n % r, out = [];
+      for (var i = 0; i < r; i++) out.push(base + (i < extra ? 1 : 0));
+      return out;
+    }
+
+    /* ---------- state ---------- */
+    var labels = [], rowHeads = [];
+    var logoData = null;
+    var lastSig = "";
+    var currentSvg = "";
+    var lastWarn = [];
+
+    function typeDims(s) {
+      var t = byId(SWITCH_TYPES, s.st), w, h;
+      if (t.shape === "round") { w = h = t.d; }
+      else { w = t.w; h = t.h; if (s.side) { var x = w; w = h; h = x; } }
+      return { t: t, w: w, h: h };
+    }
+
+    function readState() {
+      var p = byId(PRESETS, $("preset").value);
+      var w = p.custom ? num($("cw").value, 6) : p.w;
+      var h = p.custom ? num($("ch").value, 4) : p.h;
+      w = Math.min(24, Math.max(2, w)); h = Math.min(16, Math.max(2, h));
+      var holes = document.querySelector("input[name='holes']:checked").value;
+      return {
+        p: p.id, w: w, h: h,
+        n: parseInt($("count").value, 10) || 1,
+        arr: $("arr").value,
+        side: $("side").value === "side",
+        st: $("stype").value || SWITCH_TYPES[0].id,
+        title: $("title").value.trim(),
+        lab: labels.slice(), rh: rowHeads.slice(),
+        holes: holes,
+        hc: parseInt($("hc").value, 10) || 4,
+        hh: Math.max(0, num($("hh").value, 0)), hv: Math.max(0, num($("hv").value, 0)),
+        hox: $("hox").value === "" ? null : num($("hox").value, 0),
+        hoy: $("hoy").value === "" ? null : num($("hoy").value, 0),
+        tpl: (document.querySelector("input[name='tpl']:checked") || { value: "black" }).value,
+        tc: $("tc").value, ac: $("ac").value
+      };
+    }
+
+    /* ---------- layout ---------- */
+    var EDGE_X = 0.5, TOP = 0.32, BOT = 0.32, HEAD_H = 0.3, LABEL_H = 0.32, TITLE_H = 0.55;
+
+    function logoSize(s) { var lw = Math.min(2.2, s.w * 0.38, s.h * 0.55), lh = lw * 0.4; return { w: lw, h: lh }; }
+
+    function layoutFor(s, r) {
+      var td = typeDims(s), counts = rowCounts(s.n, r), maxC = Math.max.apply(null, counts);
+      var hasLabel = false, i;
+      for (i = 0; i < s.n; i++) if (s.lab[i]) hasLabel = true;
+      var titleBand = s.title ? TITLE_H : 0;
+      var logoBand = s.tpl === "walleye" ? logoSize(s).h + 0.2 : 0;
+      var y0 = TOP + titleBand, y1 = s.h - BOT - logoBand;
+      var bandH = (y1 - y0) / r;
+      var pitch = (s.w - 2 * EDGE_X) / maxC;
+      var labelH = hasLabel ? LABEL_H : 0;
+      var worstHead = 0;
+      for (i = 0; i < r; i++) if (s.rh[i]) worstHead = HEAD_H;
+      var needH = worstHead + td.h + labelH + 0.08;
+      var needW = td.w + 0.1;
+      return { td: td, counts: counts, maxC: maxC, y0: y0, y1: y1, bandH: bandH, pitch: pitch, labelH: labelH,
+               titleBand: titleBand, logoBand: logoBand, hasLabel: hasLabel,
+               fitsW: pitch >= needW, fitsH: bandH >= needH, slackW: pitch - needW, slackH: bandH - needH };
+    }
+
+    function rowsFor(s) {
+      if (s.arr === "one") return 1;
+      if (s.arr === "two") return Math.min(2, s.n);
+      var best = 1, bestScore = -1e9, r;
+      for (r = 1; r <= Math.min(s.n, 4); r++) {
+        var L = layoutFor(s, r);
+        var score;
+        if (L.fitsW && L.fitsH) {
+          var ratio = (L.pitch / L.bandH), ideal = (L.td.w + 0.35) / (L.td.h + 0.6);
+          score = 1000 - Math.abs(Math.log(ratio / ideal));
+        } else {
+          score = Math.min(L.slackW, L.slackH) - 100;
+        }
+        if (score > bestScore) { bestScore = score; best = r; }
+      }
+      return best;
+    }
+
+    function holePoints(s) {
+      var pts = [], cx, cy, hh = s.hh, hv = s.hv, x0, y0, c = s.hc, i;
+      x0 = s.hox === null ? (s.w - hh) / 2 : s.hox;
+      y0 = s.hoy === null ? (s.h - hv) / 2 : s.hoy;
+      if (c === 2) {
+        pts.push({ x: x0, y: y0 }); pts.push({ x: x0 + hh, y: y0 + hv });
+      } else if (c === 3) {
+        pts.push({ x: x0, y: y0 }); pts.push({ x: x0 + hh, y: y0 }); pts.push({ x: x0 + hh / 2, y: y0 + hv });
+      } else if (c === 4) {
+        pts.push({ x: x0, y: y0 }); pts.push({ x: x0 + hh, y: y0 }); pts.push({ x: x0, y: y0 + hv }); pts.push({ x: x0 + hh, y: y0 + hv });
+      } else {
+        var cols = c === 6 ? 3 : 4;
+        for (var rr = 0; rr < 2; rr++) for (i = 0; i < cols; i++) pts.push({ x: x0 + hh * i / (cols - 1), y: y0 + hv * rr });
+      }
+      return pts;
+    }
+
+    /* ---------- backgrounds ---------- */
+    function bgSvg(tpl, w, h, pre) {
+      var o = "", i, rr;
+      if (tpl === "black") {
+        o += '<defs><linearGradient id="' + pre + 'g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c1c1c"/><stop offset="1" stop-color="#0b0b0b"/></linearGradient></defs>';
+        o += '<rect width="' + w + '" height="' + h + '" fill="url(#' + pre + 'g)"/>';
+      } else if (tpl === "walleye") {
+        o += '<defs><linearGradient id="' + pre + 'g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14181a"/><stop offset="1" stop-color="#050708"/></linearGradient></defs>';
+        o += '<rect width="' + w + '" height="' + h + '" fill="url(#' + pre + 'g)"/>';
+        o += '<rect x="0.03" y="0.03" width="' + (w - 0.06) + '" height="' + (h - 0.06) + '" rx="0.14" fill="none" stroke="#e0b13a" stroke-width="0.04"/>';
+      } else if (tpl === "bay") {
+        var P = function (x, y) { return f2(x * w) + "," + f2(y * h); };
+        var land1 = "M0,0 L" + P(0.58, 0) + " C" + P(0.52, 0.18) + " " + P(0.68, 0.32) + " " + P(0.58, 0.48) + " C" + P(0.48, 0.64) + " " + P(0.33, 0.58) + " " + P(0.24, 0.74) + " C" + P(0.15, 0.88) + " " + P(0.1, 0.95) + " " + "0," + f2(h) + " Z";
+        var land2 = "M" + f2(w) + "," + f2(h) + " L" + f2(w) + "," + P(0, 0.5).split(",")[1] + " C" + P(0.9, 0.55) + " " + P(0.84, 0.78) + " " + P(0.74, 1) + " Z";
+        var coast = land1.replace(/^M0,0 L[^C]*/, "M" + P(0.58, 0) + " ").replace(/ Z$/, "").replace(/ L0,[0-9.]+$/, "");
+        o += '<defs><linearGradient id="' + pre + 'g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0c3344"/><stop offset="1" stop-color="#071d29"/></linearGradient></defs>';
+        o += '<rect width="' + w + '" height="' + h + '" fill="url(#' + pre + 'g)"/>';
+        var widths = [0.9, 0.7, 0.52, 0.36, 0.22, 0.1], ops = [0.05, 0.07, 0.09, 0.11, 0.14, 0.18];
+        for (i = 0; i < widths.length; i++) o += '<path d="' + land1 + '" fill="none" stroke="#6fc3d6" stroke-opacity="' + ops[i] + '" stroke-width="' + widths[i] + '" stroke-linejoin="round"/>';
+        for (i = 0; i < widths.length; i++) o += '<path d="' + land2 + '" fill="none" stroke="#6fc3d6" stroke-opacity="' + ops[i] + '" stroke-width="' + widths[i] + '" stroke-linejoin="round"/>';
+        o += '<path d="' + land1 + '" fill="#22404a" stroke="#9bd6e2" stroke-opacity="0.55" stroke-width="0.025"/>';
+        o += '<path d="' + land2 + '" fill="#22404a" stroke="#9bd6e2" stroke-opacity="0.55" stroke-width="0.025"/>';
+        o += '<g fill="#22404a" stroke="#9bd6e2" stroke-opacity="0.5" stroke-width="0.02"><ellipse cx="' + f2(0.7 * w) + '" cy="' + f2(0.3 * h) + '" rx="' + f2(0.03 * w) + '" ry="' + f2(0.03 * h) + '"/><ellipse cx="' + f2(0.76 * w) + '" cy="' + f2(0.36 * h) + '" rx="' + f2(0.018 * w) + '" ry="' + f2(0.02 * h) + '"/></g>';
+        o += '<g stroke="#9bd6e2" stroke-opacity="0.12" stroke-width="0.01">';
+        for (i = 1; i < 6; i++) o += '<path d="M' + f2(w * i / 6) + ',0V' + f2(h) + '"/>';
+        for (i = 1; i < 4; i++) o += '<path d="M0,' + f2(h * i / 4) + 'H' + f2(w) + '"/>';
+        o += '</g>';
+      } else if (tpl === "camo") {
+        var rand = rng(20261213);
+        var cols = ["#4a5230", "#2e341c", "#7b7449", "#1f2314", "#8a8456"];
+        o += '<rect width="' + w + '" height="' + h + '" fill="#59623a"/>';
+        var count = Math.min(70, Math.max(18, Math.round(w * h * 1.1)));
+        for (i = 0; i < count; i++) {
+          var cx = rand() * w, cy = rand() * h, rad = (0.25 + rand() * 0.55) * Math.min(1.1, Math.max(0.5, Math.min(w, h) * 0.3));
+          var pts = [], k = 7, ang;
+          for (var q = 0; q < k; q++) { ang = q / k * Math.PI * 2; var rv = rad * (0.6 + rand() * 0.7); pts.push([cx + Math.cos(ang) * rv * (1.3 + rand() * 0.5), cy + Math.sin(ang) * rv]); }
+          var d = "M" + f2((pts[0][0] + pts[k - 1][0]) / 2) + "," + f2((pts[0][1] + pts[k - 1][1]) / 2);
+          for (q = 0; q < k; q++) { var nx = pts[(q + 1) % k]; d += " Q" + f2(pts[q][0]) + "," + f2(pts[q][1]) + " " + f2((pts[q][0] + nx[0]) / 2) + "," + f2((pts[q][1] + nx[1]) / 2); }
+          o += '<path d="' + d + ' Z" fill="' + cols[Math.floor(rand() * cols.length)] + '"/>';
+        }
+        o += '<rect width="' + w + '" height="' + h + '" fill="#000" opacity="0.12"/>';
+      } else if (tpl === "carbon") {
+        o += '<defs><linearGradient id="' + pre + 'a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a3a3a"/><stop offset="1" stop-color="#101010"/></linearGradient>';
+        o += '<linearGradient id="' + pre + 'b" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2a2a"/><stop offset="1" stop-color="#0a0a0a"/></linearGradient>';
+        o += '<pattern id="' + pre + 'p" width="0.12" height="0.12" patternUnits="userSpaceOnUse">';
+        o += '<rect width="0.12" height="0.12" fill="#0d0d0d"/>';
+        o += '<rect x="0" y="0" width="0.06" height="0.06" fill="url(#' + pre + 'a)"/><rect x="0.06" y="0.06" width="0.06" height="0.06" fill="url(#' + pre + 'a)"/>';
+        o += '<rect x="0.06" y="0" width="0.06" height="0.06" fill="url(#' + pre + 'b)"/><rect x="0" y="0.06" width="0.06" height="0.06" fill="url(#' + pre + 'b)"/></pattern></defs>';
+        o += '<rect width="' + w + '" height="' + h + '" fill="url(#' + pre + 'p)"/>';
+      } else if (tpl === "brushed") {
+        o += '<defs><linearGradient id="' + pre + 'g" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b9bdc2"/><stop offset="0.3" stop-color="#d9dcdf"/><stop offset="0.55" stop-color="#a9adb2"/><stop offset="0.8" stop-color="#d3d6d9"/><stop offset="1" stop-color="#b3b7bc"/></linearGradient></defs>';
+        o += '<rect width="' + w + '" height="' + h + '" fill="url(#' + pre + 'g)"/>';
+        var r2 = rng(77), ly = 0;
+        while (ly < h) { ly += 0.012 + r2() * 0.02; o += '<path d="M0,' + f2(ly) + 'H' + f2(w) + '" stroke="' + (r2() > 0.5 ? "#fff" : "#000") + '" stroke-opacity="' + (0.03 + r2() * 0.12).toFixed(3) + '" stroke-width="0.008"/>'; }
+      }
+      return o;
+    }
+
+    /* ---------- switch drawing ---------- */
+    function switchSvg(x, y, td, accent, pre, side) {
+      var t = td.t, o = "", id = pre + "sw", look = t.look;
+      o += '<g transform="translate(' + f2(x) + ' ' + f2(y) + ')">';
+      if (t.shape === "round") {
+        var r = t.d / 2;
+        o += '<circle r="' + f2(r + 0.04) + '" fill="#050505" stroke="#444" stroke-width="0.02"/>';
+        o += '<circle r="' + f2(r * 0.8) + '" fill="url(#' + id + ')"/>';
+        if (look === "round3") {
+          o += '<path d="M' + f2(-r * 0.8) + ',0H' + f2(r * 0.8) + '" stroke="#000" stroke-opacity="0.6" stroke-width="0.02"/>';
+          o += '<rect x="-0.012" y="' + f2(-r * 0.55) + '" width="0.024" height="' + f2(r * 0.25) + '" fill="#fff" opacity="0.85"/>';
+          o += '<rect x="-0.012" y="' + f2(r * 0.3) + '" width="0.024" height="' + f2(r * 0.25) + '" fill="#fff" opacity="0.85"/>';
+        } else {
+          o += '<rect x="-0.012" y="' + f2(-r * 0.5) + '" width="0.024" height="' + f2(r * 0.28) + '" fill="#fff" opacity="0.9"/>';
+          o += '<circle cy="' + f2(r * 0.38) + '" r="' + f2(r * 0.1) + '" fill="none" stroke="#fff" stroke-width="0.02" opacity="0.9"/>';
+        }
+      } else {
+        var bw = t.w, bh = t.h, rot = side ? ' transform="rotate(-90)"' : "", ins = Math.min(0.07, bw * 0.16);
+        o += '<g' + rot + '>';
+        o += '<rect x="' + f2(-bw / 2) + '" y="' + f2(-bh / 2) + '" width="' + f2(bw) + '" height="' + f2(bh) + '" rx="0.05" fill="#050505" stroke="#444" stroke-width="0.02"/>';
+        o += '<rect x="' + f2(-bw / 2 + ins) + '" y="' + f2(-bh / 2 + ins) + '" width="' + f2(bw - 2 * ins) + '" height="' + f2(bh - 2 * ins) + '" rx="0.04" fill="url(#' + id + ')"/>';
+        var mk = Math.min(0.024, bw * 0.06);
+        o += '<rect x="' + f2(-mk / 2) + '" y="' + f2(-bh * 0.3) + '" width="' + f2(mk) + '" height="' + f2(bh * 0.14) + '" fill="#fff" opacity="0.9"/>';
+        o += '<circle cy="' + f2(bh * 0.22) + '" r="' + f2(Math.min(bw * 0.12, 0.06)) + '" fill="none" stroke="#fff" stroke-width="0.018" opacity="0.9"/>';
+        if (look === "wide") {
+          o += '<circle cx="0" cy="' + f2(-bh / 2 + 0.2) + '" r="0.035" fill="#fff" opacity="0.9"/><circle cx="0" cy="' + f2(bh / 2 - 0.2) + '" r="0.035" fill="#fff" opacity="0.9"/>';
+        }
+        o += '</g>';
+      }
+      return o + "</g>";
+    }
+
+    /* ---------- build the panel SVG ---------- */
+    function buildSvg(s, pre, opts) {
+      opts = opts || {};
+      var r = rowsFor(s), L = layoutFor(s, r), td = L.td, w = s.w, h = s.h, i, j, o = "";
+      var tpl = byId(TEMPLATES, s.tpl);
+      var tcDef = byId(TEXT_COLORS, s.tc);
+      var text = tcDef.hex || tpl.text;
+      var accent = byId(SWITCH_COLORS, s.ac).hex;
+      var rim = text;
+      o += '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 ' + f2(w) + " " + f2(h) + '"';
+      if (opts.sized) o += ' width="' + f2(w) + 'in" height="' + f2(h) + 'in"';
+      o += ' role="img" aria-label="Switch panel preview, ' + f2(w) + " by " + f2(h) + ' inches">';
+      o += '<defs><clipPath id="' + pre + 'clip"><rect width="' + f2(w) + '" height="' + f2(h) + '" rx="0.14"/></clipPath>';
+      o += '<linearGradient id="' + pre + 'sw" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="' + shade(accent, 0.35) + '"/><stop offset="0.55" stop-color="' + accent + '"/><stop offset="1" stop-color="' + shade(accent, -0.3) + '"/></linearGradient></defs>';
+      o += '<g clip-path="url(#' + pre + 'clip)">' + bgSvg(s.tpl, w, h, pre);
+      if (s.tpl !== "walleye") o += '<rect x="0.1" y="0.1" width="' + f2(w - 0.2) + '" height="' + f2(h - 0.2) + '" rx="0.09" fill="none" stroke="' + rim + '" stroke-opacity="0.45" stroke-width="0.025"/>';
+      o += '</g>';
+      o += '<rect width="' + f2(w) + '" height="' + f2(h) + '" rx="0.14" fill="none" stroke="#000" stroke-opacity="0.5" stroke-width="0.02"/>';
+
+      var tfont = 'font-family="' + FONT + '" font-weight="700" text-anchor="middle" fill="' + text + '"';
+      if (s.title) {
+        var tfs = Math.min(0.3, (w - 1.6) / (s.title.length * 0.7));
+        o += '<text x="' + f2(w / 2) + '" y="' + f2(TOP + 0.32) + '" font-size="' + f2(Math.max(0.12, tfs)) + '" letter-spacing="0.03em" ' + tfont + '>' + esc(s.title.toUpperCase()) + '</text>';
+      }
+
+      var idx = 0, minFs = 1, hp = holePoints(s);
+      for (i = 0; i < r; i++) {
+        var yb = L.y0 + i * L.bandH, headH = s.rh[i] ? HEAD_H : 0;
+        var inner = L.bandH - headH - L.labelH;
+        var cy = yb + headH + inner / 2 + 0.02;
+        if (s.rh[i]) {
+          var hy = yb + 0.17, ht = s.rh[i].toUpperCase();
+          var hfs = Math.min(0.2, (w - 2 * EDGE_X) / (ht.length * 0.8));
+          var tw = ht.length * hfs * 0.78 + 0.25;
+          o += '<g stroke="' + rim + '" stroke-opacity="0.7" stroke-width="0.022" stroke-linecap="round"><path d="M' + f2(EDGE_X) + ',' + f2(hy - 0.03) + 'H' + f2(w / 2 - tw / 2) + '"/><path d="M' + f2(w / 2 + tw / 2) + ',' + f2(hy - 0.03) + 'H' + f2(w - EDGE_X) + '"/></g>';
+          o += '<text x="' + f2(w / 2) + '" y="' + f2(hy + 0.02) + '" font-size="' + f2(hfs) + '" font-style="italic" letter-spacing="0.04em" ' + tfont + '>' + esc(ht) + '</text>';
+        }
+        var cnt = L.counts[i], startX = (w - cnt * L.pitch) / 2;
+        for (j = 0; j < cnt; j++, idx++) {
+          var cx = startX + L.pitch * (j + 0.5);
+          o += switchSvg(cx, cy, td, accent, pre, s.side);
+          var lb = (s.lab[idx] || "").toUpperCase();
+          if (lb) {
+            var fs = Math.min(0.17, (L.pitch - 0.08) / (lb.length * 0.7));
+            if (fs < minFs) minFs = fs;
+            o += '<text x="' + f2(cx) + '" y="' + f2(cy + td.h / 2 + 0.1 + Math.max(0.07, fs) * 0.95) + '" font-size="' + f2(Math.max(0.07, fs)) + '" letter-spacing="0.03em" ' + tfont + '>' + esc(lb) + '</text>';
+          }
+        }
+      }
+
+      if (s.tpl === "walleye") {
+        var ls = logoSize(s), href = logoData || LOGO_SRC;
+        o += '<image x="' + f2((w - ls.w) / 2) + '" y="' + f2(h - BOT - ls.h) + '" width="' + f2(ls.w) + '" height="' + f2(ls.h) + '" href="' + href + '" xlink:href="' + href + '" preserveAspectRatio="xMidYMid meet"/>';
+      }
+
+      /* mounting holes */
+      var bad = false;
+      if (s.holes === "new") {
+        var ins = 0.26, pos = [[ins, ins], [w - ins, ins], [ins, h - ins], [w - ins, h - ins]];
+        for (i = 0; i < 4; i++) o += '<circle cx="' + f2(pos[i][0]) + '" cy="' + f2(pos[i][1]) + '" r="0.085" fill="#05090b" stroke="' + rim + '" stroke-opacity="0.8" stroke-width="0.02" stroke-dasharray="0.04 0.03"/>';
+      } else {
+        for (i = 0; i < hp.length; i++) {
+          o += '<g><circle cx="' + f2(hp[i].x) + '" cy="' + f2(hp[i].y) + '" r="0.09" fill="#05090b" stroke="#ffd25a" stroke-width="0.025"/>';
+          o += '<path d="M' + f2(hp[i].x - 0.07) + ',' + f2(hp[i].y) + 'h0.14M' + f2(hp[i].x) + ',' + f2(hp[i].y - 0.07) + 'v0.14" stroke="#ffd25a" stroke-width="0.012"/></g>';
+        }
+        if (hp.length > 1 && !opts.thumb) {
+          var minX = Math.min.apply(null, hp.map(function (p) { return p.x; })), maxX = Math.max.apply(null, hp.map(function (p) { return p.x; }));
+          var minY = Math.min.apply(null, hp.map(function (p) { return p.y; })), maxY = Math.max.apply(null, hp.map(function (p) { return p.y; }));
+          var dim = 'font-family="' + FONT + '" font-weight="700" font-size="0.14" fill="#ffd25a" stroke="#000" stroke-width="0.06" paint-order="stroke" text-anchor="middle"';
+          if (maxX - minX > 0.3) o += '<path d="M' + f2(minX) + ',' + f2(minY - 0.22) + 'H' + f2(maxX) + '" stroke="#ffd25a" stroke-width="0.015"/><text x="' + f2((minX + maxX) / 2) + '" y="' + f2(minY - 0.27) + '" ' + dim + '>' + f2(maxX - minX) + ' in</text>';
+          if (maxY - minY > 0.3) o += '<path d="M' + f2(minX - 0.22) + ',' + f2(minY) + 'V' + f2(maxY) + '" stroke="#ffd25a" stroke-width="0.015"/><text transform="translate(' + f2(minX - 0.27) + ' ' + f2((minY + maxY) / 2) + ') rotate(-90)" ' + dim + '>' + f2(maxY - minY) + ' in</text>';
+        }
+      }
+      o += "</svg>";
+
+      /* warnings */
+      var warn = [];
+      if (!L.fitsW) warn.push("The switches are tight side to side. Try fewer switches per row, more rows, or a wider panel.");
+      if (!L.fitsH) warn.push("There isn&rsquo;t enough height for this many rows, labels and headers. Try one row" + (s.side ? "" : ", sideways switches") + " or a taller panel.");
+      if (minFs < 0.1) warn.push("Some labels are long and will be small. Shorter names look better.");
+      if (s.holes === "reuse") {
+        var hx = hp.map(function (p) { return p.x; }), hy2 = hp.map(function (p) { return p.y; });
+        if (Math.min.apply(null, hx) < 0.15 || Math.max.apply(null, hx) > w - 0.15 || Math.min.apply(null, hy2) < 0.15 || Math.max.apply(null, hy2) > h - 0.15)
+          warn.push("Your hole spacing doesn&rsquo;t fit inside this panel size. Check the size and measurements.");
+        else if (hitsSwitch(s, L, hp)) warn.push("A mounting hole lands on a switch spot. We&rsquo;ll work out the layout with you.");
+      }
+      return { svg: o, warn: warn, rows: r, layout: L };
+    }
+
+    function hitsSwitch(s, L, hp) {
+      var td = L.td, idx = 0, i, j, k, headRow;
+      for (i = 0; i < L.counts.length; i++) {
+        var yb = L.y0 + i * L.bandH, headH = s.rh[i] ? HEAD_H : 0, cy = yb + headH + (L.bandH - headH - L.labelH) / 2;
+        var startX = (s.w - L.counts[i] * L.pitch) / 2;
+        for (j = 0; j < L.counts[i]; j++) {
+          var cx = startX + L.pitch * (j + 0.5);
+          for (k = 0; k < hp.length; k++) if (Math.abs(hp[k].x - cx) < td.w / 2 + 0.09 && Math.abs(hp[k].y - cy) < td.h / 2 + 0.09) return true;
+        }
+      }
+      return false;
+    }
+
+    /* ---------- label inputs ---------- */
+    function rebuildLabels(counts) {
+      var wrap = $("labels"), html = "", idx = 0, i, j;
+      for (i = 0; i < counts.length; i++) {
+        html += '<div class="dz-rowhead">';
+        if (counts.length > 1) html += '<small>Row ' + (i + 1) + '</small>';
+        html += '<input type="text" maxlength="18" data-rh="' + i + '" placeholder="Row header (optional), e.g. LIGHTS" value="' + esc(rowHeads[i] || "") + '" autocomplete="off" aria-label="Row ' + (i + 1) + ' header">';
+        html += '</div>';
+        for (j = 0; j < counts[i]; j++, idx++) {
+          html += '<div class="dz-sw"><b>' + (idx + 1) + '</b><input type="text" maxlength="14" data-lab="' + idx + '" placeholder="Switch ' + (idx + 1) + ' name" value="' + esc(labels[idx] || "") + '" autocomplete="off" aria-label="Switch ' + (idx + 1) + ' name"></div>';
+        }
+      }
+      wrap.innerHTML = html;
+    }
+
+    /* ---------- light colors follow the chosen switch ---------- */
+    function refreshColors(keep) {
+      var t = byId(SWITCH_TYPES, $("stype").value), cur = keep || $("ac").value, html = "", i, ok = false;
+      for (i = 0; i < t.colors.length; i++) { var c = byId(SWITCH_COLORS, t.colors[i]); html += '<option value="' + c.id + '">' + c.name + "</option>"; if (c.id === cur) ok = true; }
+      $("ac").innerHTML = html;
+      $("ac").value = ok ? cur : t.colors[0];
+      $("ac").disabled = t.colors.length < 2;
+      $("side").disabled = t.shape === "round";
+    }
+
+    /* ---------- render ---------- */
+    function render(forceRebuild) {
+      var s = readState();
+      var td = typeDims(s);
+      var r = rowsFor(s), counts = rowCounts(s.n, r);
+      var sig = counts.join(",") + "|" + s.n;
+      if (forceRebuild || sig !== lastSig) { lastSig = sig; rebuildLabels(counts); }
+      s = readState();
+      var res = buildSvg(s, "m", {});
+      currentSvg = res.svg;
+      $("stage").innerHTML = res.svg;
+      $("dims").textContent = f2(s.w) + " x " + f2(s.h) + " in  (" + Math.round(s.w * MM) + " x " + Math.round(s.h * MM) + " mm)";
+      var wl = $("warn");
+      wl.hidden = !res.warn.length;
+      wl.innerHTML = res.warn.map(function (x) { return "<li>" + x + "</li>"; }).join("");
+      lastWarn = res.warn;
+      var p = byId(PRESETS, s.p);
+      $("custom").hidden = !p.custom;
+      $("presetNote").textContent = p.custom ? "Enter your panel width and height in inches." : "Size from: " + p.src + ". Dimensions are the panel faceplate.";
+      $("typeNote").textContent = byId(SWITCH_TYPES, s.st).note || "";
+      $("holeFields").hidden = s.holes !== "reuse";
+      $("holeNote").hidden = s.holes === "reuse";
+      var thumbs = document.querySelectorAll("[data-thumb]");
+      for (var i = 0; i < thumbs.length; i++) { if (!thumbs[i].dataset.done) { thumbs[i].dataset.done = "1"; thumbs[i].innerHTML = thumbSvg(thumbs[i].getAttribute("data-thumb")); } }
+      updateHash();
+    }
+
+    function thumbSvg(tpl) {
+      var w = 3, h = 1.8, s = { tpl: tpl, w: w, h: h };
+      var accent = "#c0262d";
+      var tcol = byId(TEMPLATES, tpl).text;
+      var o = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + w + " " + h + '" aria-hidden="true"><defs><linearGradient id="t' + tpl + 'sw" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="' + shade(accent, 0.35) + '"/><stop offset="0.55" stop-color="' + accent + '"/><stop offset="1" stop-color="' + shade(accent, -0.3) + '"/></linearGradient></defs>';
+      o += bgSvg(tpl, w, h, "t" + tpl);
+      for (var i = 0; i < 3; i++) o += '<rect x="' + (0.45 + i * 0.85) + '" y="0.45" width="0.55" height="0.75" rx="0.06" fill="#050505"/><rect x="' + (0.5 + i * 0.85) + '" y="0.5" width="0.45" height="0.65" rx="0.05" fill="url(#t' + tpl + 'sw)"/><rect x="' + (0.5 + i * 0.85) + '" y="1.4" width="0.45" height="0.07" fill="' + tcol + '" opacity="0.85"/>';
+      return o + "</svg>";
+    }
+
+    /* ---------- hash (shareable link) ---------- */
+    var hashTimer = 0;
+    function snapshot() {
+      var s = readState();
+      return { v: 1, p: s.p, w: s.w, h: s.h, n: s.n, arr: s.arr, side: s.side ? 1 : 0, st: s.st, title: s.title, lab: s.lab.slice(0, s.n), rh: s.rh,
+               holes: s.holes, hc: s.hc, hh: s.hh, hv: s.hv, hox: s.hox, hoy: s.hoy, tpl: s.tpl, tc: s.tc, ac: s.ac };
+    }
+    function encode(o) { return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); }
+    function decode(t) { t = t.replace(/-/g, "+").replace(/_/g, "/"); while (t.length % 4) t += "="; return JSON.parse(decodeURIComponent(escape(atob(t)))); }
+    function updateHash() {
+      clearTimeout(hashTimer);
+      hashTimer = setTimeout(function () { try { history.replaceState(null, "", "#d=" + encode(snapshot())); } catch (e) {} }, 400);
+    }
+    function applySnapshot(d) {
+      if (!d || typeof d !== "object") return;
+      if (d.p) $("preset").value = d.p;
+      if (d.w) $("cw").value = d.w;
+      if (d.h) $("ch").value = d.h;
+      if (d.n) $("count").value = d.n;
+      if (d.arr) $("arr").value = d.arr;
+      $("side").value = d.side ? "side" : "up";
+      if (d.st) { $("stype").value = d.st; refreshColors(d.ac); }
+      $("title").value = d.title || "";
+      labels = (d.lab || []).slice(); rowHeads = (d.rh || []).slice();
+      var rd = document.querySelector("input[name='holes'][value='" + (d.holes === "reuse" ? "reuse" : "new") + "']"); if (rd) rd.checked = true;
+      if (d.hc) $("hc").value = d.hc;
+      if (d.hh != null) $("hh").value = d.hh;
+      if (d.hv != null) $("hv").value = d.hv;
+      $("hox").value = d.hox == null ? "" : d.hox;
+      $("hoy").value = d.hoy == null ? "" : d.hoy;
+      var tr = document.querySelector("input[name='tpl'][value='" + d.tpl + "']"); if (tr) tr.checked = true;
+      if (d.tc) $("tc").value = d.tc;
+      if (d.ac && !$("ac").disabled) $("ac").value = d.ac;
+    }
+
+    /* ---------- summary & submit ---------- */
+    function summary(s, res) {
+      var L = res.layout, p = byId(PRESETS, s.p), t = byId(SWITCH_TYPES, s.st), lines = [], i, j, idx = 0;
+      lines.push("SWITCH PANEL DESIGN REQUEST (from the Design Your Switch Panel page)");
+      lines.push("");
+      lines.push("Panel size: " + f2(s.w) + " x " + f2(s.h) + " in (" + Math.round(s.w * MM) + " x " + Math.round(s.h * MM) + " mm)" + (p.custom ? " - custom size" : " - " + p.src));
+      lines.push("Switch style: " + t.name + " (" + t.mm + (t.shape === "rect" ? ", " + f2(t.w) + " x " + f2(t.h) + " in" : ", " + f2(t.d) + " in") + ")" + (s.side && t.shape === "rect" ? ", mounted sideways" : ""));
+      lines.push("Switches: " + s.n + " in " + res.rows + (res.rows === 1 ? " row" : " rows") + " (" + (s.arr === "auto" ? "auto grid" : s.arr === "one" ? "one row" : "two rows") + ")");
+      if (s.title) lines.push("Panel title: " + s.title);
+      for (i = 0; i < L.counts.length; i++) {
+        lines.push("Row " + (i + 1) + (s.rh[i] ? " header: " + s.rh[i] : "") );
+        for (j = 0; j < L.counts[i]; j++, idx++) lines.push("   " + (idx + 1) + ". " + (s.lab[idx] || "(blank / spare)"));
+      }
+      if (s.holes === "reuse") {
+        lines.push("Mounting holes: REUSE existing, " + s.hc + " holes, center to center " + f2(s.hh) + " in across x " + f2(s.hv) + " in up and down (outer holes)" + (s.hox !== null || s.hoy !== null ? "; first hole " + (s.hox !== null ? f2(s.hox) + " in from left edge" : "centered across") + ", " + (s.hoy !== null ? f2(s.hoy) + " in from top edge" : "centered up and down") : "; centered on panel"));
+      } else lines.push("Mounting holes: NEW holes, we place them");
+      lines.push("Style: " + byId(TEMPLATES, s.tpl).name + "; text color: " + byId(TEXT_COLORS, s.tc).name + "; light color: " + byId(SWITCH_COLORS, s.ac).name);
+      lines.push("");
+      lines.push("Customer: " + $("name").value.trim());
+      lines.push("Email: " + $("email").value.trim());
+      if ($("phone").value.trim()) lines.push("Phone: " + $("phone").value.trim());
+      if ($("boat").value.trim()) lines.push("Boat: " + $("boat").value.trim());
+      if ($("notes").value.trim()) { lines.push("Notes: " + $("notes").value.trim()); }
+      lines.push("");
+      lines.push("Open this design to see the drawing: " + location.origin + location.pathname + "#d=" + encode(snapshot()));
+      if (res.warn.length) lines.push("Preview warnings: " + res.warn.join(" ").replace(/&rsquo;/g, "'"));
+      return lines.join("\n");
+    }
+
+    function status(kind, text) { var el = $("status"); el.hidden = false; el.className = "dz-status is-" + kind; el.textContent = text; }
+
+    var emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    $("dz-form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      if ($("company").value) { status("success", "Thanks! We got your design and will get back to you soon."); return; }
+      var name = $("name").value.trim(), email = $("email").value.trim(), bad = false;
+      $("name").setAttribute("aria-invalid", name ? "false" : "true");
+      $("email").setAttribute("aria-invalid", emailRe.test(email) ? "false" : "true");
+      if (!name || !emailRe.test(email)) { status("error", !name ? "Please enter your name." : "Please enter a valid email."); (name ? $("email") : $("name")).focus(); return; }
+      var s = readState(), res = buildSvg(s, "m", {});
+      var msg = summary(s, res);
+      var btn = $("send"); btn.disabled = true; btn.textContent = "Sending…";
+      var body = new FormData();
+      body.append(FORM_ENDPOINT.nameEntry, name);
+      body.append(FORM_ENDPOINT.emailEntry, email);
+      body.append(FORM_ENDPOINT.messageEntry, msg);
+      fetch(FORM_ENDPOINT.formAction, { method: "POST", mode: "no-cors", body: body })
+        .then(function () { btn.textContent = "Sent"; status("success", "Thanks! We got your design and will get back to you soon. You can still download a picture of it below."); })
+        .catch(function () { btn.disabled = false; btn.textContent = "Send my design"; status("error", "Something went wrong. Try again, or use the contact form on the home page."); });
+    });
+
+    /* ---------- downloads ---------- */
+    function exportSvg() { var s = readState(); return buildSvg(s, "x", { sized: true }).svg; }
+    function saveBlob(blob, name) {
+      var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click();
+      setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+    }
+    $("dlSvg").addEventListener("click", function () { saveBlob(new Blob([exportSvg()], { type: "image/svg+xml" }), "pifer-switch-panel.svg"); });
+    $("dlPng").addEventListener("click", function () {
+      var s = readState(), svg = buildSvg(s, "x", {}).svg, scale = Math.min(200, 2400 / Math.max(s.w, s.h));
+      var img = new Image(), url = URL.createObjectURL(new Blob([svg], { type: "image/svg+xml" }));
+      img.onload = function () {
+        var c = document.createElement("canvas"); c.width = Math.round(s.w * scale); c.height = Math.round(s.h * scale);
+        var x = c.getContext("2d"); x.drawImage(img, 0, 0, c.width, c.height);
+        URL.revokeObjectURL(url);
+        c.toBlob(function (b) { if (b) saveBlob(b, "pifer-switch-panel.png"); else status("error", "Couldn't make the PNG. Try the SVG download."); }, "image/png");
+      };
+      img.onerror = function () { status("error", "Couldn't make the PNG. Try the SVG download."); };
+      img.src = url;
+    });
+    $("zoom").addEventListener("click", function () {
+      var st = $("stage"); st.classList.toggle("is-zoom"); this.textContent = st.classList.contains("is-zoom") ? "Fit" : "Zoom";
+    });
+
+    /* ---------- init ---------- */
+    function fill(sel, items, fn) { $(sel).innerHTML = items.map(fn).join(""); }
+    fill("preset", PRESETS, function (p) { return '<option value="' + p.id + '">' + esc(p.name) + "</option>"; });
+    fill("stype", SWITCH_TYPES, function (t) { return '<option value="' + t.id + '">' + esc(t.name) + "</option>"; });
+    $("typeWrap").hidden = SWITCH_TYPES.length < 2;
+    var cnt = ""; for (var n = 1; n <= 12; n++) cnt += '<option value="' + n + '">' + n + "</option>";
+    $("count").innerHTML = cnt;
+    fill("tc", TEXT_COLORS, function (c) { return '<option value="' + c.id + '">' + c.name + "</option>"; });
+    refreshColors("red");
+    $("tpls").innerHTML = TEMPLATES.map(function (t, i) {
+      return '<label><input type="radio" name="tpl" value="' + t.id + '"' + (i === 0 ? " checked" : "") + '><span class="dz-thumb" data-thumb="' + t.id + '"></span><em>' + t.name + "</em></label>";
+    }).join("");
+    $("preset").value = "bs8261"; $("count").value = 7;
+    labels = ["Nav", "Anchor", "Red", "Storage", "Bilge", "Livewell", "Aerator"]; rowHeads = ["Lights", "Water"];
+    $("arr").value = "two"; $("side").value = "up";
+    $("title").value = "";
+
+    if (/^#d=/.test(location.hash)) { try { applySnapshot(decode(location.hash.slice(3))); } catch (err) {} }
+
+    $("dz-form").addEventListener("change", function (e) {
+      var t = e.target;
+      if (t.id === "stype") refreshColors();
+      if (t.id === "preset") { var p = byId(PRESETS, t.value); if (!p.custom && p.n) { $("count").value = p.n; } }
+      render(false);
+    });
+    $("dz-form").addEventListener("input", function (e) {
+      var t = e.target;
+      if (t.hasAttribute("data-lab")) labels[parseInt(t.getAttribute("data-lab"), 10)] = t.value;
+      else if (t.hasAttribute("data-rh")) rowHeads[parseInt(t.getAttribute("data-rh"), 10)] = t.value;
+      else if (t.tagName !== "INPUT" && t.tagName !== "TEXTAREA") return;
+      if (t.type === "radio" || t.id === "name" || t.id === "email" || t.id === "phone" || t.id === "boat" || t.id === "notes" || t.id === "company") return;
+      render(false);
+    });
+    render(true);
+
+    /* preload the logo as a data URI so the PNG/SVG downloads include it */
+    var li = new Image();
+    li.onload = function () {
+      try {
+        var c = document.createElement("canvas"), cw = 700; c.width = cw; c.height = Math.round(cw * li.naturalHeight / li.naturalWidth);
+        c.getContext("2d").drawImage(li, 0, 0, c.width, c.height);
+        logoData = c.toDataURL("image/png"); render(false);
+      } catch (err) {}
+    };
+    li.src = LOGO_SRC;
+  })();
+  </script>
+  <script src="nav.js?v=20261213d"></script>
+</body>
+</html>
