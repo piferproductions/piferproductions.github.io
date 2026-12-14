@@ -264,11 +264,12 @@
               <p class="dz-sub">Lettering and logo</p>
               <div class="dz-swatches" id="lc"></div>
               <p class="dz-help" id="colorNote"></p>
-              <p class="dz-l dz-l--top">Logo</p>
+              <p class="dz-l dz-l--top">Logo or icon</p>
               <div class="dz-chips" role="radiogroup" aria-label="Logo">
-                <label><input type="radio" name="logo" value="none" checked><span>None</span></label>
+                <label><input type="radio" name="logo" value="none"><span>None</span></label>
                 <label><input type="radio" name="logo" value="pifer"><span>Pifer logo</span></label>
                 <label><input type="radio" name="logo" value="brand"><span>Boat brand text</span></label>
+                <label><input type="radio" name="logo" value="anchor"><span>Anchor icon</span></label>
               </div>
               <div id="brandWrap" hidden>
                 <label class="dz-l" for="brand">Boat brand or name</label>
@@ -283,14 +284,12 @@
                   <label><input type="radio" name="labpos" value="below" checked><span>Below the switches</span></label>
                 </div>
                 <p class="dz-help" id="labNote" hidden>In a single column, each label goes beside its switch and row headers go on the left.</p>
-                <p class="dz-l dz-l--top">Extra outline</p>
-                <div class="dz-chips" role="radiogroup" aria-label="Extra outline" id="outlineChips">
-                  <label><input type="radio" name="outline" value="none" checked><span>None</span></label>
-                  <label><input type="radio" name="outline" value="border"><span>Panel border</span></label>
-                  <label><input type="radio" name="outline" value="each"><span>Box around each switch</span></label>
-                  <label><input type="radio" name="outline" value="round"><span>Rounded outline around each switch</span></label>
-                  <label><input type="radio" name="outline" value="group"><span>Box around each group</span></label>
-                </div>
+                <p class="dz-l dz-l--top">Panel pinstripe</p><div class="dz-chips" role="radiogroup" aria-label="Panel pinstripe" id="chips-bd"></div>
+                <p class="dz-l dz-l--top">Corners</p><div class="dz-chips" role="radiogroup" aria-label="Corners" id="chips-cr"></div>
+                <p class="dz-l dz-l--top">Trim around each switch</p><div class="dz-chips" role="radiogroup" aria-label="Trim around each switch" id="chips-tr"></div>
+                <p class="dz-l dz-l--top">Grouping</p><div class="dz-chips" role="radiogroup" aria-label="Grouping" id="chips-gp"></div>
+                <p class="dz-l dz-l--top">Label style</p><div class="dz-chips" role="radiogroup" aria-label="Label style" id="chips-ls"></div>
+                <p class="dz-help" id="simpNote" hidden>Some trim was simplified automatically so everything fits this panel size.</p>
               </details>
             </fieldset>
 
@@ -386,51 +385,43 @@
     ];
     var MAX_PANEL_COLORS = 3;   /* panel color + lettering color, plus the switch light if it is lit */
 
-    /* Design themes. Each theme is a complete look: panel shape, background art, switch bezels and label style,
-       with its own default colors (panel, accent, lettering). Everything is flat color: raised or inset shapes and
-       lines at least 1 mm wide, no gradients or textures, nothing that needs more than 4 colors (panel, accent,
-       lettering and the red switches). The drawing code for each theme is in DECOR further down.
-       Fields: pc / ac / lc = default colors; labels = above | below; plate = which color sits behind each label
-       (P panel, A accent, T lettering) or none; tfill = label text color; stencil = bridges cut through label letters;
-       shape = rect | chamfer | round; holeIns = how far in new mounting holes sit; top / band / foot = space the theme
-       reserves at the top, a full-width band at the bottom, and a footer line. */
+    /* Design themes. A theme is a way of arranging and labeling the switches plus the trim around them:
+       how many rows, whether the switches are grouped, how each label looks, and what pinstripes, rings or frames go around the
+       panel, the groups and the switches. There is no background artwork: the panel is one solid color. Everything is flat color,
+       raised or inset lines at least 1 mm wide, at most 4 colors (panel, accent, lettering and the red switches).
+       Fields: pc / ac / lc = default colors; lay = layout; bd = panel pinstripe (none | single | double); cr = corners (square | round | cut);
+       tr = trim around each switch (none | ring | ring2 | square | ticks | hex); gp = grouping (none | divider | frames | frame | rest);
+       ls = label style (plain | rule | plaque | tag); labels = above | below; logo = default logo or icon (none | pifer | anchor). */
     var SW = 0.045;   /* line width in inches (about 1.1 mm) */
     var THEMES = [
-      { id: "split", name: "Two-Tone Split", pc: "black", ac: "orange", lc: "white", labels: "below", plate: "T", tfill: "P", hdr: "pill", gap: 0.12,
-        note: "An angled split between two panel colors. Each switch gets a clean ring where it crosses the seam." },
-      { id: "racing", name: "Racing Stripes", pc: "black", ac: "red", lc: "white", labels: "below", plate: null, tfill: "T", tbg: "A", gap: 0.15,
-        note: "Bold stripes run across the panel, with the labels set in the wide stripe." },
-      { id: "tactical", name: "Tactical", pc: "black", ac: "gray", lc: "tan", labels: "below", plate: null, tfill: "T", stencil: true, shape: "chamfer", holeIns: 0.44, gap: 0.1,
-        note: "Cut corners, hex bezels and bold, wide-spaced lettering." },
-      { id: "topo", name: "Topo", pc: "blue", ac: "tan", lc: "white", labels: "below", plate: "P", tfill: "T", hdr: "pill", gap: 0.12,
-        note: "Raised contour lines across the panel, with a solid pad behind each switch and label." },
-      { id: "flag", name: "Stars & Stripes", pc: "blue", ac: "red", lc: "white", labels: "below", plate: null, tfill: "T", gap: 0.1,
-        hdr: "text",
-        top: function (s) { return s.h >= 3.4 ? (s.h < 4.6 ? 0.74 : 0.82) : TOP_M; },
-        band: function (s) { return s.h >= 3.05 ? (wantsLogo(s) && s.h < 5.2 ? 0.48 : Math.min(0.85, s.h * 0.17)) : 0.27; },
-        note: "A row of stars across the top and a stripe field along the bottom." },
-      { id: "michigan", name: "Michigan", pc: "blue", ac: "yellow", lc: "white", labels: "below", plate: "P", tfill: "T", hdr: "pill", gap: 0.12,
-        foot: function (s) { return s.h >= 3.4 ? 0.44 : 0; },
-        note: "A raised Michigan outline (both peninsulas) behind the switches." },
-      { id: "shield", name: "Shield Bezels", pc: "black", ac: "tan", lc: "white", labels: "below", plate: "A", tfill: "P", plateR: 0.06, gap: 0.02,
-        note: "A shield-shaped bezel around each switch with a label tab underneath." },
-      { id: "retro", name: "Retro Marine", pc: "white", ac: "red", lc: "blue", labels: "below", plate: null, tfill: "T", shape: "round", holeIns: 0.46, gap: 0.1,
-        top: function (s) { return s.h >= 3.05 ? 0.98 : TOP_M; },
-        ownTitle: function (s) { return s.h >= 3.05; },
-        note: "A rounded panel with a double pinstripe border, porthole rings and a title ribbon. Type a panel title to put your own words on the ribbon." },
-      { id: "chevron", name: "Chevron Band", pc: "black", ac: "yellow", lc: "white", labels: "below", plate: null, tfill: "T", gap: 0.1,
-        band: function (s) { return s.h >= 3.05 ? Math.min(0.7, s.h * 0.13) : 0.32; },
-        note: "A bold chevron band along the bottom edge in the accent color." },
-      { id: "minimal", name: "Minimal Clean", pc: "black", ac: "gray", lc: "white", labels: "below", plate: null, tfill: "T", hdrA: true, gap: 0.08,
+      { id: "signature", name: "Pifer Signature", pc: "black", ac: "gray", lc: "white", lay: "rows", bd: "single", cr: "round", tr: "none", gp: "rest", ls: "plain", labels: "below", logo: "pifer",
+        note: "Modeled on our own panels: a thin pinstripe border, a header line over the first row, a framed second row, plain caps labels and the Pifer logo between two lines." },
+      { id: "plaque", name: "Label Plaques", pc: "black", ac: "tan", lc: "white", lay: "rows", bd: "single", cr: "square", tr: "none", gp: "none", ls: "plaque", labels: "below", logo: "pifer",
+        note: "Clean rows with a solid plaque under each switch and a pinstripe border." },
+      { id: "twin", name: "Twin Groups", pc: "blue", ac: "white", lc: "white", lay: "rows", bd: "single", cr: "round", tr: "ring", gp: "divider", ls: "rule", labels: "above", logo: "anchor",
+        note: "One row split into two groups by a divider line. Each switch has a ring and an underlined label above it." },
+      { id: "cluster", name: "Cluster Frames", pc: "black", ac: "tan", lc: "white", lay: "rows", bd: "double", cr: "round", tr: "none", gp: "frames", ls: "plain", labels: "below", logo: "pifer",
+        note: "Two groups of switches, each inside its own rounded frame, under a double pinstripe." },
+      { id: "dash", name: "Dash Frame", pc: "black", ac: "orange", lc: "white", lay: "rows", bd: "none", cr: "square", tr: "ring", gp: "frame", ls: "plain", labels: "below", logo: "pifer",
+        note: "All switches in one framed bar with divider lines between them, like a factory dash." },
+      { id: "offset", name: "Offset Rows", pc: "black", ac: "yellow", lc: "white", lay: "staggered", bd: "double", cr: "round", tr: "ring2", gp: "none", ls: "plain", labels: "below", logo: "anchor",
+        note: "Two staggered rows, double rings around each switch and a double pinstripe border." },
+      { id: "ticks", name: "Corner Ticks", pc: "green", ac: "white", lc: "white", lay: "grid", bd: "none", cr: "square", tr: "ticks", gp: "none", ls: "plain", labels: "above", logo: "none",
+        note: "A tidy grid with small corner marks around each switch and the labels above." },
+      { id: "tactical", name: "Tactical", pc: "black", ac: "gray", lc: "white", lay: "rows", bd: "single", cr: "cut", tr: "hex", gp: "none", ls: "tag", labels: "below", logo: "pifer",
+        note: "Cut corners, hexagon rings and outlined label tags." },
+      { id: "retro", name: "Retro Marine", pc: "white", ac: "red", lc: "blue", lay: "rows", bd: "double", cr: "round", tr: "ring2", gp: "none", ls: "rule", labels: "below", logo: "anchor",
+        note: "A light panel with a double pinstripe, double porthole rings, underlined labels and an anchor." },
+      { id: "minimal", name: "Minimal Clean", pc: "black", ac: "gray", lc: "white", lay: "rows", bd: "none", cr: "square", tr: "none", gp: "none", ls: "plain", labels: "below", logo: "none",
         note: "Just the switches and labels. Clean and simple." }
     ];
-    /* Michigan outline: real U.S. Census land boundary for the Lower and Upper Peninsulas (islands left out), simplified and projected, in a 1000 unit box. */
-    var MI_W = 982, MI_H = 1000;
-    var MI_D = "M441,989L469,962L482,927L502,896L512,863L517,825L515,782L511,760L476,668L476,659L486,644L489,631L485,607L479,592L490,579L509,542L515,503L511,482L531,473L534,445L544,446L550,434L558,439L566,437L569,427L581,413L589,396L593,398L598,392L600,396L596,406L594,402L589,407L595,421L592,419L585,433L587,435L591,431L591,442L588,442L585,455L586,468L592,469L600,447L595,447L601,433L606,430L603,454L596,460L594,470L600,472L617,438L619,382L640,366L660,366L675,360L674,356L667,356L657,351L651,336L650,329L656,319L664,315L672,306L670,300L664,297L688,300L692,296L690,294L698,293L699,296L719,306L729,315L735,317L735,313L747,314L761,319L771,330L776,343L795,344L814,358L822,357L837,368L844,367L849,370L850,367L850,372L863,382L859,385L859,387L865,400L871,404L871,420L878,424L868,421L863,415L856,419L854,426L857,427L853,428L857,440L871,449L877,479L871,496L869,543L864,545L855,558L856,555L851,553L844,559L841,583L837,588L839,593L828,594L827,604L819,601L816,604L806,603L798,619L796,639L793,645L799,659L826,674L844,652L847,650L846,654L850,653L862,628L870,622L870,618L861,618L861,616L872,615L878,606L902,601L907,594L914,590L933,596L942,603L957,640L959,672L967,699L969,736L982,779L975,794L975,816L969,842L961,852L954,852L949,857L953,851L948,851L952,845L945,844L953,835L955,836L955,831L947,828L934,835L932,841L938,845L937,850L930,849L925,857L924,877L919,886L914,886L915,889L902,893L898,897L895,906L894,932L887,934L887,940L884,940L887,946L885,944L885,949L881,948L878,959L874,957L871,959L868,968L863,970L856,980L858,992L856,989L851,989L854,994L688,1000L688,989ZM0,158L10,151L48,139L77,114L122,110L146,98L158,84L177,83L188,66L214,45L226,41L245,19L270,5L300,0L321,1L331,6L332,14L302,16L304,25L289,32L276,46L269,49L268,58L263,59L260,66L254,70L252,80L242,88L237,112L240,120L236,125L241,124L250,111L247,109L249,106L253,108L267,95L279,89L268,101L262,114L270,102L287,97L319,102L328,106L330,113L336,110L337,115L347,121L348,130L355,136L358,144L363,146L366,154L373,154L371,164L375,169L405,170L419,164L424,167L426,174L431,175L435,180L442,180L445,173L450,173L456,180L462,179L463,185L485,160L499,156L522,140L531,143L557,136L603,139L633,126L670,122L661,138L662,161L658,165L663,173L673,171L674,175L682,175L687,179L704,172L710,172L717,182L713,180L716,184L726,179L729,181L736,169L754,171L760,164L772,164L774,169L769,184L775,212L769,219L766,213L761,213L754,221L760,228L765,224L772,225L776,230L784,233L779,240L790,253L795,251L800,258L798,264L790,261L788,265L773,259L765,259L766,262L755,258L756,263L744,263L744,266L739,265L741,267L734,263L737,260L735,257L739,258L735,256L730,255L731,261L725,256L722,261L721,252L713,251L707,247L703,251L703,260L699,262L697,266L700,270L697,271L698,278L701,282L695,284L685,278L684,274L675,269L663,254L623,240L618,243L614,238L610,241L603,239L584,262L565,259L555,262L551,265L553,270L533,262L516,262L508,266L502,272L499,291L491,292L488,297L477,300L476,306L471,306L470,314L465,315L467,325L455,317L454,311L459,309L460,304L466,299L465,294L473,295L471,291L477,281L476,276L471,274L463,285L454,284L450,279L446,280L448,291L443,293L445,295L441,296L439,304L427,307L423,313L419,286L426,277L425,273L422,272L417,280L419,282L412,288L411,298L415,301L409,306L411,306L395,318L378,351L379,355L366,378L346,403L347,412L338,410L329,399L332,384L340,370L339,365L334,361L327,368L315,370L313,365L310,367L315,359L314,354L322,342L317,332L322,331L324,327L318,316L323,311L312,298L301,298L298,291L288,294L281,289L288,278L284,276L284,269L266,262L257,264L250,257L246,260L240,256L236,257L234,252L224,255L223,253L221,258L214,258L213,254L206,251L201,253L199,250L197,252L163,232L37,198L25,169L18,169L17,165L12,166L11,160L3,164Z";
-    
+    var TRIM_NAMES = { none: "None", ring: "Single ring", ring2: "Double ring", square: "Rounded square", ticks: "Corner ticks", hex: "Hexagon" };
+    var BORDER_NAMES = { none: "None", single: "Single pinstripe", double: "Double pinstripe" };
+    var CORNER_NAMES = { square: "Square", round: "Rounded", cut: "Cut corners" };
+    var GROUP_NAMES = { none: "None", divider: "Two groups, divider line", frames: "Two groups, each framed", frame: "One frame around the row", rest: "Frame the lower rows" };
+    var LABSTYLE_NAMES = { plain: "Plain", rule: "Underlined", plaque: "Plaque", tag: "Outlined tag" };
     var LAYOUT_NAMES = { rows: "Rows", staggered: "Staggered", grid: "Grid", column: "Single column" };
-    var OUTLINE_NAMES = { none: "None", border: "Panel border", each: "Box around each switch", round: "Rounded outline around each switch", group: "Box around each group" };
-    var LOGO_NAMES = { none: "None", pifer: "Pifer logo", brand: "Boat brand text" };
+    var LOGO_NAMES = { none: "None", pifer: "Pifer logo", brand: "Boat brand text", anchor: "Anchor icon" };
 
     /* Josh's real one-color PIFER walleye logo (vector), drawn in the lettering color. Do not replace with a drawn fish. */
     var LOGO_VIEWBOX = [1.85, 5.13, 71.33997803, 26.54000549];
@@ -488,6 +479,7 @@
       return { t: t, w: w, h: h };
     }
 
+    function rv(name, d) { var e = document.querySelector("input[name='" + name + "']:checked"); return e ? e.value : d; }
     function readState() {
       var p = byId(PRESETS, $("preset").value);
       var w = p.custom ? num($("cw").value, 6) : p.w;
@@ -508,12 +500,12 @@
         hox: $("hox").value === "" ? null : num($("hox").value, 0),
         hoy: $("hoy").value === "" ? null : num($("hoy").value, 0),
         th: (document.querySelector("input[name='theme']:checked") || { value: THEMES[0].id }).value,
+        bd: rv("bd", "none"), cr: rv("cr", "square"), tr: rv("tr", "none"), gp: rv("gp", "none"), ls: rv("ls", "plain"),
         pc: (document.querySelector("input[name='pc']:checked") || { value: THEMES[0].pc }).value,
         ac: (document.querySelector("input[name='ac']:checked") || { value: THEMES[0].ac }).value,
         lc: (document.querySelector("input[name='lc']:checked") || { value: THEMES[0].lc }).value,
-        logo: (document.querySelector("input[name='logo']:checked") || { value: "none" }).value,
+        logo: rv("logo", "none"),
         brand: $("brand").value.trim(),
-        outline: (document.querySelector("input[name='outline']:checked") || { value: "none" }).value,
         labels: (document.querySelector("input[name='labpos']:checked") || { value: "below" }).value
       };
     }
@@ -522,87 +514,95 @@
     var HEAD_H = 0.3, LABEL_H = 0.32, TITLE_H = 0.55, ABOVE_H = 0.3, SEC_HEAD_H = 0.36;
 
     var LOGO_RATIO = LOGO_VIEWBOX[3] / LOGO_VIEWBOX[2];
-    function logoSize(s) { var lw = Math.min(2.4, s.w * 0.36, s.h * 0.8); return { w: lw, h: lw * LOGO_RATIO }; }
+    function logoSize(s) { var lw = s.h < 3.05 ? Math.min(1.5, s.w * 0.22) : Math.min(2.4, s.w * 0.36, s.h * 0.8); return { w: lw, h: lw * LOGO_RATIO }; }
     function brandPlate(s) { var txt = (s.brand || "BRAND").toUpperCase(); var pw = Math.min(s.w * 0.7, Math.max(1.4, txt.length * 0.22 + 0.5)); return { w: pw, h: 0.42, txt: txt }; }
 
     function colorOf(id) { return byId(COLORS, id); }
     function themeOf(s) { return byId(THEMES, s.th); }
     function defaultLettering(pcId) { return colorOf(pcId).dark ? "white" : "black"; }
-    function wantsLogo(s) { return s.logo === "pifer" || s.logo === "brand"; }
+    function wantsLogo(s) { return s.logo === "pifer" || s.logo === "brand" || s.logo === "anchor"; }
+    function markW(s) { return s.logo === "pifer" ? logoSize(s).w : s.logo === "anchor" ? 0.62 : brandPlate(s).w; }
+    function markH(s) { return s.logo === "pifer" ? logoSize(s).h : s.logo === "anchor" ? 0.68 : brandPlate(s).h; }
     /* Short panels (strips) put the logo at the right end instead of along the bottom. */
     function sideLogo(s) { return wantsLogo(s) && s.h < 3.05; }
     function sideBand(s) {
       if (!sideLogo(s)) return 0;
-      return (s.logo === "pifer" ? logoSize(s).w : brandPlate(s).w) + 0.3;
+      return markW(s) + 0.3;
     }
     function bottomBand(s) {
       if (sideLogo(s)) return 0;
-      if (s.logo === "pifer") return logoSize(s).h + 0.2;
-      if (s.logo === "brand") return brandPlate(s).h + 0.2;
-      return 0;
+      return wantsLogo(s) ? markH(s) + 0.2 : 0;
     }
 
-    /* spacing, in inches. Boxes around a switch or group add a little padding. */
-    var EDGE_X = 0.5, TOP_M = 0.32, BOT_M = 0.3;
-    var GAP_SW_LABEL = 0.07, GAP_HEAD = 0.06, PAD_BOX = 0.08, PAD_GROUP = 0.1;
-
-    function outlinePad(s) { return (s.outline === "each" || s.outline === "round") ? PAD_BOX : 0; }
+    /* spacing, in inches */
+    var EDGE_X = 0.5, GAP_HEAD = 0.06, PAD_GROUP = 0.1, GAPU = 0.45;
+    function topM(s) { return s.bd === "double" ? 0.4 : s.bd === "single" ? 0.34 : 0.3; }
+    function botM(s) { return topM(s); }
+    var TRIM_M = { none: 0, ring: 0.14, ring2: 0.24, square: 0.15, ticks: 0.15, hex: 0.13 };
+    function shortPanel(s) { return s.h < 3.05; }
+    function bezelFor(td, s) {
+      var m = (TRIM_M[s.tr] || 0) * (shortPanel(s) ? 0.8 : 1), hw = td.w / 2 + m, hh = td.h / 2 + m;
+      if (s.tr === "hex" && td.t.shape === "round") { var ri = td.w / 2 + m; hw = ri / 0.866; hh = ri; }
+      return { hw: hw, hh: hh };
+    }
+    function clusterOn(s) { return (s.gp === "divider" || s.gp === "frames") && s.lay !== "column" && s.lay !== "staggered" && s.n >= 2; }
+    function frameKind(s) { return (s.gp === "frames" || s.gp === "frame" || s.gp === "rest") && s.lay !== "column" && s.lay !== "staggered" ? s.gp : ""; }
+    function rowFramed(s, r, i) { var k = frameKind(s); if (!k) return false; if (k === "rest") return r >= 2 && i >= 1; return true; }
+    function labExtra(s) { return s.ls === "rule" ? 0.1 : (s.ls === "plaque" || s.ls === "tag") ? 0.12 : 0; }
+    function labWidthK(s) { return 0.78; }
+    function labPad(s) { return s.ls === "plain" ? 0.12 : s.ls === "rule" ? 0.2 : 0.34; }
 
     function layoutFor(s, r) {
-      var th = themeOf(s);
       var td = typeDims(s), counts = rowCounts(s.n, r), maxC = Math.max.apply(null, counts), i;
       var sideLab = s.lay === "column";
-      var above = s.labels === "above", grp = s.outline === "group", stag = s.lay === "staggered";
+      var above = s.labels === "above", stag = s.lay === "staggered";
+      var anyFrame = false;
+      for (i = 0; i < r; i++) if (rowFramed(s, r, i)) anyFrame = true;
+      var clus = clusterOn(s) && maxC >= 2;
       var hasLabel = false;
       for (i = 0; i < s.n; i++) if (s.lab[i]) hasLabel = true;
-      var topBase = th.top ? th.top(s) : TOP_M;
-      var ownTitle = !!(th.ownTitle && th.ownTitle(s));
-      var titleBand = (s.title && !ownTitle) ? TITLE_H : 0;
+      var titleBand = s.title ? TITLE_H : 0;
       var logoBand = bottomBand(s);
-      var themeBand = th.band ? th.band(s) : 0, foot = th.foot ? th.foot(s) : 0;
-      var bandBot = logoBand ? s.h - BOT_M - logoBand : s.h;
-      var y0 = topBase + titleBand;
-      var y1 = themeBand ? bandBot - themeBand - 0.16 - foot : s.h - BOT_M - logoBand - foot;
+      var y0 = topM(s) + titleBand;
+      var y1 = s.h - botM(s) - logoBand;
       var bandH = (y1 - y0) / r;
-      var slots = maxC + (stag ? 0.5 : 0);
+      var slots = maxC + (stag ? 0.5 : 0) + (clus ? GAPU : 0);
       var sideB = sideBand(s);
       var pitch = (s.w - 2 * EDGE_X - sideB) / slots;
-      var bz = th.bez ? th.bez(td, s) : { hw: td.w / 2, hh: td.h / 2 };
-      var opad = Math.max(outlinePad(s), bz.hh - td.h / 2), padX = Math.max(outlinePad(s), bz.hw - td.w / 2), gpad = grp ? PAD_GROUP : 0;
-      var tight = false;
-      var anyHead = false;
-      for (i = 0; i < r; i++) if (s.rh[i]) anyHead = true;
-      var sideHead = s.lay === "column" && anyHead;
+      var bz = bezelFor(td, s);
+      var opad = bz.hh - td.h / 2, padX = bz.hw - td.w / 2, gpad = anyFrame ? PAD_GROUP : 0;
+      var tight = false, anyHead = false;
+      for (i = 0; i < r; i++) if (s.rh[i] && s.h >= 2.4) anyHead = true;
+      var sideHead = sideLab && anyHead;
 
-      /* natural sizes */
-      var labFs = 0.19, headFs = 0.2, gapL = th.gap !== undefined ? th.gap : GAP_SW_LABEL, headH = ((anyHead || grp) && !sideHead) ? 0.3 : 0;
-      var labH = hasLabel && !sideLab ? gapL + labFs * 1.05 : 0;
-      var fixed = td.h + 2 * opad + 2 * gpad + (grp ? 0.06 : 0);
+      var labFs = 0.19, headFs = 0.2, gapL = s.ls === "plain" ? 0.08 : 0.12, headH = (anyHead && !sideHead) ? 0.3 : 0, lx = labExtra(s);
+      var labH = hasLabel && !sideLab ? gapL + labFs * 1.05 + lx : 0;
+      var fixed = td.h + 2 * opad + 2 * gpad;
       var flex = labH + headH + (headH ? GAP_HEAD : 0);
       var k = 1;
       if (fixed + flex + 0.04 > bandH && flex > 0) k = Math.max(0.42, (bandH - fixed - 0.04) / flex);
-      labFs *= k; headFs *= k; gapL *= k; headH *= k;
-      labH = hasLabel && !sideLab ? gapL + labFs * 1.05 : 0;
+      labFs *= k; headFs *= k; gapL *= k; headH *= k; lx *= k;
+      labH = hasLabel && !sideLab ? gapL + labFs * 1.05 + lx : 0;
       var contentH = fixed + labH + headH + (headH ? GAP_HEAD * k : 0);
-      /* tight rows: shrink the gaps and allow smaller text (never the switch or its bezel) */
       if (contentH + 0.02 > bandH) {
         tight = true;
-        gapL = Math.min(gapL, 0.04); gpad = Math.min(gpad, 0.05);
-        fixed = td.h + 2 * opad + 2 * gpad + (grp ? 0.04 : 0);
-        labH = hasLabel && !sideLab ? gapL + labFs * 1.05 : 0;
+        gapL = Math.min(gapL, 0.05); gpad = Math.min(gpad, 0.05);
+        fixed = td.h + 2 * opad + 2 * gpad;
+        labH = hasLabel && !sideLab ? gapL + labFs * 1.05 + lx : 0;
         flex = labH + headH + (headH ? GAP_HEAD : 0);
         if (fixed + flex + 0.02 > bandH && flex > 0) {
           var k2 = Math.max(0.3, (bandH - fixed - 0.02) / flex);
-          labFs *= k2; headFs *= k2; gapL *= k2; headH *= k2; k *= k2;
+          labFs *= k2; headFs *= k2; gapL *= k2; headH *= k2; lx *= k2; k *= k2;
         }
-        labH = hasLabel && !sideLab ? gapL + labFs * 1.05 : 0;
+        labH = hasLabel && !sideLab ? gapL + labFs * 1.05 + lx : 0;
         contentH = fixed + labH + headH + (headH ? GAP_HEAD * k : 0);
+      } else if (anyFrame && bandH - contentH > 0.72) {
+        var grow = Math.min(0.5, (bandH - contentH - 0.7) / 2);
+        gpad += grow; contentH += 2 * grow;
       }
-      var labelH = !above ? labH : 0, labelAboveH = above ? labH : 0;
-      var needW = td.w + 2 * padX + 0.03 + (grp ? 0.1 : 0);
-      return { th: th, bz: bz, padX: padX, topBase: topBase, ownTitle: ownTitle, themeBand: themeBand, bandBot: bandBot, bandTop: bandBot - themeBand, foot: foot,
-               sideB: sideB, sideHead: sideHead, td: td, counts: counts, maxC: maxC, y0: y0, y1: y1, bandH: bandH, pitch: pitch, sideLab: sideLab, tight: tight, labelH: labelH, above: above, labelAboveH: labelAboveH,
-               titleBand: titleBand, logoBand: logoBand, hasLabel: hasLabel, grp: grp, stag: stag, opad: opad, gpad: gpad,
+      var needW = 2 * bz.hw + 0.03 + (anyFrame ? 0.1 : 0);
+      return { bz: bz, padX: padX, td: td, counts: counts, maxC: maxC, y0: y0, y1: y1, bandH: bandH, pitch: pitch, sideB: sideB, sideHead: sideHead, sideLab: sideLab,
+               tight: tight, above: above, stag: stag, clus: clus, anyFrame: anyFrame, opad: opad, gpad: gpad, titleBand: titleBand, logoBand: logoBand, hasLabel: hasLabel,
                labFs: labFs, headFs: headFs, gapL: gapL, headH: headH, labH: labH, k: k, contentH: contentH,
                fitsW: pitch >= needW, fitsH: contentH <= bandH + 0.005, slackW: pitch - needW, slackH: bandH - contentH };
     }
@@ -611,21 +611,23 @@
       if (s.forceRows) return Math.min(s.forceRows, s.n);
       if (s.lay === "column") return s.n;
       if (s.lay === "staggered") return Math.min(2, s.n);
-      var maxR = s.lay === "grid" ? Math.min(s.n, 4) : Math.min(s.n, 3), best = 1, bestScore = -1e9, r;
+      var maxR = s.lay === "grid" ? Math.min(s.n, 4) : Math.min(s.n, 3), best = 1, bestScore = -1e9, r, L, score;
+      var oneRow = s.gp === "divider" || s.gp === "frames" || s.gp === "frame";
+      if (oneRow) { L = layoutFor(s, 1); if (L.fitsW && L.fitsH) return 1; }
+      if (s.gp === "rest" && s.n >= 2 && maxR >= 2) { L = layoutFor(s, 2); if (L.fitsW && L.fitsH) return 2; }
       for (r = 1; r <= maxR; r++) {
-        var L = layoutFor(s, r), score;
+        L = layoutFor(s, r);
         if (L.fitsW && L.fitsH) {
           if (s.lay === "grid") {
-            /* grid: prefer a balanced block, more rows when there are many switches */
             var cols = Math.max.apply(null, L.counts);
             score = 1000 - Math.abs(cols - Math.ceil(Math.sqrt(s.n * 1.6))) * 2 - Math.abs(r - Math.ceil(s.n / Math.max(1, cols)));
           } else {
-            /* rows: as few rows as fit comfortably */
-            score = 1000 - (r - 1) * 10;
-            if (L.pitch > L.td.w * 3.2 && r === 1 && s.n > 6) score -= 30;
+            var fill = L.contentH / L.bandH, ml = 0, qq;
+            for (qq = 0; qq < s.n; qq++) if (s.lab[qq] && s.lab[qq].length > ml) ml = s.lab[qq].length;
+            score = 1000 - Math.abs(fill - 0.8) * 100 - (L.pitch > L.td.w * 4.2 ? 40 : 0) - (fill > 0.9 ? (fill - 0.9) * 400 : 0) - (L.k < 1 ? (1 - L.k) * 150 : 0) - (L.tight ? 60 : 0) - (ml * L.labFs * labWidthK(s) + labPad(s) > L.pitch * 0.92 ? 80 : 0) - (s.n >= 4 && Math.min.apply(null, L.counts) < 2 ? 200 : 0);
           }
         } else {
-          score = Math.min(L.slackW, L.slackH) - 100;
+          score = Math.min(L.slackW, L.slackH) - 1000;
         }
         if (score > bestScore) { bestScore = score; best = r; }
       }
@@ -697,393 +699,253 @@
 
     /* ---------- theme drawing helpers ---------- */
     function pts(a) { return a.map(function (p) { return f2(p[0]) + "," + f2(p[1]); }).join(" "); }
-    function bzShape(td, cx, cy, hw, hh, fill, stroke) {
-      var a = stroke ? ' stroke="' + stroke + '" stroke-width="' + SW + '"' : "";
-      if (td.t.shape === "round") return '<circle cx="' + f2(cx) + '" cy="' + f2(cy) + '" r="' + f2(hw) + '" fill="' + fill + '"' + a + '/>';
-      return '<rect x="' + f2(cx - hw) + '" y="' + f2(cy - hh) + '" width="' + f2(2 * hw) + '" height="' + f2(2 * hh) + '" rx="' + f2(Math.min(0.16, hw * 0.6)) + '" fill="' + fill + '"' + a + '/>';
-    }
-    function starPts(cx, cy, R) {
-      var p = [], k, a, rr;
-      for (k = 0; k < 10; k++) { a = -Math.PI / 2 + k * Math.PI / 5; rr = k % 2 ? R * 0.5 : R; p.push([cx + rr * Math.cos(a), cy + rr * Math.sin(a)]); }
-      return pts(p);
-    }
-    function hexPts(cx, cy, ri) {
-      var R = ri / 0.866, p = [], k, a;
-      for (k = 0; k < 6; k++) { a = -Math.PI / 2 + k * Math.PI / 3; p.push([cx + R * Math.cos(a), cy + R * Math.sin(a)]); }
-      return pts(p);
-    }
-    function shieldD(cx, cy, hw, hh) {
-      var top = cy - hh, bot = cy + hh, y1 = cy + hh * 0.08, rr = 0.09;
-      return "M" + f2(cx - hw) + "," + f2(top + rr) + "Q" + f2(cx - hw) + "," + f2(top) + " " + f2(cx - hw + rr) + "," + f2(top) + "H" + f2(cx + hw - rr) +
-             "Q" + f2(cx + hw) + "," + f2(top) + " " + f2(cx + hw) + "," + f2(top + rr) + "V" + f2(y1) +
-             "Q" + f2(cx + hw) + "," + f2(cy + hh * 0.66) + " " + f2(cx) + "," + f2(bot) +
-             "Q" + f2(cx - hw) + "," + f2(cy + hh * 0.66) + " " + f2(cx - hw) + "," + f2(y1) + "Z";
-    }
-    /* panel outline for each shape */
-    function panelPath(th, w, h) {
-      var c, r;
-      if (th.shape === "chamfer") { c = 0.3; return "M" + c + ",0H" + f2(w - c) + "L" + f2(w) + "," + c + "V" + f2(h - c) + "L" + f2(w - c) + "," + f2(h) + "H" + c + "L0," + f2(h - c) + "V" + c + "Z"; }
-      r = th.shape === "round" ? 0.45 : 0.12;
-      return "M" + r + ",0H" + f2(w - r) + "A" + r + "," + r + " 0 0 1 " + f2(w) + "," + r + "V" + f2(h - r) + "A" + r + "," + r + " 0 0 1 " + f2(w - r) + "," + f2(h) +
-             "H" + r + "A" + r + "," + r + " 0 0 1 0," + f2(h - r) + "V" + r + "A" + r + "," + r + " 0 0 1 " + r + ",0Z";
-    }
-    function chamferInset(w, h, c, d) {
-      var k = c + 0.4142 * d;
-      return "M" + f2(k) + "," + f2(d) + "H" + f2(w - k) + "L" + f2(w - d) + "," + f2(k) + "V" + f2(h - k) + "L" + f2(w - k) + "," + f2(h - d) + "H" + f2(k) + "L" + f2(d) + "," + f2(h - k) + "V" + f2(k) + "Z";
-    }
-
-    /* contour lines for the Topo theme: smooth hills, level lines spaced so no two lines ever get closer than about 0.2 in */
-    var topoCache = {};
-    function isoLines(F, nx, ny, st, lv) {
-      var W = nx + 1, P = {}, adj = {}, i, j, out = [];
-      function ep(kind, a, b) {
-        var key = kind + "_" + a + "_" + b;
-        if (!P[key]) {
-          var v0 = F[b * W + a], v1 = kind ? F[(b + 1) * W + a] : F[b * W + a + 1], t = (lv - v0) / (v1 - v0);
-          P[key] = kind ? [a * st, (b + t) * st] : [(a + t) * st, b * st];
-        }
-        return key;
-      }
-      function side(sd, a, b) { return sd === 0 ? ep(0, a, b) : sd === 1 ? ep(1, a + 1, b) : sd === 2 ? ep(0, a, b + 1) : ep(1, a, b); }
-      function link(a, b) { (adj[a] = adj[a] || []).push(b); (adj[b] = adj[b] || []).push(a); }
-      var TB = { 1: [[3, 0]], 2: [[0, 1]], 3: [[3, 1]], 4: [[1, 2]], 6: [[0, 2]], 7: [[3, 2]], 8: [[2, 3]], 9: [[0, 2]], 11: [[1, 2]], 12: [[3, 1]], 13: [[0, 1]], 14: [[3, 0]] };
-      for (j = 0; j < ny; j++) for (i = 0; i < nx; i++) {
-        var a0 = F[j * W + i] > lv, a1 = F[j * W + i + 1] > lv, a2 = F[(j + 1) * W + i + 1] > lv, a3 = F[(j + 1) * W + i] > lv;
-        var c = (a0 ? 1 : 0) | (a1 ? 2 : 0) | (a2 ? 4 : 0) | (a3 ? 8 : 0), sg, q;
-        if (c === 0 || c === 15) continue;
-        if (c === 5 || c === 10) {
-          var ctr = (F[j * W + i] + F[j * W + i + 1] + F[(j + 1) * W + i + 1] + F[(j + 1) * W + i]) / 4 > lv;
-          sg = ((c === 5) === ctr) ? [[0, 1], [2, 3]] : [[3, 0], [1, 2]];
-        } else sg = TB[c];
-        for (q = 0; q < sg.length; q++) link(side(sg[q][0], i, j), side(sg[q][1], i, j));
-      }
-      var seen = {}, key;
-      function walk(start) {
-        var path = [start], cur = start, nxt, k, nb;
-        seen[start] = 1;
-        for (;;) {
-          nb = adj[cur]; nxt = null;
-          for (k = 0; k < nb.length; k++) if (!seen[nb[k]]) { nxt = nb[k]; break; }
-          if (nxt === null) break;
-          seen[nxt] = 1; path.push(nxt); cur = nxt;
-        }
-        var closed = path.length > 2 && adj[cur].indexOf(start) >= 0;
-        out.push({ p: path.map(function (kk) { return P[kk]; }), closed: closed });
-      }
-      for (key in adj) if (!seen[key] && adj[key].length === 1) walk(key);
-      for (key in adj) if (!seen[key]) walk(key);
-      return out;
-    }
-    function topoD(w, h) {
-      var ck = f2(w) + "x" + f2(h);
-      if (topoCache[ck]) return topoCache[ck];
-      var st = 0.09, nx = Math.ceil(w / st) + 1, ny = Math.ceil(h / st) + 1, W = nx + 1, F = [], i, j, q;
-      var pk = [[0.14, 0.30, 1.0, 0.26], [0.74, 0.72, 0.95, 0.30], [0.50, 0.10, 0.5, 0.16], [0.96, 0.12, 0.55, 0.2], [0.30, 1.0, 0.6, 0.22], [0.56, 0.56, -0.25, 0.12]];
-      var m = Math.max(w, h) * 0.8;
-      for (j = 0; j <= ny; j++) for (i = 0; i <= nx; i++) {
-        var x = i * st, y = j * st, v = 0;
-        for (q = 0; q < pk.length; q++) { var dx = x - pk[q][0] * w, dy = y - pk[q][1] * h, sg = pk[q][3] * m; v += pk[q][2] * Math.exp(-(dx * dx + dy * dy) / (2 * sg * sg)); }
-        v += 0.05 * Math.sin(x * 1.1 + y * 0.7);
-        F[j * W + i] = v;
-      }
-      var fmin = 1e9, fmax = -1e9, gmax = 0;
-      for (j = 0; j < ny; j++) for (i = 0; i < nx; i++) {
-        var v0 = F[j * W + i], gx = (F[j * W + i + 1] - v0) / st, gy = (F[(j + 1) * W + i] - v0) / st, g = Math.sqrt(gx * gx + gy * gy);
-        if (g > gmax) gmax = g; if (v0 < fmin) fmin = v0; if (v0 > fmax) fmax = v0;
-      }
-      var dl = 0.2 * gmax, d = "", lv;
-      for (lv = fmin + dl * 0.4; lv < fmax; lv += dl) {
-        var lines = isoLines(F, nx, ny, st, lv);
-        for (i = 0; i < lines.length; i++) {
-          var p = lines[i].p, k;
-          if (p.length < 4) continue;
-          d += "M" + f2(p[0][0]) + "," + f2(p[0][1]);
-          for (k = 1; k < p.length; k++) d += "L" + f2(p[k][0]) + "," + f2(p[k][1]);
-          if (lines[i].closed) d += "Z";
-        }
-      }
-      topoCache[ck] = d;
-      return d;
-    }
-    function chevronD(w, y0, H) {
-      var p = H * 0.95, t = p * 0.5, dd = H * 0.46, d = "", x;
-      for (x = -p; x < w + p; x += p)
-        d += "M" + f2(x) + "," + f2(y0) + "H" + f2(x + t) + "L" + f2(x + t + dd) + "," + f2(y0 + H / 2) + "L" + f2(x + t) + "," + f2(y0 + H) + "H" + f2(x) + "L" + f2(x + dd) + "," + f2(y0 + H / 2) + "Z";
-      return d;
-    }
     function pill(x, y, w, h, fill, r) { return '<rect x="' + f2(x) + '" y="' + f2(y) + '" width="' + f2(w) + '" height="' + f2(h) + '" rx="' + f2(r === undefined ? h / 2 : r) + '" fill="' + fill + '"/>'; }
-
-    /* Drawing code for each theme. bg = behind everything, sw = behind each switch, fg = on top, holePad = clear the art around mounting holes. */
-    var DECOR = {};
-    DECOR.split = {
-      bg: function (C) {
-        var w = C.w, h = C.h, sk = h * 0.3, xm = w * 0.56;
-        return '<polygon points="' + pts([[xm + sk, 0], [w + 1, 0], [w + 1, h], [xm - sk, h]]) + '" fill="' + C.A + '"/>' +
-               '<polygon points="' + pts([[xm + sk - 0.32, 0], [xm + sk - 0.22, 0], [xm - sk - 0.22, h], [xm - sk - 0.32, h]]) + '" fill="' + C.T + '"/>';
-      },
-      sw: function (C, it) { var b = C.L.bz; return bzShape(C.td, it.x, it.y, b.hw, b.hh, C.T) + bzShape(C.td, it.x, it.y, b.hw - 0.07, b.hh - 0.07, C.P); }
-    };
-    function sq(s) { return s && s.h < 3.05 ? 0.5 : 1; }   /* short panels get slimmer bezels */
-    THEMES[0].bez = function (td, s) { var m = 0.16 * sq(s); return { hw: td.w / 2 + m, hh: td.h / 2 + m }; };
-
-    DECOR.racing = {
-      bg: function (C) {
-        var o = "", L = C.L, w = C.w, h = C.h, A = C.A, T = C.T;
-        if (C.s.lay === "column") {
-          var cx = C.items.length ? C.items[0].x : w / 2, bw = C.td.w + 0.6;
-          return '<rect x="' + f2(cx - bw / 2) + '" y="-1" width="' + f2(bw) + '" height="' + f2(h + 2) + '" fill="' + A + '"/>' +
-                 '<rect x="' + f2(cx - bw / 2 - 0.16) + '" y="-1" width="0.07" height="' + f2(h + 2) + '" fill="' + T + '"/>' +
-                 '<rect x="' + f2(cx + bw / 2 + 0.09) + '" y="-1" width="0.07" height="' + f2(h + 2) + '" fill="' + T + '"/>';
+    function lineP(x0, y0, x1, y1, col) { return '<path d="M' + f2(x0) + ',' + f2(y0) + 'L' + f2(x1) + ',' + f2(y1) + '" stroke="' + col + '" stroke-width="' + SW + '" stroke-linecap="butt" fill="none"/>'; }
+    function strokeRect(x0, y0, x1, y1, rx, col) { return '<rect x="' + f2(x0) + '" y="' + f2(y0) + '" width="' + f2(x1 - x0) + '" height="' + f2(y1 - y0) + '" rx="' + f2(rx) + '" fill="none" stroke="' + col + '" stroke-width="' + SW + '"/>'; }
+    function hexFlat(cx, cy, ri) {
+      var R = ri / 0.866, p = [], k, a;
+      for (k = 0; k < 6; k++) { a = k * Math.PI / 3; p.push([cx + R * Math.cos(a), cy + R * Math.sin(a)]); }
+      return pts(p);
+    }
+    /* trim drawn around one switch, in the accent color */
+    function trimSvg(s, td, bz, cx, cy, A) {
+      var k = s.tr, round = td.t.shape === "round", o = "", st = ' fill="none" stroke="' + A + '" stroke-width="' + SW + '"';
+      if (k === "none") return "";
+      if ((k === "hex") && !round) k = "square";
+      if (k === "ring" || k === "ring2") {
+        if (round) {
+          o += '<circle cx="' + f2(cx) + '" cy="' + f2(cy) + '" r="' + f2(bz.hw - 0.02) + '"' + st + '/>';
+          if (k === "ring2") o += '<circle cx="' + f2(cx) + '" cy="' + f2(cy) + '" r="' + f2(bz.hw - 0.115) + '"' + st + '/>';
+        } else {
+          o += '<rect x="' + f2(cx - bz.hw + 0.02) + '" y="' + f2(cy - bz.hh + 0.02) + '" width="' + f2(2 * bz.hw - 0.04) + '" height="' + f2(2 * bz.hh - 0.04) + '" rx="0.12"' + st + '/>';
+          if (k === "ring2") o += '<rect x="' + f2(cx - bz.hw + 0.115) + '" y="' + f2(cy - bz.hh + 0.115) + '" width="' + f2(2 * bz.hw - 0.23) + '" height="' + f2(2 * bz.hh - 0.23) + '" rx="0.08"' + st + '/>';
         }
-        C.rows.forEach(function (rw) {
-          var capH = 0.72 * L.labFs, y0 = rw.ly - capH - 0.11, y1 = rw.ly + 0.11, dir = L.above ? -1 : 1;
-          o += '<rect x="-1" y="' + f2(y0) + '" width="' + f2(w + 2) + '" height="' + f2(y1 - y0) + '" fill="' + A + '"/>';
-          var e = dir > 0 ? y1 : y0;
-          o += '<rect x="-1" y="' + f2(dir > 0 ? e + 0.08 : e - 0.08 - 0.07) + '" width="' + f2(w + 2) + '" height="0.07" fill="' + T + '"/>';
-          o += '<rect x="-1" y="' + f2(dir > 0 ? e + 0.23 : e - 0.23 - 0.07) + '" width="' + f2(w + 2) + '" height="0.07" fill="' + A + '"/>';
-        });
-        return o;
+      } else if (k === "square") {
+        o += '<rect x="' + f2(cx - bz.hw + 0.02) + '" y="' + f2(cy - bz.hh + 0.02) + '" width="' + f2(2 * bz.hw - 0.04) + '" height="' + f2(2 * bz.hh - 0.04) + '" rx="0.1"' + st + '/>';
+      } else if (k === "ticks") {
+        var x0 = cx - bz.hw + 0.02, x1 = cx + bz.hw - 0.02, y0 = cy - bz.hh + 0.02, y1 = cy + bz.hh - 0.02, t = 0.2;
+        o += '<path d="M' + f2(x0) + ',' + f2(y0 + t) + 'V' + f2(y0) + 'H' + f2(x0 + t) + 'M' + f2(x1 - t) + ',' + f2(y0) + 'H' + f2(x1) + 'V' + f2(y0 + t) +
+             'M' + f2(x1) + ',' + f2(y1 - t) + 'V' + f2(y1) + 'H' + f2(x1 - t) + 'M' + f2(x0 + t) + ',' + f2(y1) + 'H' + f2(x0) + 'V' + f2(y1 - t) + '"' + st + ' stroke-linejoin="miter"/>';
+      } else if (k === "hex") {
+        o += '<polygon points="' + hexFlat(cx, cy, bz.hh - 0.02) + '"' + st + ' stroke-linejoin="round"/>';
       }
-    };
+      return o;
+    }
 
-    THEMES[1].bez = function (td, s) { return s.lay === 'column' ? { hw: td.w / 2 + 0.46, hh: td.h / 2 } : { hw: td.w / 2, hh: td.h / 2 }; };
+    /* panel outline, and the pinstripe that follows it */
+    function cornerR(s) { return s.cr === "round" ? 0.32 : 0.12; }
+    function roundedPath(w, h, r, d) {
+      var rr = Math.max(0.03, r - d), x0 = d, y0 = d, x1 = w - d, y1 = h - d;
+      return "M" + f2(x0 + rr) + "," + f2(y0) + "H" + f2(x1 - rr) + "A" + f2(rr) + "," + f2(rr) + " 0 0 1 " + f2(x1) + "," + f2(y0 + rr) + "V" + f2(y1 - rr) + "A" + f2(rr) + "," + f2(rr) + " 0 0 1 " + f2(x1 - rr) + "," + f2(y1) +
+             "H" + f2(x0 + rr) + "A" + f2(rr) + "," + f2(rr) + " 0 0 1 " + f2(x0) + "," + f2(y1 - rr) + "V" + f2(y0 + rr) + "A" + f2(rr) + "," + f2(rr) + " 0 0 1 " + f2(x0 + rr) + "," + f2(y0) + "Z";
+    }
+    function panelPathS(s) {
+      if (s.cr === "cut") { var c = 0.3, w = s.w, h = s.h; return "M" + c + ",0H" + f2(w - c) + "L" + f2(w) + "," + c + "V" + f2(h - c) + "L" + f2(w - c) + "," + f2(h) + "H" + c + "L0," + f2(h - c) + "V" + c + "Z"; }
+      return roundedPath(s.w, s.h, cornerR(s), 0);
+    }
+    function borderPathS(s, d) {
+      if (s.cr === "cut") { var c = 0.3, k = c + 0.4142 * d, w = s.w, h = s.h; return "M" + f2(k) + "," + f2(d) + "H" + f2(w - k) + "L" + f2(w - d) + "," + f2(k) + "V" + f2(h - k) + "L" + f2(w - k) + "," + f2(h - d) + "H" + f2(k) + "L" + f2(d) + "," + f2(h - k) + "V" + f2(k) + "Z"; }
+      return roundedPath(s.w, s.h, cornerR(s), d);
+    }
 
-    DECOR.tactical = {
-      bg: function (C) { return '<path d="' + chamferInset(C.w, C.h, 0.3, 0.15) + '" fill="none" stroke="' + C.A + '" stroke-width="' + SW + '" stroke-linejoin="round"/>'; },
-      sw: function (C, it) { var b = C.L.bz; return '<polygon points="' + hexPts(it.x, it.y, b.hw) + '" fill="' + C.A + '" stroke="' + C.A + '" stroke-width="0.02" stroke-linejoin="round"/>' + bzShape(C.td, it.x, it.y, C.td.w / 2 + 0.07, C.td.h / 2 + 0.07, C.P); }
-    };
-    THEMES[2].bez = function (td, s) {
-      var ri = td.w / 2 + 0.14 * sq(s), R = ri / 0.866;
-      if (td.t.shape !== "round") R = Math.max(R, td.h / 2 + (td.w / 2) * 0.577 + 0.12 * sq(s));
-      return { hw: ri, hh: R };
-    };
+    /* the anchor icon: bold shapes only, no thin details */
+    function anchorSvg(cx, top, aw, color) {
+      var ah = aw * 1.1;
+      return '<svg x="' + f2(cx - aw / 2) + '" y="' + f2(top) + '" width="' + f2(aw) + '" height="' + f2(ah) + '" viewBox="0 0 100 110" aria-hidden="true">' +
+        '<g fill="none" stroke="' + color + '" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">' +
+        '<circle cx="50" cy="15" r="9"/><path d="M50,24V96"/><path d="M29,40H71"/><path d="M17,66C19,90 37,98 50,98C63,98 81,90 83,66"/></g>' +
+        '<g fill="' + color + '"><polygon points="3,70 31,70 17,46"/><polygon points="69,70 97,70 83,46"/></g></svg>';
+    }
+    function markSvg(s, cx, top, T, P) {
+      if (s.logo === "pifer") return logoSvg(cx, top, logoSize(s).w, T);
+      if (s.logo === "anchor") return anchorSvg(cx, top, markW(s), T);
+      return brandSvg(s, cx, top, T, P);
+    }
 
-    DECOR.topo = {
-      bg: function (C) { return '<path d="' + topoD(C.w, C.h) + '" fill="none" stroke="' + C.A + '" stroke-width="' + SW + '" stroke-linejoin="round" stroke-linecap="round"/>'; },
-      sw: function (C, it) { var b = C.L.bz; return bzShape(C.td, it.x, it.y, b.hw, b.hh, C.P, C.A); },
-      holePad: true
-    };
-    THEMES[3].bez = function (td, s) { var m = 0.17 * sq(s); return { hw: td.w / 2 + m, hh: td.h / 2 + m }; };
-
-    DECOR.flag = {
-      bg: function (C) {
-        var L = C.L, n = L.themeBand >= 0.6 ? 5 : 3, sh = L.themeBand / n, o = "", k;
-        for (k = 0; k < n; k++) o += '<rect x="-1" y="' + f2(L.bandTop + k * sh) + '" width="' + f2(C.w + 2) + '" height="' + f2(k === n - 1 && L.bandBot >= C.h - 0.01 ? sh + 1 : sh) + '" fill="' + (k % 2 ? C.T : C.A) + '"/>';
-        return o;
-      },
-      sw: function (C, it) { var b = C.L.bz; return bzShape(C.td, it.x, it.y, b.hw, b.hh, "none", C.T); },
-      fg: function (C) {
-        if (C.L.topBase <= TOP_M + 0.01) return "";
-        var o = "", cy = 0.46, R = 0.15, sp = 0.52, k, x0 = C.w / 2 - 2 * sp;
-        for (k = 0; k < 5; k++) o += '<polygon points="' + starPts(x0 + k * sp, cy, R) + '" fill="' + C.T + '"/>';
-        o += '<rect x="' + f2(EDGE_X) + '" y="' + f2(cy - 0.03) + '" width="' + f2(x0 - R - 0.2 - EDGE_X) + '" height="0.06" fill="' + C.T + '"/>';
-        o += '<rect x="' + f2(x0 + 4 * sp + R + 0.2) + '" y="' + f2(cy - 0.03) + '" width="' + f2(C.w - EDGE_X - (x0 + 4 * sp + R + 0.2)) + '" height="0.06" fill="' + C.T + '"/>';
-        return o;
-      }
-    };
-    THEMES[4].bez = function (td, s) { var m = 0.13 * sq(s); return { hw: td.w / 2 + m, hh: td.h / 2 + m }; };
-
-    DECOR.michigan = {
-      bg: function (C) {
-        if (C.h < 3.05) return '<rect x="0.15" y="0.15" width="' + f2(C.w - 0.3) + '" height="' + f2(C.h - 0.3) + '" rx="0.2" fill="none" stroke="' + C.A + '" stroke-width="0.06"/>' +
-          '<rect x="0.29" y="0.29" width="' + f2(C.w - 0.58) + '" height="' + f2(C.h - 0.58) + '" rx="0.12" fill="none" stroke="' + C.A + '" stroke-width="0.03"/>';
-        var S = Math.min(C.w * 0.8, C.h - 0.5), sc = S / 1000, cx = (C.w - C.L.sideB) / 2 - MI_W * sc / 2, cy = (C.h - C.L.foot) / 2 - MI_H * sc / 2 + 0.02;
-        return '<path transform="translate(' + f2(cx) + " " + f2(cy) + ") scale(" + (Math.round(sc * 10000) / 10000) + ')" d="' + MI_D + '" fill="' + C.A + '"/>';
-      },
-      sw: function (C, it) { var b = C.L.bz; return bzShape(C.td, it.x, it.y, b.hw, b.hh, C.P, C.T); },
-      fg: function (C) {
-        if (!C.L.foot) return "";
-        var t = "MICHIGAN", fs = 0.2, tw = t.length * fs * 0.95, y = C.L.y1 + 0.28;
-        return pill(C.w / 2 - tw / 2 - 0.22, y - 0.22, tw + 0.44, 0.34, C.P) +
-               '<text x="' + f2(C.w / 2) + '" y="' + f2(y) + '" font-family="' + FONT + '" font-weight="800" font-size="' + fs + '" letter-spacing="0.3em" text-anchor="middle" fill="' + C.T + '">' + t + '</text>';
-      },
-      holePad: true
-    };
-    THEMES[5].bez = function (td, s) { var m = 0.17 * sq(s); return { hw: td.w / 2 + m, hh: td.h / 2 + m }; };
-
-    DECOR.shield = {
-      sw: function (C, it) { var b = C.L.bz; return '<path d="' + shieldD(it.x, it.y, b.hw, b.hh) + '" fill="' + C.A + '"/><path d="' + shieldD(it.x, it.y, b.hw - 0.09, b.hh - 0.09) + '" fill="' + C.P + '"/>'; }
-    };
-    THEMES[6].bez = function (td, s) { return { hw: td.w / 2 + 0.17 * sq(s), hh: td.h / 2 + 0.3 * sq(s) }; };
-
-    DECOR.retro = {
-      bg: function (C) {
-        var w = C.w, h = C.h, o = "", k, ins = [0.07, 0.155];
-        for (k = 0; k < 2; k++) o += '<rect x="' + ins[k] + '" y="' + ins[k] + '" width="' + f2(w - 2 * ins[k]) + '" height="' + f2(h - 2 * ins[k]) + '" rx="' + f2(0.45 - ins[k]) + '" fill="none" stroke="' + C.T + '" stroke-width="0.04"/>';
-        if (C.L.ownTitle) {
-          var t = (C.s.title || "CONTROLS").toUpperCase(), fs = Math.min(0.27, (w - 2.4) / (t.length * 0.8)), rw = Math.max(2.4, Math.min(w - 1.6, t.length * fs * 0.8 + 1.1)), rh = 0.46, rx0 = (w - rw) / 2, ry0 = 0.3;
-          o += '<polygon points="' + pts([[rx0, ry0], [rx0 + rw, ry0], [rx0 + rw - 0.22, ry0 + rh / 2], [rx0 + rw, ry0 + rh], [rx0, ry0 + rh], [rx0 + 0.22, ry0 + rh / 2]]) + '" fill="' + C.A + '"/>';
-          o += '<text x="' + f2(w / 2) + '" y="' + f2(ry0 + rh / 2 + fs * 0.36) + '" font-family="' + FONT + '" font-weight="800" font-size="' + f2(Math.max(0.12, fs)) + '" letter-spacing="0.1em" text-anchor="middle" fill="' + C.P + '">' + esc(t) + '</text>';
-        }
-        return o;
-      },
-      sw: function (C, it) { var b = C.L.bz; return bzShape(C.td, it.x, it.y, b.hw - 0.1, b.hh - 0.1, "none", C.T) + bzShape(C.td, it.x, it.y, b.hw, b.hh, "none", C.T); }
-    };
-    THEMES[7].bez = function (td, s) { var m = 0.2 * sq(s); return { hw: td.w / 2 + m, hh: td.h / 2 + m }; };
-
-    DECOR.chevron = {
-      bg: function (C) {
-        var L = C.L;
-        return '<rect x="-1" y="' + f2(L.bandTop - 0.13) + '" width="' + f2(C.w + 2) + '" height="0.06" fill="' + C.A + '"/>' +
-               '<path d="' + chevronD(C.w, L.bandTop, L.themeBand) + '" fill="' + C.A + '"/>';
-      },
-      sw: function (C, it) { var b = C.L.bz; return bzShape(C.td, it.x, it.y, b.hw, b.hh, "none", C.A); }
-    };
-    THEMES[8].bez = function (td, s) { var m = 0.13 * sq(s); return { hw: td.w / 2 + m, hh: td.h / 2 + m }; };
-
-    DECOR.minimal = {};
+    function hitCR(cx, cy, r, o) { var dx = Math.max(o.x0 - cx, 0, cx - o.x1), dy = Math.max(o.y0 - cy, 0, cy - o.y1); return dx * dx + dy * dy < r * r; }
+    function hitCF(cx, cy, r, o) {
+      var inside = cx > o.x0 && cx < o.x1 && cy > o.y0 && cy < o.y1, d, dx, dy;
+      if (inside) d = Math.min(cx - o.x0, o.x1 - cx, cy - o.y0, o.y1 - cy);
+      else { dx = Math.max(o.x0 - cx, 0, cx - o.x1); dy = Math.max(o.y0 - cy, 0, cy - o.y1); d = Math.sqrt(dx * dx + dy * dy); }
+      return d < r;
+    }
 
     /* ---------- build the panel SVG ---------- */
-    function buildSvg(s, pre, opts) {
+    function core(s, pre, opts) {
       opts = opts || {};
-      var th = themeOf(s), dec = DECOR[th.id] || DECOR.minimal;
       var r = rowsFor(s), L = layoutFor(s, r), td = L.td, w = s.w, h = s.h, i, j, o = "";
       var P = colorOf(s.pc).hex, A = colorOf(s.ac).hex, T = colorOf(s.lc).hex;
       var swHex = byId(SWITCH_COLORS, DEFAULT_SWITCH_COLOR).hex;
-      var C = { s: s, th: th, w: w, h: h, P: P, A: A, T: T, pre: pre, L: L, td: td, items: [], rows: [] };
-      var lw = th.stencil ? 0.84 : 0.73, platePad = th.plate ? 0.3 : 0.08;
+      var C = { items: [], rows: [] }, obs = [], lwK = labWidthK(s), platePad = labPad(s), bz = L.bz;
+      var clusOn = L.clus, hasBorder = s.bd !== "none";
 
       /* pass 1: where every row, switch and label goes */
-      var idx = 0, hp = holePoints(s), rowTop = [];
+      var idx = 0, hp = holePoints(s);
       for (i = 0; i < r; i++) {
-        var yb = L.y0 + i * L.bandH, cnt = L.counts[i];
-        var off = L.bandH - L.contentH; if (off < 0) off = 0;
-        var top = yb + off / 2, headH = L.headH;
+        var cnt = L.counts[i], top, headH = L.headH;
+        if (L.anyFrame) { top = L.y0 + i * L.bandH + Math.max(0, L.bandH - L.contentH) / 2; }
+        else {
+          var step = Math.max(L.contentH, Math.min(L.bandH, L.contentH * 1.3 + 0.1)), blockH = (r - 1) * step + L.contentH;
+          top = L.y0 + Math.max(0, (L.y1 - L.y0 - blockH) / 2) + i * step;
+        }
         var blockTop = top + headH + (headH ? GAP_HEAD * L.k : 0);
-        var swTop = blockTop + L.gpad + L.labelAboveH + L.opad;
+        var swTop = blockTop + L.gpad + (L.above ? L.labH : 0) + L.opad;
         var cy = swTop + td.h / 2;
-        var shift = (L.stag && i === 1) ? L.pitch * 0.5 : 0;
-        var rowW = cnt * L.pitch;
-        var startX = (w - L.sideB - rowW) / 2 + shift - (L.stag ? L.pitch * 0.25 : 0);
-        if (L.stag && i === 1 && L.counts[0] === cnt) startX = (w - L.sideB - rowW) / 2 + L.pitch * 0.25;
-        if (L.stag && i === 0 && L.counts.length > 1 && L.counts[1] === cnt) startX = (w - L.sideB - rowW) / 2 - L.pitch * 0.25;
+        var leftN = (clusOn && cnt >= 2) ? Math.ceil(cnt / 2) : cnt, gapW = (clusOn && cnt >= 2) ? GAPU * L.pitch : 0;
+        var rowW = cnt * L.pitch + gapW;
+        var startX = (w - L.sideB - rowW) / 2;
+        if (L.stag) {
+          if (i === 1 && L.counts[0] === cnt) startX = (w - L.sideB - rowW) / 2 + L.pitch * 0.25;
+          else if (i === 0 && L.counts.length > 1 && L.counts[1] === cnt) startX = (w - L.sideB - rowW) / 2 - L.pitch * 0.25;
+          else startX = (w - L.sideB - rowW) / 2 + (i === 1 ? L.pitch * 0.25 : -L.pitch * 0.25);
+        }
         var ly = L.above ? cy - td.h / 2 - L.opad - L.gapL : cy + td.h / 2 + L.opad + L.gapL + L.labFs * 0.8;
-        var row = { i: i, top: top, cy: cy, startX: startX, rowW: rowW, cnt: cnt, headH: headH, ly: ly };
+        var row = { i: i, top: top, cy: cy, startX: startX, rowW: rowW, cnt: cnt, headH: headH, leftN: leftN, gapW: gapW, blockTop: blockTop };
         C.rows.push(row);
         for (j = 0; j < cnt; j++, idx++) {
-          var cx = startX + L.pitch * (j + 0.5), lb = (s.lab[idx] || "").toUpperCase(), it = { x: cx, y: cy, row: i, idx: idx, lab: lb, fs: L.labFs, anchor: "middle", lx: cx, ly: ly };
+          var cx = startX + L.pitch * (j + 0.5) + (j >= leftN ? gapW : 0), lb = (s.lab[idx] || "").toUpperCase();
+          var it = { x: cx, y: cy, row: i, idx: idx, lab: lb, fs: L.labFs, anchor: "middle", lx: cx, ly: ly };
           if (L.sideLab) {
-            it.anchor = "start"; it.lx = cx + td.w / 2 + L.padX + (L.grp ? PAD_BOX + 0.06 : 0) + 0.2;
-            it.fs = Math.min(0.19, L.labFs * 1.3);
-            if (lb) it.fs = Math.min(it.fs, (w - it.lx - 0.5) / (lb.length * lw));
+            it.anchor = "start"; it.lx = cx + bz.hw + 0.2; it.fs = Math.min(0.19, L.labFs * 1.3);
+            if (lb) it.fs = Math.min(it.fs, (w - it.lx - 0.5) / (lb.length * lwK));
             it.ly = cy + it.fs * 0.36;
-          } else if (lb) it.fs = Math.min(L.labFs, (L.pitch - platePad) / (lb.length * lw));
+          } else if (lb) it.fs = Math.min(L.labFs, (L.pitch - platePad) / (lb.length * lwK));
           C.items.push(it);
         }
       }
 
-      var tfont = 'font-family="' + FONT + '" font-weight="700" text-anchor="middle"';
-      var shapeD = panelPath(th, w, h);
+      /* every label on the panel uses the same size, set by the longest one that has to shrink */
+      if (!L.sideLab) {
+        var uf = 9, ui;
+        for (ui = 0; ui < C.items.length; ui++) if (C.items[ui].lab && C.items[ui].fs < uf) uf = C.items[ui].fs;
+        if (uf < 9) for (ui = 0; ui < C.items.length; ui++) C.items[ui].fs = uf;
+      }
+
+      var shapeD = panelPathS(s);
       o += '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + f2(w) + " " + f2(h) + '"';
       if (opts.sized) o += ' width="' + f2(w) + 'in" height="' + f2(h) + 'in"';
       o += ' role="img" aria-label="Switch panel preview, ' + f2(w) + " by " + f2(h) + ' inches">';
       o += '<defs><clipPath id="' + pre + 'clip"><path d="' + shapeD + '"/></clipPath></defs>';
       o += '<path d="' + shapeD + '" fill="' + P + '"/>';
       o += '<g clip-path="url(#' + pre + 'clip)">';
-      if (dec.bg) o += dec.bg(C);
-      if (s.outline === "border") o += '<rect x="0.13" y="0.13" width="' + f2(w - 0.26) + '" height="' + f2(h - 0.26) + '" rx="0.06" fill="none" stroke="' + T + '" stroke-width="' + SW + '"/>';
+      if (s.bd === "single" || s.bd === "double") o += '<path d="' + borderPathS(s, 0.15) + '" fill="none" stroke="' + A + '" stroke-width="' + SW + '"/>';
+      if (s.bd === "double") o += '<path d="' + borderPathS(s, 0.27) + '" fill="none" stroke="' + A + '" stroke-width="' + SW + '"/>';
 
-      /* panel title (the Retro Marine ribbon carries its own) */
-      if (s.title && !L.ownTitle) {
-        var tt = s.title.toUpperCase();
-        var tfs = Math.max(0.14, Math.min(0.3, (w - 1.6) / (tt.length * 0.75)));
-        var ty = L.topBase + 0.3, ttw = tt.length * tfs * 0.78;
-        if (th.plate) o += pill(w / 2 - ttw / 2 - 0.2, ty - tfs * 0.72 - 0.09, ttw + 0.4, tfs * 0.72 + 0.2, C[th.plate]);
-        o += '<text x="' + f2(w / 2) + '" y="' + f2(ty) + '" font-size="' + f2(tfs) + '" letter-spacing="0.05em" font-weight="800" font-family="' + FONT + '" text-anchor="middle" fill="' + (th.plate ? (th.tfill === "P" ? P : T) : T) + '">' + esc(tt) + '</text>';
+      /* panel title, with a line on each side */
+      if (s.title) {
+        var tt = s.title.toUpperCase(), tfs = Math.max(0.14, Math.min(0.3, (w - 2.6) / (tt.length * 0.8))), ty = topM(s) + 0.3, ttw = tt.length * tfs * 0.8;
+        o += '<text x="' + f2(w / 2) + '" y="' + f2(ty) + '" font-size="' + f2(tfs) + '" letter-spacing="0.06em" font-weight="800" font-style="italic" font-family="' + FONT + '" text-anchor="middle" fill="' + T + '">' + esc(tt) + '</text>';
+        if (hasBorder || s.tr !== "none" || s.gp !== "none") {
+          o += lineP(0.85, ty - tfs * 0.3, w / 2 - ttw / 2 - 0.18, ty - tfs * 0.3, A) + lineP(w / 2 + ttw / 2 + 0.18, ty - tfs * 0.3, w - 0.85, ty - tfs * 0.3, A);
+        }
       }
 
-      /* extra outlines, row headers */
+      /* groups: frames, dividers and row headers */
       var minFs = 1;
       for (i = 0; i < r; i++) {
-        var rw = C.rows[i], top2 = rw.top, headH2 = rw.headH, gx0, gx1;
-        if (L.grp) {
-          gx0 = rw.startX - 0.02; gx1 = rw.startX + rw.rowW + 0.02;
-          if (L.stag) { gx0 = EDGE_X - 0.1; gx1 = w - EDGE_X + 0.1; }
-          if (s.lay === "column") { var gw = Math.max(td.w, 0.5) + 2 * PAD_BOX + 0.12; gx0 = rw.startX + L.pitch / 2 - gw / 2; gx1 = gx0 + gw; }
-          var gy0 = top2 - 0.03, gy1 = top2 + L.contentH + 0.03;
-          o += '<rect x="' + f2(gx0) + '" y="' + f2(gy0) + '" width="' + f2(gx1 - gx0) + '" height="' + f2(gy1 - gy0) + '" rx="0.07" fill="none" stroke="' + T + '" stroke-width="' + SW + '"/>';
-        }
-        if (L.sideHead && s.rh[i]) {
-          var hs = s.rh[i].toUpperCase();
-          var hLeft = rw.startX + L.pitch * 0.5 - td.w / 2 - L.padX - (L.grp ? PAD_BOX + 0.06 : 0) - 0.2;
-          var hfs2 = Math.max(0.09, Math.min(0.17, (hLeft - EDGE_X + 0.25) / (hs.length * 0.75)));
-          o += '<text x="' + f2(hLeft) + '" y="' + f2(rw.cy + hfs2 * 0.35) + '" font-size="' + f2(hfs2) + '" letter-spacing="0.04em" font-family="' + FONT + '" font-weight="700" text-anchor="end" fill="' + T + '">' + esc(hs) + '</text>';
-        }
-        if (headH2) {
-          var ht = (s.rh[i] || "").toUpperCase();
-          if (ht) {
-            var hy = top2 + headH2 * 0.78;
-            var hfs = Math.min(L.headFs, (w - 2 * EDGE_X) / (ht.length * 0.8));
-            var htw = ht.length * hfs * 0.78 + 0.25, hcol = th.hdrA ? A : T, hx = (w - L.sideB) / 2;
-            if (th.hdr === "text") { /* text only */ }
-            else if (th.hdr === "pill") o += pill(hx - htw / 2 - 0.12, hy - hfs * 0.72 - 0.07, htw + 0.24, hfs * 0.72 + 0.14, th.plate ? C[th.plate] : P);
-            else if (!L.grp) o += '<g stroke="' + hcol + '" stroke-width="' + SW + '" stroke-linecap="round"><path d="M' + f2(EDGE_X) + ',' + f2(hy - hfs * 0.3) + 'H' + f2(hx - htw / 2) + '"/><path d="M' + f2(hx + htw / 2) + ',' + f2(hy - hfs * 0.3) + 'H' + f2(w - L.sideB - EDGE_X) + '"/></g>';
-            else o += '<path d="M' + f2(gx0) + ',' + f2(top2 + headH2 + GAP_HEAD * L.k * 0.5) + 'H' + f2(gx1) + '" stroke="' + T + '" stroke-width="' + SW + '"/>';
-            o += '<text x="' + f2(hx) + '" y="' + f2(hy) + '" font-size="' + f2(hfs) + '" letter-spacing="0.04em" font-family="' + FONT + '" font-weight="700" text-anchor="middle" fill="' + (th.hdr === "pill" && th.plate && th.tfill === "P" ? P : T) + '">' + esc(ht) + '</text>';
+        var rw = C.rows[i], top2 = rw.top, headH2 = rw.headH, ht = (s.rh[i] || "").toUpperCase();
+        var hy = top2 + headH2 * 0.78, hfs = Math.min(L.headFs, (w - 2 * EDGE_X - 1) / Math.max(1, ht.length * 0.8)), hx = (w - L.sideB) / 2;
+        var framed = rowFramed(s, r, i), kind = frameKind(s), overlap = framed && (kind === "rest" || kind === "frame");
+        var fTop = headH2 ? (overlap ? hy - L.headFs * 0.33 : top2 + headH2 * 0.95) : top2, fBot = top2 + L.contentH + 0.02, cl = [];
+        if (framed) {
+          if (kind === "frames" && rw.cnt >= 2 && clusOn) {
+            var a0 = rw.startX + 0.01, a1 = rw.startX + rw.leftN * L.pitch - 0.01, b0 = rw.startX + rw.leftN * L.pitch + rw.gapW + 0.01, b1 = rw.startX + rw.rowW - 0.01;
+            cl = [[a0, a1], [b0, b1]];
+          } else if (kind === "frames") cl = [[rw.startX + 0.01, rw.startX + rw.rowW - 0.01]];
+          else {
+            var fx0 = (fTop < 0.8 || fBot > h - 0.8) ? 0.8 : 0.36;
+            cl = [[fx0, w - fx0 - L.sideB]];
           }
+          for (j = 0; j < cl.length; j++) {
+            o += strokeRect(cl[j][0], fTop, cl[j][1], fBot, 0.14, A);
+            obs.push({ k: "f", x0: cl[j][0], x1: cl[j][1], y0: fTop, y1: fBot, row: i });
+          }
+        }
+        if (s.gp === "divider" && clusOn && rw.cnt >= 2) {
+          var dx0 = rw.startX + rw.leftN * L.pitch + rw.gapW / 2;
+          o += lineP(dx0, rw.blockTop + 0.02, dx0, top2 + L.contentH - 0.02, A);
+        }
+        if (kind === "frame" && framed && rw.cnt >= 2) {
+          for (j = 1; j < rw.cnt; j++) { var vx = rw.startX + L.pitch * j; o += lineP(vx, fTop + 0.2 + (overlap && ht ? 0.08 : 0), vx, fBot - 0.2, A); }
+        }
+        if (L.sideHead && ht) {
+          var hLeft = rw.startX + L.pitch * 0.5 - bz.hw - 0.2;
+          var hfs2 = Math.max(0.09, Math.min(0.17, (hLeft - EDGE_X + 0.25) / (ht.length * 0.75)));
+          o += '<text x="' + f2(hLeft) + '" y="' + f2(rw.cy + hfs2 * 0.35) + '" font-size="' + f2(hfs2) + '" letter-spacing="0.05em" font-family="' + FONT + '" font-weight="800" font-style="italic" text-anchor="end" fill="' + T + '">' + esc(ht) + '</text>';
+        }
+        if (headH2 && ht) {
+          var htw = ht.length * hfs * 0.8 + 0.3;
+          if (overlap) o += pill(hx - htw / 2, hy - hfs * 0.78, htw, hfs * 1.1, P, 0.03);
+          else if (hasBorder || s.tr !== "none" || s.gp !== "none") {
+            var ly2 = hy - hfs * 0.33;
+            o += lineP(0.85, ly2, hx - htw / 2, ly2, A) + lineP(hx + htw / 2, ly2, w - L.sideB - 0.85, ly2, A);
+          }
+          o += '<text x="' + f2(hx) + '" y="' + f2(hy) + '" font-size="' + f2(hfs) + '" letter-spacing="0.05em" font-family="' + FONT + '" font-weight="800" font-style="italic" text-anchor="middle" fill="' + T + '">' + esc(ht) + '</text>';
         }
       }
 
-      /* switches, bezels and labels */
+      /* switch trim and switches */
       var positions = [];
       for (i = 0; i < C.items.length; i++) {
         var m = C.items[i];
         positions.push({ x: m.x, y: m.y });
-        if (s.outline === "each" || s.outline === "round") {
-          var bw = Math.min(L.pitch - 0.06, Math.max(td.w, 0.5) + 2 * L.padX + 0.12);
-          var by0 = m.y - td.h / 2 - L.opad - (L.sideLab ? 0 : L.labelAboveH), by1 = m.y + td.h / 2 + L.opad + (L.sideLab ? 0 : L.labelH);
-          var rr = s.outline === "round" ? Math.min(0.22, bw / 2) : 0.03;
-          o += '<rect x="' + f2(m.x - bw / 2) + '" y="' + f2(by0) + '" width="' + f2(bw) + '" height="' + f2(by1 - by0) + '" rx="' + f2(rr) + '" fill="none" stroke="' + T + '" stroke-width="' + SW + '"/>';
-        }
-        if (dec.sw) o += dec.sw(C, m);
+        o += trimSvg(s, td, bz, m.x, m.y, A);
+        if (td.t.shape !== "round" || s.tr === "square" || s.tr === "ticks" || s.tr === "hex") obs.push({ k: "r", x0: m.x - bz.hw, x1: m.x + bz.hw, y0: m.y - bz.hh, y1: m.y + bz.hh, row: m.row, own: true });
+        else obs.push({ k: "c", cx: m.x, cy: m.y, r: bz.hw + (s.tr === "none" ? 0.05 : 0.02), row: m.row });
         o += switchSvg(m.x, m.y, td, swHex, pre, s.side);
       }
+
+      /* labels */
       for (i = 0; i < C.items.length; i++) {
         var q = C.items[i];
         if (!q.lab) continue;
-        var fs = Math.max(0.06, q.fs), capH = 0.72 * fs, tw = q.lab.length * fs * lw;
+        var fs = Math.max(0.06, q.fs), capH = 0.72 * fs, tw = q.lab.length * fs * lwK, fill = T;
         if (q.fs < minFs) minFs = q.fs;
-        if (th.plate) {
+        var ox0 = q.anchor === "start" ? q.lx : q.lx - tw / 2, ox1 = ox0 + tw, oy0 = q.ly - capH, oy1 = q.ly;
+        if (s.ls === "plaque" || s.ls === "tag") {
           var pw = tw + 0.26, ph = capH + 0.16, px = q.anchor === "start" ? q.lx - 0.13 : q.lx - pw / 2, py = q.ly - capH - 0.08;
-          o += pill(px, py, pw, ph, C[th.plate], th.plateR === undefined ? ph / 2 : th.plateR);
+          if (s.ls === "plaque") { o += pill(px, py, pw, ph, A, 0.05); fill = P; }
+          else o += '<rect x="' + f2(px) + '" y="' + f2(py) + '" width="' + f2(pw) + '" height="' + f2(ph) + '" rx="' + f2(ph / 2) + '" fill="none" stroke="' + A + '" stroke-width="' + SW + '"/>';
+          ox0 = px; ox1 = px + pw; oy0 = py; oy1 = py + ph;
+        } else if (s.ls === "rule") {
+          var ry = q.ly + fs * 0.32;
+          o += lineP(ox0 - 0.04, ry, ox1 + 0.04, ry, A);
+          oy1 = ry;
         }
-        var fill = th.tfill === "P" ? P : T, extra = "";
-        if (false && th.stencil) {
-          var mid = C.pre + "st" + q.idx, mx = q.anchor === "start" ? q.lx - 0.05 : q.lx - tw / 2 - 0.1;
-          o += '<mask id="' + mid + '" maskUnits="userSpaceOnUse" x="' + f2(mx) + '" y="' + f2(q.ly - capH - 0.1) + '" width="' + f2(tw + 0.25) + '" height="' + f2(capH + 0.2) + '">' +
-               '<rect x="' + f2(mx) + '" y="' + f2(q.ly - capH - 0.1) + '" width="' + f2(tw + 0.25) + '" height="' + f2(capH + 0.2) + '" fill="#fff"/>' +
-               '<rect x="' + f2(mx) + '" y="' + f2(q.ly - capH * 0.5 - 0.012) + '" width="' + f2(tw + 0.25) + '" height="0.024" fill="#000"/></mask>';
-          extra = ' mask="url(#' + mid + ')"';
-        }
-        o += '<text x="' + f2(q.lx) + '" y="' + f2(q.ly) + '" font-size="' + f2(fs) + '" letter-spacing="' + (th.stencil ? "0.1em" : "0.03em") + '" font-family="' + FONT + '" font-weight="' + (th.stencil ? 800 : 700) + '" text-anchor="' + q.anchor + '" fill="' + fill + '"' + (th.stencil ? ' stroke="' + fill + '" stroke-width="0.012"' : "") + extra + '>' + esc(q.lab) + '</text>';
+        o += '<text x="' + f2(q.lx) + '" y="' + f2(q.ly) + '" font-size="' + f2(fs) + '" letter-spacing="0.06em" font-family="' + FONT + '" font-weight="700" text-anchor="' + q.anchor + '" fill="' + fill + '">' + esc(q.lab) + '</text>';
+        obs.push({ k: "r", x0: ox0, x1: ox1, y0: oy0, y1: oy1, row: q.row });
       }
-      if (dec.fg) o += dec.fg(C);
 
-      /* logo at the right end on short panels */
+      /* logo or icon: at the right end on short panels, otherwise centered along the bottom with a double line on each side */
+      var mkW = markW(s);
       if (sideLogo(s)) {
-        var scx = w - EDGE_X + 0.15 - (s.logo === "pifer" ? logoSize(s).w : brandPlate(s).w) / 2;
-        if (s.logo === "pifer") { var sl = logoSize(s); o += logoSvg(scx, h / 2 - sl.h / 2, sl.w, T); }
-        else { var sb = brandPlate(s); o += brandSvg(s, scx, h / 2 - sb.h / 2, T, P); }
-      }
-      /* logo area along the bottom, kept clear of the switches */
-      else if (s.logo === "pifer") {
-        var ls = logoSize(s);
-        o += logoSvg(w / 2, h - BOT_M - ls.h + 0.04, ls.w, T);
-      } else if (s.logo === "brand") {
-        var bp = brandPlate(s);
-        o += brandSvg(s, w / 2, h - BOT_M - bp.h + 0.04, T, P);
+        var scx = w - EDGE_X + 0.15 - mkW / 2, mh = markH(s);
+        o += markSvg(s, scx, h / 2 - mh / 2, T, P);
+        obs.push({ k: "r", x0: scx - mkW / 2, x1: scx + mkW / 2, y0: h / 2 - mh / 2, y1: h / 2 + mh / 2, row: -1 });
+      } else if (wantsLogo(s)) {
+        var mh2 = markH(s), mtop = h - botM(s) - mh2 + 0.04, yc = mtop + mh2 / 2;
+        o += markSvg(s, w / 2, mtop, T, P);
+        obs.push({ k: "r", x0: w / 2 - mkW / 2, x1: w / 2 + mkW / 2, y0: mtop, y1: mtop + mh2, row: -1 });
+        if (hasBorder) {
+          var le = w / 2 - mkW / 2 - 0.2, re = w / 2 + mkW / 2 + 0.2;
+          if (le - 0.85 > 0.4) {
+            o += lineP(0.85, yc - 0.05, le, yc - 0.05, A) + lineP(le - Math.min(0.9, (le - 0.85) * 0.6), yc + 0.08, le, yc + 0.08, A);
+            o += lineP(re, yc - 0.05, w - 0.85, yc - 0.05, A) + lineP(re, yc + 0.08, re + Math.min(0.9, (w - 0.85 - re) * 0.6), yc + 0.08, A);
+          }
+        }
       }
 
       /* mounting holes */
+      var holeBad = false, holeZ = [];
       if (s.holes === "new") {
-        var ins = th.holeIns || 0.3, pos = [[ins, ins], [w - ins, ins], [ins, h - ins], [w - ins, h - ins]];
+        var ins = 0.46, pos = [[ins, ins], [w - ins, ins], [ins, h - ins], [w - ins, h - ins]];
         for (i = 0; i < 4; i++) {
-          if (dec.holePad) o += '<circle cx="' + f2(pos[i][0]) + '" cy="' + f2(pos[i][1]) + '" r="0.2" fill="' + P + '"/>';
+          holeZ.push({ cx: pos[i][0], cy: pos[i][1] });
+          if (hasBorder) o += '<circle cx="' + f2(pos[i][0]) + '" cy="' + f2(pos[i][1]) + '" r="0.17" fill="none" stroke="' + A + '" stroke-width="' + SW + '"/>';
           o += '<circle cx="' + f2(pos[i][0]) + '" cy="' + f2(pos[i][1]) + '" r="0.085" fill="#05090b" stroke="' + T + '" stroke-width="0.02" stroke-dasharray="0.04 0.03"/>';
         }
       } else if (s.holes === "reuse") {
         for (i = 0; i < hp.length; i++) {
-          if (dec.holePad) o += '<circle cx="' + f2(hp[i].x) + '" cy="' + f2(hp[i].y) + '" r="0.2" fill="' + P + '"/>';
           o += '<g><circle cx="' + f2(hp[i].x) + '" cy="' + f2(hp[i].y) + '" r="0.09" fill="#05090b" stroke="#ffd25a" stroke-width="0.025"/>';
           o += '<path d="M' + f2(hp[i].x - 0.07) + ',' + f2(hp[i].y) + 'h0.14M' + f2(hp[i].x) + ',' + f2(hp[i].y - 0.07) + 'v0.14" stroke="#ffd25a" stroke-width="0.012"/></g>';
         }
@@ -1099,15 +961,38 @@
       o += '<path d="' + shapeD + '" fill="none" stroke="#000" stroke-opacity="0.35" stroke-width="0.02"/>';
       o += "</svg>";
 
+      /* collisions: mounting holes (new) against trim, labels and frames; trim against the pinstripe; trim inside its frame */
+      var bm = s.bd === "double" ? 0.33 : s.bd === "single" ? 0.22 : 0.1, k2;
+      for (i = 0; i < obs.length; i++) {
+        var ob = obs[i], bx0, bx1, by0, by1;
+        if (ob.k === "c") { bx0 = ob.cx - ob.r; bx1 = ob.cx + ob.r; by0 = ob.cy - ob.r; by1 = ob.cy + ob.r; } else { bx0 = ob.x0; bx1 = ob.x1; by0 = ob.y0; by1 = ob.y1; }
+        var tol = ob.k === "f" ? 0.02 : 0;
+        if (bx0 < bm - tol - (ob.k === "f" ? 0 : 0) || bx1 > w - bm + tol || by0 < bm - tol || by1 > h - bm + tol) { if (hasBorder || ob.k !== "f") holeBad = true; }
+        for (k2 = 0; k2 < holeZ.length; k2++) {
+          var hz = holeZ[k2], hr = hasBorder ? 0.22 : 0.14;
+          if (ob.k === "c") { if (Math.sqrt((hz.cx - ob.cx) * (hz.cx - ob.cx) + (hz.cy - ob.cy) * (hz.cy - ob.cy)) < hr + ob.r) holeBad = true; }
+          else if (ob.k === "f") { if (hitCF(hz.cx, hz.cy, hr, ob)) holeBad = true; }
+          else if (hitCR(hz.cx, hz.cy, hr, ob)) holeBad = true;
+        }
+      }
+      for (i = 0; i < obs.length; i++) if (obs[i].k === "f") for (j = 0; j < obs.length; j++) {
+        var fo = obs[i], io = obs[j];
+        if (io.k === "f" || io.row !== fo.row || io.row < 0) continue;
+        var ix0 = io.k === "c" ? io.cx - io.r : io.x0, ix1 = io.k === "c" ? io.cx + io.r : io.x1;
+        var cxm = (ix0 + ix1) / 2;
+        if (cxm > fo.x0 && cxm < fo.x1 && (ix0 < fo.x0 + 0.03 || ix1 > fo.x1 - 0.03)) holeBad = true;
+      }
+
       /* warnings */
       var warn = [];
       if (!L.fitsW) warn.push("The switches are tight side to side. Try fewer switches per row, another layout, or a wider panel.");
       if (!L.fitsH) warn.push("There isn&rsquo;t enough height for this layout. Try fewer rows" + (s.side ? "" : ", sideways switches") + " or a taller panel.");
       if (minFs < 0.12) warn.push("Some labels are long and will be small. Shorter names look better.");
-      var tbg = th.plate || th.tbg || "P", tcol = th.tfill === "P" ? P : T;
-      if (contrast(tcol, C[tbg]) < 2.2) warn.push("The lettering is hard to read against its background. Pick a lighter or darker lettering color.");
+      var tbg = s.ls === "plaque" ? A : P, tcol = s.ls === "plaque" ? P : T;
+      if (contrast(tcol, tbg) < 2.2) warn.push("The lettering is hard to read against its background. Pick a lighter or darker lettering color.");
       else if (contrast(T, P) < 2.2) warn.push("The lettering color is too close to the panel color. Pick a different lettering color.");
-      if (th.id !== "minimal" && contrast(A, P) < 1.5 && cdist(A, P) < 90) warn.push("The accent color is too close to the panel color, so the design won&rsquo;t show. Pick a different accent color.");
+      var usesAccent = hasBorder || s.tr !== "none" || s.gp !== "none" || s.ls !== "plain";
+      if (usesAccent && contrast(A, P) < 1.5 && cdist(A, P) < 90) warn.push("The accent color is too close to the panel color, so the lines won&rsquo;t show. Pick a different accent color.");
       if (s.logo === "brand" && !s.brand) warn.push("Type your boat brand or name to show it in the title plate.");
       if (s.holes === "reuse") {
         var hx = hp.map(function (p) { return p.x; }), hy2 = hp.map(function (p) { return p.y; });
@@ -1115,7 +1000,48 @@
           warn.push("Your hole spacing doesn&rsquo;t fit inside this panel size. Check the size and measurements.");
         else if (hitsSwitch(positions, td, hp)) warn.push("A mounting hole lands on a switch spot. We&rsquo;ll work out the layout with you.");
       }
-      return { svg: o, warn: warn, rows: r, layout: L };
+      return { svg: o, warn: warn, rows: r, layout: L, fit: L.fitsW && L.fitsH, clash: holeBad };
+    }
+
+    /* If the chosen design does not fit this panel (or would touch a mounting hole), step down to something simpler automatically:
+       first the grouping, then the switch trim, then the pinstripe; then the plain row layout; last of all the logo. */
+    var GP_NEXT = { frames: "divider", divider: "none", frame: "none", rest: "none" };
+    var TR_NEXT = { ring2: "ring", ring: "none", square: "ring", ticks: "ring", hex: "ring" };
+    function tryChain(s, pre, opts, strict, st) {
+      var c = { gp: s.gp, tr: s.tr, bd: s.bd }, list = [{ gp: c.gp, tr: c.tr, bd: c.bd }], i, res;
+      while (GP_NEXT[c.gp]) { c.gp = GP_NEXT[c.gp]; list.push({ gp: c.gp, tr: c.tr, bd: c.bd }); }
+      while (TR_NEXT[c.tr]) { c.tr = TR_NEXT[c.tr]; list.push({ gp: c.gp, tr: c.tr, bd: c.bd }); }
+      if (c.bd === "double") { c.bd = "single"; list.push({ gp: c.gp, tr: c.tr, bd: c.bd }); }
+      for (i = 0; i < list.length; i++) {
+        var s2 = {}, k; for (k in s) s2[k] = s[k];
+        s2.gp = list[i].gp; s2.tr = list[i].tr; s2.bd = list[i].bd;
+        if (strict && s.tr !== "none" && s2.tr === "none") continue;
+        res = core(s2, pre, opts);
+        res.simplified = i > 0 || st.changed;
+        if (res.fit && !res.clash && res.layout.k >= 0.72) return res;
+        if (res.fit && !res.clash && (!st.ok || res.layout.k > st.ok.layout.k)) st.ok = res;
+        if (res.fit && (!st.fit || res.layout.k > st.fit.layout.k)) st.fit = res;
+        if (!st.first) st.first = res;
+      }
+      return null;
+    }
+    function buildSvg(s, pre, opts) {
+      var st = { ok: null, fit: null, first: null, changed: false }, res, pass, v, variants;
+      for (pass = 0; pass < 3; pass++) {
+        variants = [{}];
+        if (s.lay !== "rows") variants.push({ lay: "rows" });
+        if (pass === 2 && wantsLogo(s)) { variants = [{ logo: "none" }]; if (s.lay !== "rows") variants.push({ lay: "rows", logo: "none" }); }
+        for (v = 0; v < variants.length; v++) {
+          var s3 = {}, k; for (k in s) s3[k] = s[k];
+          for (k in variants[v]) s3[k] = variants[v][k];
+          st.changed = v > 0 || pass === 2;
+          res = tryChain(s3, pre, opts, pass === 0, st);
+          if (res) { if (pass === 2) res.logoDropped = true; return res; }
+        }
+      }
+      if (st.ok) return st.ok;
+      if (st.fit) { st.fit.warn.push("A mounting hole is very close to the trim on this size. We&rsquo;ll adjust it when we review."); return st.fit; }
+      return st.first;
     }
 
     function lum(hex) {
@@ -1154,23 +1080,25 @@
     function refreshColors(keep) { /* switch colour is fixed in DEFAULT_SWITCH_COLOR */ }
 
     function setRadio(name, val) { var el = document.querySelector("input[name='" + name + "'][value='" + val + "']"); if (el) el.checked = true; }
-    /* picking a theme sets its colors, label placement and clears any extra outline; the customer can change all of them afterwards */
+    /* picking a theme sets its layout, trim, label style and colors; the customer can change any of them afterwards */
     function applyTheme(id) {
       var th = byId(THEMES, id);
       setRadio("theme", th.id);
       setRadio("pc", th.pc); setRadio("ac", th.ac); setRadio("lc", th.lc);
-      setRadio("labpos", th.labels); setRadio("outline", "none");
+      setRadio("labpos", th.labels);
+      setRadio("bd", th.bd); setRadio("cr", th.cr); setRadio("tr", th.tr); setRadio("gp", th.gp); setRadio("ls", th.ls);
+      $("lay").value = th.lay;
+      if (rv("logo", "none") !== "brand") setRadio("logo", th.logo);
     }
 
     /* ---------- render ---------- */
     function render(forceRebuild) {
       var s = readState();
       var td = typeDims(s);
-      var r = rowsFor(s), counts = rowCounts(s.n, r);
+      var res = buildSvg(s, "m", {});
+      var counts = res.layout.counts;
       var sig = counts.join(",") + "|" + s.n;
       if (forceRebuild || sig !== lastSig) { lastSig = sig; rebuildLabels(counts); }
-      s = readState();
-      var res = buildSvg(s, "m", {});
       currentSvg = res.svg;
       $("stage").innerHTML = res.svg;
       $("dims").textContent = f2(s.w) + " x " + f2(s.h) + " in  (" + Math.round(s.w * MM) + " x " + Math.round(s.h * MM) + " mm)";
@@ -1189,15 +1117,17 @@
       $("themeNote").textContent = byId(THEMES, s.th).note || "";
       $("brandWrap").hidden = s.logo !== "brand";
       $("labNote").hidden = s.lay !== "column";
+      $("simpNote").hidden = !res.simplified;
+      $("simpNote").textContent = res.logoDropped ? "The logo was left off and some trim simplified so everything fits this small panel." : "Some trim was simplified automatically so everything fits this panel size.";
       $("colorNote").textContent = "Colors: " + colorOf(s.pc).name + " panel, " + colorOf(s.ac).name + " accent, " + colorOf(s.lc).name + " lettering, " + byId(SWITCH_COLORS, DEFAULT_SWITCH_COLOR).name.toLowerCase() + " switches.";
       updateHash();
     }
 
     function thumbSvg(id) {
       var th = byId(THEMES, id);
-      var ts = { p: "x", w: 6, h: 4, n: 3, lay: "rows", side: false, st: SWITCH_TYPES[0].id, title: "",
-                 lab: ["NAV", "BILGE", "LIVE"], rh: [], holes: "none", hc: 4, hh: 4, hv: 2.5, hox: null, hoy: null,
-                 th: id, pc: th.pc, ac: th.ac, lc: th.lc, logo: "none", brand: "", outline: "none", labels: th.labels };
+      var ts = { p: "x", w: 6.5, h: 5, n: 4, lay: th.lay, side: false, st: SWITCH_TYPES[0].id, title: "",
+                 lab: ["NAV", "ANCHOR", "BILGE", "LIVE"], rh: ["LIGHTS", "WATER"], holes: "new", hc: 4, hh: 4, hv: 2.5, hox: null, hoy: null,
+                 th: id, pc: th.pc, ac: th.ac, lc: th.lc, logo: th.logo, brand: "", bd: th.bd, cr: th.cr, tr: th.tr, gp: th.gp, ls: th.ls, labels: th.labels };
       var svg = buildSvg(ts, "th" + id, { thumb: true }).svg;
       return svg.replace('role="img"', 'aria-hidden="true"');
     }
@@ -1207,7 +1137,7 @@
     function snapshot() {
       var s = readState();
       return { v: 1, p: s.p, w: s.w, h: s.h, n: s.n, lay: s.lay, side: s.side ? 1 : 0, st: s.st, title: s.title, lab: s.lab.slice(0, s.n), rh: s.rh,
-               holes: s.holes, hc: s.hc, hh: s.hh, hv: s.hv, hox: s.hox, hoy: s.hoy, th: s.th, pc: s.pc, ac: s.ac, lc: s.lc, logo: s.logo, brand: s.brand, outline: s.outline, labels: s.labels };
+               holes: s.holes, hc: s.hc, hh: s.hh, hv: s.hv, hox: s.hox, hoy: s.hoy, th: s.th, pc: s.pc, ac: s.ac, lc: s.lc, logo: s.logo, brand: s.brand, bd: s.bd, cr: s.cr, tr: s.tr, gp: s.gp, ls: s.ls, labels: s.labels };
     }
     function encode(o) { return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); }
     function decode(t) { t = t.replace(/-/g, "+").replace(/_/g, "/"); while (t.length % 4) t += "="; return JSON.parse(decodeURIComponent(escape(atob(t)))); }
@@ -1239,7 +1169,8 @@
       var lg = typeof d.logo === "string" ? d.logo : (d.logo ? "pifer" : "none");
       var gr = document.querySelector("input[name='logo'][value='" + lg + "']"); if (gr) gr.checked = true;
       if (d.brand) $("brand").value = d.brand;
-      var orr = d.outline && document.querySelector("input[name='outline'][value='" + d.outline + "']"); if (orr) orr.checked = true;
+      var tdef = byId(THEMES, d.th), keys = ["bd", "cr", "tr", "gp", "ls"], ki;
+      for (ki = 0; ki < keys.length; ki++) setRadio(keys[ki], d[keys[ki]] || tdef[keys[ki]]);
       var lpr = d.labels && document.querySelector("input[name='labpos'][value='" + d.labels + "']"); if (lpr) lpr.checked = true;
     }
 
@@ -1259,9 +1190,9 @@
       if (s.holes === "reuse") {
         lines.push("Mounting holes: REUSE existing, " + s.hc + " holes, center to center " + f2(s.hh) + " in across x " + f2(s.hv) + " in up and down (outer holes)" + (s.hox !== null || s.hoy !== null ? "; first hole " + (s.hox !== null ? f2(s.hox) + " in from left edge" : "centered across") + ", " + (s.hoy !== null ? f2(s.hoy) + " in from top edge" : "centered up and down") : "; centered on panel"));
       } else lines.push("Mounting holes: NEW holes, we place them");
-      lines.push("Design theme: " + byId(THEMES, s.th).name + "; extra outline: " + OUTLINE_NAMES[s.outline] + "; labels: " + (s.lay === "column" ? "beside the switches (single column)" : s.labels === "above" ? "above the switches" : "below the switches"));
+      lines.push("Design theme: " + byId(THEMES, s.th).name + "; panel pinstripe: " + BORDER_NAMES[s.bd] + "; corners: " + CORNER_NAMES[s.cr] + "; switch trim: " + TRIM_NAMES[s.tr] + "; grouping: " + GROUP_NAMES[s.gp] + "; label style: " + LABSTYLE_NAMES[s.ls] + "; labels: " + (s.lay === "column" ? "beside the switches (single column)" : s.labels === "above" ? "above the switches" : "below the switches"));
       lines.push("Panel color: " + colorOf(s.pc).name + "; accent color: " + colorOf(s.ac).name + "; lettering and logo color: " + colorOf(s.lc).name + "; switch color: " + byId(SWITCH_COLORS, DEFAULT_SWITCH_COLOR).name);
-      lines.push("Logo: " + LOGO_NAMES[s.logo] + (s.logo === "brand" ? " (" + (s.brand || "not typed") + ")" : ""));
+      lines.push("Logo or icon: " + LOGO_NAMES[s.logo] + (s.logo === "brand" ? " (" + (s.brand || "not typed") + ")" : ""));
       lines.push("");
       lines.push("Customer: " + $("name").value.trim());
       lines.push("Email: " + $("email").value.trim());
@@ -1310,6 +1241,8 @@
     $("tpls").innerHTML = THEMES.map(function (t, i) {
       return '<label><input type="radio" name="theme" value="' + t.id + '"' + (i === 0 ? " checked" : "") + '><span class="dz-thumb" data-thumb="' + t.id + '"></span><em>' + t.name + "</em></label>";
     }).join("");
+    function chips(id, name, map) { $("chips-" + id).innerHTML = Object.keys(map).map(function (k) { return '<label><input type="radio" name="' + name + '" value="' + k + '"><span>' + map[k] + "</span></label>"; }).join(""); }
+    chips("bd", "bd", BORDER_NAMES); chips("cr", "cr", CORNER_NAMES); chips("tr", "tr", TRIM_NAMES); chips("gp", "gp", GROUP_NAMES); chips("ls", "ls", LABSTYLE_NAMES);
     function swatches(name, def) {
       return COLORS.map(function (c) {
         return '<label title="' + c.name + '"><input type="radio" name="' + name + '" value="' + c.id + '"' + (c.id === def ? " checked" : "") + '><span class="dz-chip"><i style="background:' + c.hex + '"></i><b class="dz-vh">' + c.name + "</b></span></label>";
@@ -1322,6 +1255,7 @@
     labels = ["Nav", "Anchor", "Bilge", "Livewell"]; rowHeads = ["Lights", "Water"];
     $("side").value = "up";
     $("title").value = "";
+    applyTheme(THEMES[0].id);
 
     if (/^#d=/.test(location.hash)) { try { applySnapshot(decode(location.hash.slice(3))); } catch (err) {} }
 
