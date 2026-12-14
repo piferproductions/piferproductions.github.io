@@ -1,6 +1,6 @@
 # Pifer
 
-Coming-soon site for Pifer, 3D printed fishing gear from Saginaw, Michigan.
+Coming-soon site for Pifer, made-to-order fishing gear and boat accessories from Saginaw, Michigan.
 
 The QR code on products should point at the `/go/` path. That page redirects to the home page today. When the shop is ready — or if it moves to another host — only `/go/index.html` needs to change. Existing printed codes keep working.
 
