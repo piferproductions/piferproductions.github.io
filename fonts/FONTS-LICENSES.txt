@@ -1,0 +1,5 @@
+Fonts bundled with the Switch Panel Designer. All are free fonts licensed under the SIL Open Font License 1.1 (https://openfontlicense.org).
+Bebas Neue (Dharma Type), Russo One (Jovanny Lemonad), Teko (Indian Type Foundry), Bungee (David Jonathan Ross), Saira Stencil One (Omnibus-Type),
+Racing Sans One (Astigmatic), Lobster (Impallari Type), Patua One (LatinoType), Staatliches (Brian LaRossa and Erica Carras),
+plus Kaushan Script, Pacifico, Black Ops One, Alfa Slab One, Oswald, Righteous and Cinzel (see OFL.txt).
+Files were downloaded from Google Fonts (fonts.google.com) and are served from this site; nothing is loaded from third parties.

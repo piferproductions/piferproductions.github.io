@@ -32,6 +32,15 @@
     @font-face { font-family: 'Oswald'; src: url('fonts/oswald.woff') format('woff'); font-weight: 600; font-style: normal; font-display: swap; }
     @font-face { font-family: 'Righteous'; src: url('fonts/righteous.woff') format('woff'); font-weight: 400; font-style: normal; font-display: swap; }
     @font-face { font-family: 'Cinzel'; src: url('fonts/cinzel.woff') format('woff'); font-weight: 800; font-style: normal; font-display: swap; }
+    @font-face { font-family: 'Bebas Neue'; src: url('fonts/bebas.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+    @font-face { font-family: 'Russo One'; src: url('fonts/russo.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+    @font-face { font-family: 'Teko'; src: url('fonts/teko.woff2') format('woff2'); font-weight: 600; font-style: normal; font-display: swap; }
+    @font-face { font-family: 'Bungee'; src: url('fonts/bungee.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+    @font-face { font-family: 'Saira Stencil One'; src: url('fonts/sairastencil.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+    @font-face { font-family: 'Racing Sans One'; src: url('fonts/racingsans.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+    @font-face { font-family: 'Lobster'; src: url('fonts/lobster.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+    @font-face { font-family: 'Patua One'; src: url('fonts/patua.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+    @font-face { font-family: 'Staatliches'; src: url('fonts/staatliches.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
     .dz-fonts span { font-size: 1.02rem; }
     .dz { max-width: 66rem; margin: 0 auto; text-align: left; }
     .dz-intro { text-align: center; max-width: 36rem; margin: 0 auto 1rem; }
@@ -155,6 +164,130 @@
     .dz-gal svg { width: 100%; height: auto; display: block; }
     .dz-gal em { display: block; margin-top: 0.35rem; font-style: normal; font-size: 0.9rem; color: var(--ivory); text-align: center; }
     .dz-gal em small { display: block; font-size: 0.76rem; color: var(--ivory-mute); }
+
+    /* ===== round 11: accordion layout, tiles, compact colors, fit checks ===== */
+    body.inner { overflow-x: clip; overflow-y: visible; }
+    .dz-grid { grid-template-columns: minmax(0, 1fr); gap: 0.6rem; }
+    .dz-form, .acc, .acc-b { min-width: 0; }
+    .dz-preview { position: sticky; top: 0; z-index: 20; background: var(--depth-0); padding: 0.3rem 0 0.4rem; border-bottom: 1px solid var(--line); }
+    .dz-stage { padding: 0.35rem; }
+    .dz-stage svg { max-height: 27vh; }
+    .dz-meta { margin: 0.3rem 0 0; font-size: 0.78rem; }
+    .dz-meta button { padding: 0.2rem 0.5rem; }
+    .dz-warn { font-size: 0.74rem; max-height: 2.6rem; overflow: auto; margin-top: 0.25rem; }
+    .dz-fixes { margin: 0.3rem 0 0; padding: 0.35rem 0.55rem; list-style: none; font-size: 0.78rem; line-height: 1.3; color: #ffb4a8; background: rgba(196,92,74,0.14); border: 1px solid #c45c4a; border-radius: 4px; max-height: 4.4rem; overflow: auto; }
+    .dz-fixes[hidden] { display: none; }
+    .dz-fixes b { display: block; color: #ffd0c8; font-weight: 600; }
+    .dz-fixes li { margin: 0.12rem 0 0; }
+    @media (min-width: 60rem) {
+      .dz-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 28rem); gap: 1.6rem; }
+      .dz-grid .dz-preview { grid-column: 1; grid-row: 1; top: 0.75rem; border-bottom: 0; padding: 0; }
+      .dz-grid .dz-form { grid-column: 2; grid-row: 1; }
+      .dz-stage svg { max-height: 62vh; }
+      .dz-stage { padding: 1rem; }
+      .dz-warn { max-height: none; font-size: 0.85rem; }
+      .dz-fixes { max-height: none; font-size: 0.88rem; }
+    }
+    @media (max-width: 40rem) {
+      .dz-intro { margin-bottom: 0.4rem; }
+      .dz-intro .lede, .dz-price small { display: none; }
+      .dz-intro h1 { font-size: 1.5rem; margin-bottom: 0.15rem; }
+      .dz-intro .cat__badge { display: none; }
+      .dz-price { margin: 0.2rem 0 0; font-size: 0.9rem; }
+      .crumbs { margin-bottom: 0.3rem; }
+    }
+    .acc { border: 1px solid var(--line); border-radius: 5px; margin: 0 0 0.45rem; background: rgba(243,237,217,0.025); }
+    .acc.is-open { border-color: rgba(224,177,58,0.55); background: rgba(243,237,217,0.04); }
+    .acc-t { margin: 0; font: inherit; }
+    .acc-h { display: grid; grid-template-columns: 1.7rem minmax(0, 1fr) 1.2rem; align-items: center; column-gap: 0.4rem; width: 100%; padding: 0.7rem 0.75rem; background: none; border: 0; color: var(--ivory); text-align: left; font: inherit; cursor: pointer; }
+    .acc-n { grid-row: 1 / span 2; width: 1.5rem; height: 1.5rem; border-radius: 50%; border: 1px solid var(--gold); color: var(--gold); font-size: 0.75rem; display: flex; align-items: center; justify-content: center; }
+    .acc-name { font-family: var(--font-display); font-style: italic; font-size: 1.12rem; line-height: 1.2; }
+    .acc-name em { font-style: normal; font-family: var(--font-body); font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ivory-mute); margin-left: 0.4rem; }
+    .acc-sum { grid-column: 2; font-size: 0.8rem; color: var(--ivory-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 300; }
+    .acc-sum i { display: inline-block; width: 0.7rem; height: 0.7rem; border-radius: 50%; border: 1px solid rgba(243,237,217,0.5); margin-right: 0.18rem; vertical-align: -0.05rem; }
+    .acc-chev { grid-row: 1 / span 2; grid-column: 3; width: 0.55rem; height: 0.55rem; border-right: 2px solid var(--ivory-dim); border-bottom: 2px solid var(--ivory-dim); transform: rotate(45deg); transition: transform 0.15s; justify-self: center; margin-top: -0.2rem; }
+    .acc.is-open .acc-chev { transform: rotate(-135deg); margin-top: 0.2rem; }
+    .acc.has-err .acc-n { border-color: #e8756a; color: #e8756a; }
+    .acc.has-err .acc-sum::before { content: "! "; color: #e8756a; font-weight: 700; }
+    .acc-b { padding: 0.2rem 0.8rem 0.95rem; }
+    .acc-b[hidden] { display: none; }
+    .acc-b > .dz-l:first-child, .acc-b > .dz-sub:first-child { margin-top: 0.1rem; }
+    .dz-errbox { margin: 0 0 0.6rem; }
+    .dz-errbox:empty { display: none; }
+    .dz-err { margin: 0.35rem 0 0; padding: 0.4rem 0.6rem; font-size: 0.84rem; line-height: 1.35; color: #ffb4a8; background: rgba(196,92,74,0.14); border-left: 3px solid #e8756a; border-radius: 2px; }
+    .dz input.dz-bad, .dz select.dz-bad { border-color: #e8756a; background: rgba(196,92,74,0.14); }
+    .dz-sendwhy { margin: 0.5rem 0 0; font-size: 0.9rem; color: #ffb4a8; text-align: center; }
+    .dz-sendwhy:empty { display: none; }
+    .dz-send:disabled { opacity: 0.45; cursor: not-allowed; }
+    .dz-note { margin: 0.7rem 0 0; padding: 0.55rem 0.7rem; font-size: 0.88rem; line-height: 1.45; color: var(--ivory-dim); border-left: 3px solid var(--gold); background: rgba(224,177,58,0.07); border-radius: 2px; }
+    /* templates strip */
+    .dz-gal { display: grid; grid-template-columns: none; grid-auto-flow: column; grid-template-rows: repeat(2, auto); grid-auto-columns: 8.6rem; gap: 0.55rem; overflow-x: auto; padding: 0.2rem 0 0.7rem; margin: 0.6rem -0.2rem 0; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; }
+    .dz-gal > div { scroll-snap-align: start; min-width: 0; }
+    .dz-gal em { font-size: 0.78rem; margin-top: 0.2rem; }
+    .dz-gal em small { font-size: 0.68rem; }
+    .dz-gal button.is-on { border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold); }
+    @media (max-width: 30rem) { .dz-gal { grid-template-columns: none; } }
+    /* tile pickers */
+    .dz-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.45rem; }
+    .dz-tiles.dz-tiles--2 { grid-template-columns: repeat(2, 1fr); }
+    .dz-tiles.dz-tiles--4 { grid-template-columns: repeat(4, 1fr); }
+    .dz-tiles label, .dz-tiles button.dz-tilebtn { position: relative; cursor: pointer; display: block; min-width: 0; }
+    .dz-tiles input { position: absolute; opacity: 0; pointer-events: none; }
+    .dz-tile, .dz-tiles button.dz-tilebtn { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 0.25rem; padding: 0.3rem 0.25rem 0.35rem; border: 2px solid var(--line); border-radius: 5px; background: rgba(0,0,0,0.18); color: var(--ivory-dim); font-size: 0.72rem; text-align: center; line-height: 1.15; height: 100%; width: 100%; font-family: inherit; }
+    .dz-tile svg, .dz-tilebtn svg { width: 100%; height: auto; display: block; max-height: 3.6rem; }
+    .dz-tile b, .dz-tilebtn b { font-weight: 500; }
+    .dz-tile.dz-fontname { justify-content: center; min-height: 2.6rem; font-size: 1.02rem; line-height: 1.1; padding: 0.5rem 0.3rem; color: var(--ivory); }
+    .dz-tiles input:checked + .dz-tile, .dz-tiles button.dz-tilebtn.is-on { border-color: var(--gold); background: var(--gold-soft); color: var(--ivory); }
+    .dz-tiles input:focus-visible + .dz-tile, .dz-tiles button.dz-tilebtn:focus-visible { outline: 1px dotted var(--ivory); outline-offset: 2px; }
+    .dz-tile .dz-ti { display: block; width: 100%; line-height: 0; }
+    .dz-stypes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.45rem; }
+    .dz-stypes .dz-tilebtn svg { max-height: 4.2rem; }
+    .dz-stypes .dz-tilebtn small { font-size: 0.68rem; color: var(--ivory-mute); }
+    .dz-laytiles svg { max-height: 2.6rem; }
+    /* color rows */
+    .cr { border-top: 1px solid var(--line); }
+    .cr:first-of-type { border-top: 0; }
+    .cr-h { display: grid; grid-template-columns: 1.6rem minmax(0, 1fr) auto 1rem; align-items: center; gap: 0.5rem; width: 100%; padding: 0.55rem 0.1rem; background: none; border: 0; color: var(--ivory); font: inherit; font-size: 0.95rem; text-align: left; cursor: pointer; }
+    .cr-dot { width: 1.4rem; height: 1.4rem; border-radius: 50%; border: 2px solid rgba(243,237,217,0.55); display: block; }
+    .cr-val { font-size: 0.85rem; color: var(--ivory-dim); }
+    .cr .acc-chev { grid-row: auto; grid-column: auto; width: 0.5rem; height: 0.5rem; margin: -0.15rem 0 0; }
+    .acc.is-open .cr .acc-chev { transform: rotate(45deg); margin: -0.15rem 0 0; }
+    .acc.is-open .cr.is-open .acc-chev { transform: rotate(-135deg); margin-top: 0.15rem; }
+    .dz-hole-fields { margin-top: 0.8rem; }
+    .cr-pop { padding: 0.1rem 0 0.7rem 2.1rem; }
+    .cr-pop[hidden] { display: none; }
+    .cr-quick { display: flex; flex-wrap: wrap; gap: 0.35rem 0.5rem; align-items: flex-start; }
+    .cr-quick label { display: flex; flex-direction: column; align-items: center; gap: 0.15rem; cursor: pointer; min-width: 3rem; }
+    .cr-quick small, .cr-rest small { font-size: 0.68rem; color: var(--ivory-dim); text-align: center; line-height: 1.1; }
+    .cr-more { margin: 0.1rem 0 0; align-self: flex-start; background: none; border: 1px dashed var(--gold); color: var(--ivory); border-radius: 999px; padding: 0.4rem 0.8rem; font: inherit; font-size: 0.82rem; cursor: pointer; }
+    .cr-more.is-on { background: var(--gold-soft); border-style: solid; }
+    .cr-rest { display: flex; flex-wrap: wrap; gap: 0.35rem 0.4rem; margin-top: 0.6rem; padding-top: 0.55rem; border-top: 1px dashed var(--line); }
+    .cr-rest[hidden] { display: none; }
+    .cr-rest label { display: flex; flex-direction: column; align-items: center; gap: 0.15rem; cursor: pointer; min-width: 3.3rem; }
+    .cr-note { margin: 0.1rem 0 0.6rem; font-size: 0.84rem; color: var(--ivory-mute); }
+    .cr-input { position: absolute; opacity: 0; pointer-events: none; }
+    .dz-fast .dz-row { margin-top: 0.4rem; }
+    .dz-fix { margin-left: 0.4rem; padding: 0.25rem 0.7rem; border-radius: 999px; border: 1px solid #e8756a; background: transparent; color: #ffd0c8; font: inherit; font-size: 0.8rem; cursor: pointer; }
+    .dz-fix:hover { background: rgba(232,117,106,0.2); }
+    @media (max-width: 59.99rem) {
+      .dz-fixes li:nth-child(n+2) { display: none; }
+      .dz-fixes li:first-child { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+      .dz-fixes { max-height: none; padding: 0.3rem 0.5rem; font-size: 0.74rem; }
+    }
+    .dz-tog { display: flex; align-items: center; gap: 0.6rem; margin: 1.1rem 0 0.2rem; padding: 0.6rem 0.7rem; border: 1px solid var(--line); border-radius: 5px; cursor: pointer; font-size: 0.95rem; }
+    .dz-tog input { width: 1.2rem; height: 1.2rem; accent-color: #e0b13a; }
+    .dz-emblems .dz-grp { grid-column: 1 / -1; margin: 0.7rem 0 0; font-size: 0.74rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); }
+    .dz-sw { display: flex; align-items: center; gap: 0.45rem; }
+    .dz-sw input { flex: 1; min-width: 0; }
+    .dz-symbtn { display: none; flex: none; width: 2.5rem; height: 2.5rem; align-items: center; justify-content: center; border: 1px solid var(--line); border-radius: 5px; background: rgba(0,0,0,0.18); color: var(--ivory); font-size: 1.2rem; cursor: pointer; padding: 0.3rem; }
+    .dz-symbtn svg { width: 100%; height: 100%; }
+    .has-sym .dz-symbtn { display: inline-flex; }
+    .dz-symbtn.dz-bad { border-color: #e8756a; background: rgba(196,92,74,0.2); }
+    .dz-sympop { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.4rem; margin: 0.2rem 0 0.7rem; padding: 0.55rem; border: 1px solid var(--gold); border-radius: 6px; background: rgba(0,0,0,0.3); }
+    .dz-sympop .dz-tilebtn { padding: 0.3rem 0.15rem; font-size: 0.64rem; border-width: 1px; }
+    .dz-sympop .dz-tilebtn svg { width: 1.7rem; height: 1.7rem; max-height: none; }
+    .dz-sympop .dz-tilebtn small { font-size: 0.6rem; color: var(--ivory-mute); }
+    .dz-emblems .dz-emb svg { width: 2.5rem; height: 2.5rem; }
   </style>
 </head>
 <body class="inner">
@@ -202,80 +335,57 @@
             <div class="dz-stage" id="stage" aria-live="polite"></div>
             <p class="dz-meta"><span id="dims"></span><button type="button" id="zoom">Zoom</button></p>
             <ul class="dz-warn" id="warn" hidden></ul>
+            <div class="dz-fixes" id="fixes" role="alert" hidden></div>
           </section>
 
           <form class="dz-form" id="dz-form" novalidate>
 
-            <fieldset class="dz-sec">
-              <legend><span>1</span>Panel size</legend>
-              <label class="dz-l" for="preset">Common sizes</label>
-              <select id="preset"></select>
-              <div class="dz-custom" id="custom" hidden>
-                <div class="dz-row">
-                  <div><label class="dz-l" for="cw">Width (in)</label><input id="cw" type="number" inputmode="decimal" step="0.01" min="2" max="24" value="6"></div>
-                  <div><label class="dz-l" for="ch">Height (in)</label><input id="ch" type="number" inputmode="decimal" step="0.01" min="2" max="16" value="4"></div>
-                </div>
+            <section class="acc is-open" id="acc-tpl" data-acc="tpl">
+              <h3 class="acc-t"><button type="button" class="acc-h" aria-expanded="true" aria-controls="accb-tpl"><span class="acc-n">1</span><span class="acc-name">Templates <em>optional</em></span><span class="acc-sum" id="sum-tpl"></span><span class="acc-chev" aria-hidden="true"></span></button></h3>
+              <div class="acc-b" id="accb-tpl">
+                <div class="dz-errbox" data-sec="tpl"></div>
+                <p class="dz-help" style="margin-top:0">Want a head start? Tap a ready-made design to load it. After that you can change any piece of it in the sections below. Swipe sideways to see all 30.</p>
+                <div id="gallerySec"><div class="dz-gal" id="gallery"></div></div>
+                <div id="tplHold" hidden><div class="dz-tpls" id="tpls"></div></div>
+                <p class="dz-help" id="themeNote"></p>
               </div>
-              <p class="dz-help" id="presetNote"></p>
-            </fieldset>
+            </section>
 
-            <fieldset class="dz-sec">
-              <legend><span>2</span>Switches</legend>
-              <div class="dz-type" id="typeWrap" hidden>
-                <label class="dz-l" for="stype">Switch style</label>
-                <select id="stype"></select>
-              </div>
-              <div class="dz-row">
-                <div><label class="dz-l" for="count">How many switches</label>
-                  <select id="count"></select></div>
-                <div><label class="dz-l" for="lay">Switch layout</label>
-                  <select id="lay">
-                    <option value="rows" selected>Rows</option>
-                    <option value="staggered">Staggered</option>
-                    <option value="grid">Grid</option>
-                    <option value="column">Single column</option>
-                  </select></div>
-                <div id="splitWrap"><label class="dz-l" for="split">Rows</label>
-                  <select id="split"></select></div>
-              </div>
-              <label class="dz-l" for="side">Switch direction (rectangular switches)</label>
-              <select id="side">
-                <option value="up" selected>Upright (tall)</option>
-                <option value="side">Sideways (wide)</option>
-              </select>
-              <p class="dz-help" id="typeNote"></p>
-            </fieldset>
-
-            <fieldset class="dz-sec">
-              <legend><span>3</span>Names</legend>
-              <label class="dz-l" for="title">Panel title (optional)</label>
-              <input id="title" type="text" maxlength="28" placeholder="Boat name, e.g. LUND ALASKAN" autocomplete="off">
-              <div id="labels" style="margin-top:0.9rem"></div>
-              <p class="dz-help">Type what each switch should say, like Bilge, Livewell or Nav. Row headers are filled in automatically to match the switches in each row (Lights, Pumps or Accessories). You can type your own, or clear one to turn it off. Leave a label blank for a spare switch.</p>
-            </fieldset>
-
-            <fieldset class="dz-sec">
-              <legend><span>4</span>Mounting holes</legend>
-              <div class="dz-chips" role="radiogroup" aria-label="Mounting holes">
-                <label><input type="radio" name="holes" value="new" checked><span>New holes (we&rsquo;ll place them)</span></label>
-                <label><input type="radio" name="holes" value="reuse"><span>Reuse my existing holes</span></label>
-              </div>
-              <div class="dz-hole-fields" id="holeFields" hidden>
-                <div class="dz-row">
-                  <div><label class="dz-l" for="hc">Number of holes</label>
-                    <select id="hc"><option>2</option><option>3</option><option selected>4</option><option>6</option><option>8</option></select></div>
-                  <div></div>
+            <section class="acc" id="acc-size" data-acc="size">
+              <h3 class="acc-t"><button type="button" class="acc-h" aria-expanded="false" aria-controls="accb-size"><span class="acc-n">2</span><span class="acc-name">Size &amp; mounting holes</span><span class="acc-sum" id="sum-size"></span><span class="acc-chev" aria-hidden="true"></span></button></h3>
+              <div class="acc-b" id="accb-size" hidden>
+                <div class="dz-errbox" data-sec="size"></div>
+                <label class="dz-l" for="preset">Common sizes</label>
+                <select id="preset"></select>
+                <div class="dz-custom" id="custom" hidden>
+                  <div class="dz-row">
+                    <div><label class="dz-l" for="cw">Width (in)</label><input id="cw" type="number" inputmode="decimal" step="0.01" min="2" max="24" value="6"></div>
+                    <div><label class="dz-l" for="ch">Height (in)</label><input id="ch" type="number" inputmode="decimal" step="0.01" min="2" max="16" value="4"></div>
+                  </div>
                 </div>
-                <div class="dz-row">
-                  <div><label class="dz-l" for="hh">Across (in)</label><input id="hh" type="number" inputmode="decimal" step="0.01" min="0" value="4"></div>
-                  <div><label class="dz-l" for="hv">Up &amp; down (in)</label><input id="hv" type="number" inputmode="decimal" step="0.01" min="0" value="2.5"></div>
+                <p class="dz-help" id="presetNote"></p>
+                <p class="dz-l dz-l--top">Mounting holes</p>
+                <div class="dz-chips" role="radiogroup" aria-label="Mounting holes">
+                  <label><input type="radio" name="holes" value="new" checked><span>New holes (we&rsquo;ll place them)</span></label>
+                  <label><input type="radio" name="holes" value="reuse"><span>Reuse my existing holes</span></label>
                 </div>
-                <div class="dz-row">
-                  <div><label class="dz-l" for="hox">Left edge to first hole (optional)</label><input id="hox" type="number" inputmode="decimal" step="0.01" min="0" placeholder="centered"></div>
-                  <div><label class="dz-l" for="hoy">Top edge to first hole (optional)</label><input id="hoy" type="number" inputmode="decimal" step="0.01" min="0" placeholder="centered"></div>
-                </div>
-                <p class="dz-help">Across and up &amp; down are center to center, measured between the outer holes. If the holes sit centered on the panel, leave the two edge boxes empty.</p>
-                <figure class="dz-diagram">
+                <p class="dz-note">We&rsquo;ll place your holes as close as possible to your measurements and do our best to get a perfect fit. Accuracy depends on your measurements, so measure carefully, center to center.</p>
+                <div class="dz-hole-fields" id="holeFields" hidden>
+                  <div class="dz-row">
+                    <div><label class="dz-l" for="hc">Number of holes</label>
+                      <select id="hc"><option>2</option><option>3</option><option selected>4</option><option>6</option><option>8</option></select></div>
+                    <div></div>
+                  </div>
+                  <div class="dz-row">
+                    <div><label class="dz-l" for="hh">Across (in)</label><input id="hh" type="number" inputmode="decimal" step="0.01" min="0" value="4"></div>
+                    <div><label class="dz-l" for="hv">Up &amp; down (in)</label><input id="hv" type="number" inputmode="decimal" step="0.01" min="0" value="2.5"></div>
+                  </div>
+                  <div class="dz-row">
+                    <div><label class="dz-l" for="hox">Left edge to first hole (optional)</label><input id="hox" type="number" inputmode="decimal" step="0.01" min="0" placeholder="centered"></div>
+                    <div><label class="dz-l" for="hoy">Top edge to first hole (optional)</label><input id="hoy" type="number" inputmode="decimal" step="0.01" min="0" placeholder="centered"></div>
+                  </div>
+                  <p class="dz-help">Across and up &amp; down are center to center, measured between the outer holes. If the holes sit centered on the panel, leave the two edge boxes empty.</p>
+                  <figure class="dz-diagram">
                   <svg viewBox="0 0 320 190" role="img" aria-label="Diagram: measure from the center of one hole to the center of the next">
                     <rect x="20" y="20" width="280" height="150" rx="8" fill="#1b2a30" stroke="#8d8774" stroke-width="1.5"/>
                     <g fill="#07141a" stroke="#f3edd9" stroke-width="2">
@@ -294,44 +404,126 @@
                   </svg>
                   <figcaption>Measure from the <b>center</b> of one hole to the <b>center</b> of the next. Easy way: measure the left edge of one hole to the left edge of the other. It&rsquo;s the same number. Use the outer holes for both measurements.</figcaption>
                 </figure>
+                </div>
+                <div class="dz-fast" id="fastWrap">
+                  <label class="dz-l dz-l--top" for="fdia">Fastener diameter <span id="fastReq">(optional)</span></label>
+                  <select id="fdia">
+                    <option value="">Choose a size&hellip;</option>
+                    <option value="n6">#6 screw (0.138 in)</option>
+                    <option value="n8">#8 screw (0.164 in)</option>
+                    <option value="n10">#10 screw (0.190 in)</option>
+                    <option value="q4">1/4 in bolt (0.250 in)</option>
+                    <option value="m4">M4 (4 mm)</option>
+                    <option value="m5">M5 (5 mm)</option>
+                    <option value="m6">M6 (6 mm)</option>
+                    <option value="custom">Custom size&hellip;</option>
+                  </select>
+                  <div class="dz-row" id="fcustom" hidden>
+                    <div><label class="dz-l" for="fcv">Diameter</label><input id="fcv" type="number" inputmode="decimal" step="0.001" min="0" placeholder="e.g. 0.164"></div>
+                    <div><label class="dz-l" for="fcu">Units</label><select id="fcu"><option value="in">inches</option><option value="mm">mm</option></select></div>
+                  </div>
+                  <p class="dz-help" id="fastNote">The holes in the drawing are sized to your fastener plus a little clearance.</p>
+                </div>
+                <p class="dz-help" id="holeNote">We&rsquo;ll place new mounting holes in the corners and confirm with you before we build.</p>
               </div>
-              <p class="dz-help" id="holeNote">We&rsquo;ll place new mounting holes in the corners and confirm with you before we build.</p>
-            </fieldset>
+            </section>
 
-            <fieldset class="dz-sec">
-              <legend><span>5</span>Style</legend>
-              <p class="dz-l">Design theme</p>
-              <div class="dz-tpls" id="tpls"></div>
-              <p class="dz-help" id="themeNote"></p>
-              <p class="dz-l dz-l--top">Lettering</p>
-              <div class="dz-chips dz-fonts" role="radiogroup" aria-label="Lettering" id="chips-ft"></div>
-              <p class="dz-l dz-l--top">Pinstripe</p>
-              <div class="dz-chips" role="radiogroup" aria-label="Pinstripe" id="chips-bd"></div>
-              <p class="dz-l dz-l--top">Trim around each switch</p>
-              <div class="dz-chips" role="radiogroup" aria-label="Trim around each switch" id="chips-tr"></div>
-              <p class="dz-l dz-l--top">Header style</p>
-              <div class="dz-chips" role="radiogroup" aria-label="Header style" id="chips-hd"></div>
-              <p class="dz-l dz-l--top">Colors</p>
-              <p class="dz-help">Every design starts in black, white and grey. Each part of the design can have its own color. Colors are SUNLU PETG filament colors.</p>
-              <p class="dz-sub">Panel background</p>
-              <div class="dz-swatches dz-cs" id="pc"></div>
-              <p class="dz-sub">Pinstripe and border</p>
-              <div class="dz-swatches dz-cs" id="bc"></div>
-              <p class="dz-sub">Switch trim</p>
-              <div class="dz-swatches dz-cs" id="tc"></div>
-              <p class="dz-sub">Section headers and banners</p>
-              <div class="dz-swatches dz-cs" id="hdc"></div>
-              <p class="dz-sub">Switch labels</p>
-              <div class="dz-swatches dz-cs" id="slc"></div>
-              <p class="dz-sub">Emblem or logo</p>
-              <div class="dz-swatches dz-cs" id="ec"></div>
-              <p class="dz-resetrow"><button type="button" class="dz-reset" id="resetColors">Reset to theme colors</button></p>
-              <p class="dz-help" id="colorNote"></p>
-              <p class="dz-l dz-l--top">Emblem</p>
-              <p class="dz-help">Choose what goes in the emblem spot at the bottom of the panel. To remove the logo, pick &ldquo;No logo&rdquo;, the first option. Each design theme starts with its own emblem, and you can change it for any theme.</p>
-              <div class="dz-emblems" id="emblems" role="radiogroup" aria-label="Emblem"></div>
-              <div id="brandWrap" hidden>
-                <label class="dz-l" for="brand">Boat brand or name</label>
+            <section class="acc" id="acc-sw" data-acc="sw">
+              <h3 class="acc-t"><button type="button" class="acc-h" aria-expanded="false" aria-controls="accb-sw"><span class="acc-n">3</span><span class="acc-name">Switches &amp; names</span><span class="acc-sum" id="sum-sw"></span><span class="acc-chev" aria-hidden="true"></span></button></h3>
+              <div class="acc-b" id="accb-sw" hidden>
+                <div class="dz-errbox" data-sec="sw"></div>
+                <p class="dz-l">What&rsquo;s it for?</p>
+                <div class="dz-chips" role="radiogroup" aria-label="Panel type" id="chips-pt"></div>
+                <p class="dz-help" id="ptNote"></p>
+                <p class="dz-l dz-l--top">Switch type</p>
+                <div class="dz-stypes" id="stypeTiles" role="radiogroup" aria-label="Switch type"></div>
+                <select id="stype" hidden aria-hidden="true" tabindex="-1"></select>
+                <p class="dz-help" id="typeNote"></p>
+                <label class="dz-l dz-l--top" for="count">How many switches</label>
+                <select id="count"></select>
+                <p class="dz-help" id="countNote"></p>
+                <label class="dz-l dz-l--top" for="title">Panel title (optional)</label>
+                <input id="title" type="text" maxlength="28" placeholder="Boat name, e.g. LUND ALASKAN" autocomplete="off">
+                <p class="dz-l dz-l--top">Label mode</p>
+                <div class="dz-chips" role="radiogroup" aria-label="Label mode" id="chips-lm"></div>
+                <p class="dz-help" id="lmNote"></p>
+                <p class="dz-l dz-l--top">Switch names</p>
+                <div id="labels"></div>
+                <p class="dz-help">Type what each switch should say, like Bilge, Livewell or Nav. Row headers are filled in automatically to match the switches in each row (Lights, Pumps or Accessories). You can type your own, or clear one to turn it off. Leave a label blank for a spare switch.</p>
+              </div>
+            </section>
+
+            <section class="acc" id="acc-lay" data-acc="lay">
+              <h3 class="acc-t"><button type="button" class="acc-h" aria-expanded="false" aria-controls="accb-lay"><span class="acc-n">4</span><span class="acc-name">Layout &amp; rows</span><span class="acc-sum" id="sum-lay"></span><span class="acc-chev" aria-hidden="true"></span></button></h3>
+              <div class="acc-b" id="accb-lay" hidden>
+                <div class="dz-errbox" data-sec="lay"></div>
+                <p class="dz-l">Switch layout</p>
+                <div class="dz-tiles dz-tiles--4 dz-laytiles" id="layTiles" role="radiogroup" aria-label="Switch layout"></div>
+                <select id="lay" hidden aria-hidden="true" tabindex="-1">
+                  <option value="rows" selected>Rows</option>
+                  <option value="staggered">Staggered</option>
+                  <option value="grid">Grid</option>
+                  <option value="column">Single column</option>
+                </select>
+                <div id="splitWrap"><label class="dz-l dz-l--top" for="split">Rows</label>
+                  <select id="split"></select>
+                  <p class="dz-help" id="splitNote"></p></div>
+                <p class="dz-l dz-l--top">Label placement</p>
+                <div class="dz-chips" role="radiogroup" aria-label="Label placement">
+                  <label><input type="radio" name="labpos" value="above"><span>Above the switches</span></label>
+                  <label><input type="radio" name="labpos" value="below" checked><span>Below the switches</span></label>
+                </div>
+                <p class="dz-help" id="labNote" hidden>In a single column, each label goes beside its switch and row headers go on the left.</p>
+                <p class="dz-l dz-l--top">Grouping</p><div class="dz-chips" role="radiogroup" aria-label="Grouping" id="chips-gp"></div>
+              </div>
+            </section>
+
+            <section class="acc" id="acc-style" data-acc="style">
+              <h3 class="acc-t"><button type="button" class="acc-h" aria-expanded="false" aria-controls="accb-style"><span class="acc-n">5</span><span class="acc-name">Style</span><span class="acc-sum" id="sum-style"></span><span class="acc-chev" aria-hidden="true"></span></button></h3>
+              <div class="acc-b" id="accb-style" hidden>
+                <div class="dz-errbox" data-sec="style"></div>
+                <p class="dz-l">Lettering</p>
+                <div class="dz-tiles dz-tiles--2 dz-fonts" role="radiogroup" aria-label="Lettering" id="chips-ft"></div>
+                <p class="dz-l dz-l--top">Pinstripe</p>
+                <div class="dz-tiles" role="radiogroup" aria-label="Pinstripe" id="chips-bd"></div>
+                <p class="dz-l dz-l--top" id="lblTr">Trim around each switch</p>
+                <div class="dz-tiles" role="radiogroup" aria-label="Trim around each switch" id="chips-tr"></div>
+                <p class="dz-l dz-l--top" id="lblHd">Header style</p>
+                <div class="dz-tiles" role="radiogroup" aria-label="Header style" id="chips-hd"></div>
+                <label class="dz-tog"><input type="checkbox" id="mt" checked><span>Match top and bottom</span></label>
+                <p class="dz-help" style="margin-top:0.2rem">On: every row gets the same trim and header style. Off: the top row(s) and the bottom row(s) can each have their own.</p>
+                <div id="botWrap" hidden>
+                  <p class="dz-l dz-l--top">Trim around each switch, bottom row(s)</p>
+                  <div class="dz-tiles" role="radiogroup" aria-label="Bottom trim" id="chips-tr2"></div>
+                  <p class="dz-l dz-l--top">Header style, bottom row(s)</p>
+                  <div class="dz-tiles" role="radiogroup" aria-label="Bottom header style" id="chips-hd2"></div>
+                </div>
+                <p class="dz-l dz-l--top">Label style</p>
+                <div class="dz-tiles" role="radiogroup" aria-label="Label style" id="chips-ls"></div>
+                <p class="dz-l dz-l--top">Corners</p><div class="dz-chips" role="radiogroup" aria-label="Corners" id="chips-cr"></div>
+                <p class="dz-help" id="simpNote" hidden>Some trim was simplified automatically so everything fits this panel size.</p>
+              </div>
+            </section>
+
+            <section class="acc" id="acc-col" data-acc="col">
+              <h3 class="acc-t"><button type="button" class="acc-h" aria-expanded="false" aria-controls="accb-col"><span class="acc-n">6</span><span class="acc-name">Colors</span><span class="acc-sum" id="sum-col"></span><span class="acc-chev" aria-hidden="true"></span></button></h3>
+              <div class="acc-b" id="accb-col" hidden>
+                <div class="dz-errbox" data-sec="col"></div>
+                <p class="dz-help" style="margin-top:0">Every design starts in black, white and grey. Tap a part to change its color. Want a custom color? Tap &ldquo;Custom color&hellip;&rdquo; to see what we can make.</p>
+                <div id="colorRows"></div>
+                <p class="dz-resetrow"><button type="button" class="dz-reset" id="resetColors">Reset to theme colors</button></p>
+                <p class="dz-help" id="colorNote"></p>
+              </div>
+            </section>
+
+            <section class="acc" id="acc-emb" data-acc="emb">
+              <h3 class="acc-t"><button type="button" class="acc-h" aria-expanded="false" aria-controls="accb-emb"><span class="acc-n">7</span><span class="acc-name">Emblem / logo</span><span class="acc-sum" id="sum-emb"></span><span class="acc-chev" aria-hidden="true"></span></button></h3>
+              <div class="acc-b" id="accb-emb" hidden>
+                <div class="dz-errbox" data-sec="emb"></div>
+                <p class="dz-help" style="margin-top:0">Choose what goes in the emblem spot at the bottom of the panel. To remove the logo, pick &ldquo;No logo&rdquo;, the first option.</p>
+                <div class="dz-emblems" id="emblems" role="radiogroup" aria-label="Emblem"></div>
+                <div id="brandWrap" hidden>
+                <label class="dz-l" for="brand" id="lblBrand">Boat brand or name</label>
                 <input id="brand" type="text" maxlength="18" placeholder="e.g. LUND" autocomplete="off">
               </div>
               <div id="customWrap" class="dz-customlogo" hidden>
@@ -345,52 +537,47 @@
                 <p class="dz-help" id="customMsg">Your picture is turned into simple single-color art so it can be made. The panel shows that simplified version. Use Detail and Invert to adjust it.</p>
                 <p class="dz-help">After you submit, email your logo file to <a href="mailto:piferproductions@gmail.com">piferproductions&#64;gmail.com</a> with your name so we can match it to your panel.</p>
               </div>
-              <p class="dz-help">Want your boat brand&rsquo;s logo? Upload it above, or mention it in the notes.</p>
-              <details class="dz-adv">
-                <summary>More options</summary>
-                <p class="dz-l">Label placement</p>
-                <div class="dz-chips" role="radiogroup" aria-label="Label placement">
-                  <label><input type="radio" name="labpos" value="above"><span>Above the switches</span></label>
-                  <label><input type="radio" name="labpos" value="below" checked><span>Below the switches</span></label>
-                </div>
-                <p class="dz-help" id="labNote" hidden>In a single column, each label goes beside its switch and row headers go on the left.</p>
-                <p class="dz-l dz-l--top">Corners</p><div class="dz-chips" role="radiogroup" aria-label="Corners" id="chips-cr"></div>
-                <p class="dz-l dz-l--top">Grouping</p><div class="dz-chips" role="radiogroup" aria-label="Grouping" id="chips-gp"></div>
-                <p class="dz-l dz-l--top">Label style</p><div class="dz-chips" role="radiogroup" aria-label="Label style" id="chips-ls"></div>
-                <p class="dz-help" id="simpNote" hidden>Some trim was simplified automatically so everything fits this panel size.</p>
-              </details>
-            </fieldset>
-
-            <fieldset class="dz-sec">
-              <legend><span>6</span>Send it to us</legend>
-              <label class="dz-l" for="name">Your name</label>
-              <input id="name" type="text" autocomplete="name" placeholder="Your name">
-              <label class="dz-l" for="email">Email</label>
-              <input id="email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com">
-              <label class="dz-l" for="phone">Phone (optional)</label>
-              <input id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="Phone (optional)">
-              <label class="dz-l" for="boat">Boat make / model</label>
-              <input id="boat" type="text" placeholder="e.g. 2018 Lund Alaskan">
-              <label class="dz-l" for="changes">Changes you&rsquo;d like</label>
-              <textarea id="changes" placeholder="For example: remove the logo, swap the anchor for my boat name, thicker border, different font on the headers&hellip;"></textarea>
-              <p class="dz-help">Tell us anything you&rsquo;d like changed from what the preview shows. We&rsquo;ll go over it with you before we make your panel.</p>
-              <label class="dz-l" for="notes">Notes</label>
-              <textarea id="notes" placeholder="Anything else: where it mounts, special wording, colors…"></textarea>
-              <div class="dz-hp" aria-hidden="true"><label for="company">Company</label><input id="company" type="text" tabindex="-1" autocomplete="off"></div>
-              <div class="dz-actions">
-                <button type="submit" class="btn dz-send" id="send">Send my design</button>
+              <p class="dz-help">Want your brand&rsquo;s logo? Upload it above, or mention it in the notes.</p>
+              
               </div>
-              <p class="dz-status" id="status" role="status" aria-live="polite" hidden></p>
-              <p class="dz-help">Starting at $45. Final price is confirmed after we review your design. Nothing is charged when you send it.</p>
-            </fieldset>
+            </section>
+
+            <section class="acc" id="acc-info" data-acc="info">
+              <h3 class="acc-t"><button type="button" class="acc-h" aria-expanded="false" aria-controls="accb-info"><span class="acc-n">8</span><span class="acc-name">Your info</span><span class="acc-sum" id="sum-info"></span><span class="acc-chev" aria-hidden="true"></span></button></h3>
+              <div class="acc-b" id="accb-info" hidden>
+                <label class="dz-l" for="name">Your name</label>
+                <input id="name" type="text" autocomplete="name" placeholder="Your name">
+                <label class="dz-l" for="email">Email</label>
+                <input id="email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com">
+                <label class="dz-l" for="phone">Phone (optional)</label>
+                <input id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="Phone (optional)">
+                <label class="dz-l" for="boat" id="lblBoat">Boat make / model (optional)</label>
+                <input id="boat" type="text" placeholder="e.g. 2018 Lund Alaskan">
+              </div>
+            </section>
+
+            <section class="acc" id="acc-send" data-acc="send">
+              <h3 class="acc-t"><button type="button" class="acc-h" aria-expanded="false" aria-controls="accb-send"><span class="acc-n">9</span><span class="acc-name">Changes &amp; send</span><span class="acc-sum" id="sum-send"></span><span class="acc-chev" aria-hidden="true"></span></button></h3>
+              <div class="acc-b" id="accb-send" hidden>
+                <div class="dz-errbox" data-sec="send"></div>
+                <label class="dz-l" for="changes">Changes you&rsquo;d like</label>
+                <textarea id="changes" placeholder="For example: remove the logo, swap the emblem for my name, thicker border, different font on the headers&hellip;"></textarea>
+                <p class="dz-help">Tell us anything you&rsquo;d like changed from what the preview shows. We&rsquo;ll go over it with you before we make your panel.</p>
+                <label class="dz-l" for="notes">Notes</label>
+                <textarea id="notes" placeholder="Anything else: where it mounts, special wording, colors…"></textarea>
+                <div class="dz-hp" aria-hidden="true"><label for="company">Company</label><input id="company" type="text" tabindex="-1" autocomplete="off"></div>
+                <div class="dz-actions">
+                  <button type="submit" class="btn dz-send" id="send">Send my design</button>
+                </div>
+                <p class="dz-sendwhy" id="sendWhy" role="status" aria-live="polite"></p>
+                <p class="dz-status" id="status" role="status" aria-live="polite" hidden></p>
+                <p class="dz-help">Starting at $45. Final price is confirmed after we review your design. Nothing is charged when you send it.</p>
+              </div>
+            </section>
           </form>
         </div>
 
-        <section class="dz-gallery" id="gallerySec" aria-label="Design gallery">
-          <h2>Design gallery</h2>
-          <p class="dz-help">Browse all 30 designs, shown in black, white and gray with 4, 6, 7, 8, 12 or 16 switches. Pick one to start from, then change the colors, lettering, pinstripes and labels any way you like.</p>
-          <div class="dz-gal" id="gallery"></div>
-        </section>
+        
       </div>
 
       <section class="made made--compact">
@@ -459,10 +646,7 @@
       { id: "gray",      name: "Grey",             hex: "#75787b", dark: false },
       { id: "midnight",  name: "Midnight",         hex: "#28334a", dark: true },
       { id: "chestnut",  name: "Roasted Chestnut", hex: "#1d0e07", dark: true },
-      { id: "bonewhite", name: "Bone White",       hex: "#eee7d4", dark: false },
-      { id: "ceramic",   name: "Ceramic",          hex: "#f4f9ff", dark: false },
       { id: "beige",     name: "Beige",            hex: "#f0e0d6", dark: false },
-      { id: "oak",       name: "Oak",              hex: "#c2b29a", dark: false },
       { id: "coffee",    name: "Coffee Brown",     hex: "#623412", dark: true },
       { id: "red",       name: "Red",              hex: "#bc2726", dark: true },
       { id: "orange",    name: "Sunny Orange",     hex: "#ed7334", dark: false },
@@ -472,8 +656,6 @@
       { id: "olive",     name: "Olive Green",      hex: "#5a6d3d", dark: true },
       { id: "cyan",      name: "Cyan",             hex: "#00a3e0", dark: false },
       { id: "blue",      name: "Klein Blue",       hex: "#1729ab", dark: true },
-      { id: "lavender",  name: "Lavender Purple",  hex: "#685bc7", dark: true },
-      { id: "magenta",   name: "Magenta",          hex: "#c52e79", dark: true }
     ];
     /* the parts of a design that can each have their own color */
     var PARTS = [
@@ -489,7 +671,7 @@
     function themePart(th, k) {
       if (k === "pc") return th.pc;
       if (k === "bc" || k === "tc") return th.ac;
-      if (k === "hdc") return /^(banner|scroll|tab|plaque)$/.test(th.hd) ? th.ac : th.lc;
+      if (k === "hdc") return FILLED_HEAD.test(th.hd) ? th.ac : th.lc;
       return th.lc;
     }
     var MAX_PANEL_COLORS = 3;   /* panel color + lettering color, plus the switch light if it is lit */
@@ -567,45 +749,50 @@
     var GALLERY = [
       { th: "signature", n: 4, p: "f4sq", split: 0, lab: ["NAV", "ANCHOR", "BILGE", "LIVEWELL"], rh: ["LIGHTS", "PUMPS"], sub: "2 + 2" },
       { th: "brackets", n: 6, p: "f6", split: 6, lab: ["NAV", "ANCHOR", "DECK LT", "COURTESY", "SPOT", "UNDERWATER LT"], rh: ["LIGHTS"], sub: "1 row of 6" },
-      { th: "diamonds", n: 7, p: "f7", split: 4, lab: ["NAV", "ANCHOR", "DECK LT", "COURTESY", "BILGE", "LIVEWELL", "AERATOR"], rh: ["LIGHTS", "PUMPS"], sub: "4 over 3" },
-      { th: "michigan", n: 8, p: "f8", split: 4, lab: ["NAV", "ANCHOR", "DECK LT", "COURTESY", "BILGE", "LIVEWELL", "AERATOR", "BAIT WELL"], rh: ["LIGHTS", "PUMPS"], sub: "4 + 4" },
-      { th: "racing", n: 12, p: "f12", split: 6, lab: ["NAV", "ANCHOR", "DECK LT", "COURTESY", "SPOT", "UNDERWATER LT", "BILGE", "LIVEWELL", "AERATOR", "BAIT WELL", "PUMP", "BLOWER"], rh: ["LIGHTS", "PUMPS"], sub: "2 rows of 6" },
-      { th: "checker", n: 16, p: "f16", split: 8, lab: ["NAV", "ANCHOR", "DECK LT", "COURTESY", "SPOT", "UNDERWATER LT", "BILGE", "LIVEWELL", "AERATOR", "BAIT WELL", "PUMP", "BLOWER", "HORN", "WIPER", "STEREO", "USB"], rh: ["", ""], sub: "2 rows of 8" },
-      { th: "hotrod", n: 4, p: "f4sq", split: 0, lab: ["NAV", "ANCHOR", "BILGE", "LIVEWELL"], rh: ["LIGHTS", "PUMPS"], sub: "2 + 2" },
-      { th: "waves", n: 6, p: "f6", split: 0, lab: ["NAV", "ANCHOR", "DECK LT", "COURTESY", "SPOT", "UNDERWATER LT"], rh: ["LIGHTS"], sub: "1 row of 6" },
+      { st: "round-3pos", th: "diamonds", n: 7, p: "f7", split: 4, lab: ["NAV", "ANCHOR", "DECK LT", "COURTESY", "BILGE", "LIVEWELL", "AERATOR"], rh: ["LIGHTS", "PUMPS"], sub: "4 over 3" },
+      { st: "wide-led", th: "michigan", n: 8, p: "f8", split: 4, lab: ["NAV", "ANCHOR", "DECK LT", "COURTESY", "BILGE", "LIVEWELL", "AERATOR", "BAIT WELL"], rh: ["LIGHTS", "PUMPS"], sub: "4 + 4" },
+      { st: "slim-lit", th: "racing", n: 12, p: "f12", split: 6, lab: ["NAV", "ANCHOR", "DECK LT", "COURTESY", "SPOT", "UNDERWATER LT", "BILGE", "LIVEWELL", "AERATOR", "BAIT WELL", "PUMP", "BLOWER"], rh: ["LIGHTS", "PUMPS"], sub: "2 rows of 6" },
+      { st: "slim-lit", th: "checker", n: 16, p: "f16", split: 8, lab: ["NAV", "ANCHOR", "DECK LT", "COURTESY", "SPOT", "UNDERWATER LT", "BILGE", "LIVEWELL", "AERATOR", "BAIT WELL", "PUMP", "BLOWER", "HORN", "WIPER", "STEREO", "USB"], rh: ["", ""], sub: "2 rows of 8" },
+      { st: "round-3pos", th: "hotrod", n: 4, p: "f4sq", split: 0, lab: ["NAV", "ANCHOR", "BILGE", "LIVEWELL"], rh: ["LIGHTS", "PUMPS"], sub: "2 + 2" },
+      { st: "wide-led", th: "waves", n: 6, p: "f6", split: 0, lab: ["NAV", "ANCHOR", "DECK LT", "COURTESY", "SPOT", "UNDERWATER LT"], rh: ["LIGHTS"], sub: "1 row of 6" },
       { th: "rivets", n: 7, p: "f7", split: 3, lab: ["NAV", "ANCHOR", "DECK LT", "BILGE", "LIVEWELL", "AERATOR", "BAIT WELL"], rh: ["LIGHTS", "PUMPS"], sub: "3 over 4" },
-      { th: "triple", n: 8, p: "f8", split: 4, lab: ["NAV", "ANCHOR", "DECK LT", "COURTESY", "BILGE", "LIVEWELL", "AERATOR", "BAIT WELL"], rh: ["LIGHTS", "PUMPS"], sub: "4 + 4" },
-      { th: "greek", n: 12, p: "f12", split: 6, lab: ["NAV", "ANCHOR", "DECK LT", "COURTESY", "SPOT", "UNDERWATER LT", "BILGE", "LIVEWELL", "AERATOR", "BAIT WELL", "PUMP", "BLOWER"], rh: ["LIGHTS", "PUMPS"], sub: "2 rows of 6" },
-      { th: "speedline", n: 16, p: "f16", split: 8, lab: ["NAV", "ANCHOR", "DECK LT", "COURTESY", "SPOT", "UNDERWATER LT", "BILGE", "LIVEWELL", "AERATOR", "BAIT WELL", "PUMP", "BLOWER", "HORN", "WIPER", "STEREO", "USB"], rh: ["", ""], sub: "2 rows of 8" },
+      { st: "round-3pos", th: "triple", n: 8, p: "f8", split: 4, lab: ["NAV", "ANCHOR", "DECK LT", "COURTESY", "BILGE", "LIVEWELL", "AERATOR", "BAIT WELL"], rh: ["LIGHTS", "PUMPS"], sub: "4 + 4" },
+      { st: "slim-lit", th: "greek", n: 12, p: "f12", split: 6, lab: ["NAV", "ANCHOR", "DECK LT", "COURTESY", "SPOT", "UNDERWATER LT", "BILGE", "LIVEWELL", "AERATOR", "BAIT WELL", "PUMP", "BLOWER"], rh: ["LIGHTS", "PUMPS"], sub: "2 rows of 6" },
+      { st: "slim-lit", th: "speedline", n: 16, p: "f16", split: 8, lab: ["NAV", "ANCHOR", "DECK LT", "COURTESY", "SPOT", "UNDERWATER LT", "BILGE", "LIVEWELL", "AERATOR", "BAIT WELL", "PUMP", "BLOWER", "HORN", "WIPER", "STEREO", "USB"], rh: ["", ""], sub: "2 rows of 8" },
       { th: "nautical", n: 6, p: "f6", split: 3, lab: ["NAV", "ANCHOR", "DECK LT", "BILGE", "LIVEWELL", "AERATOR"], rh: ["LIGHTS", "PUMPS"], sub: "2 rows of 3" },
-      { th: "dashline", n: 6, p: "f6", split: 6, lab: ["NAV", "ANCHOR", "DECK LT", "COURTESY", "SPOT", "UNDERWATER LT"], rh: ["LIGHTS"], sub: "1 row of 6" },
-      { th: "porthole", n: 7, p: "f7", split: 4, lab: ["NAV", "ANCHOR", "DECK LT", "COURTESY", "BILGE", "LIVEWELL", "AERATOR"], rh: ["LIGHTS", "PUMPS"], sub: "4 over 3" },
-      { th: "sunburst", n: 8, p: "f8", split: 4, lab: ["NAV", "ANCHOR", "DECK LT", "COURTESY", "BILGE", "LIVEWELL", "AERATOR", "BAIT WELL"], rh: ["LIGHTS", "PUMPS"], sub: "4 + 4" },
+      { st: "wide-led", th: "dashline", n: 6, p: "f6", split: 6, lab: ["NAV", "ANCHOR", "DECK LT", "COURTESY", "SPOT", "UNDERWATER LT"], rh: ["LIGHTS"], sub: "1 row of 6" },
+      { st: "round-3pos", th: "porthole", n: 7, p: "f7", split: 4, lab: ["NAV", "ANCHOR", "DECK LT", "COURTESY", "BILGE", "LIVEWELL", "AERATOR"], rh: ["LIGHTS", "PUMPS"], sub: "4 over 3" },
+      { st: "wide-led", th: "sunburst", n: 8, p: "f8", split: 4, lab: ["NAV", "ANCHOR", "DECK LT", "COURTESY", "BILGE", "LIVEWELL", "AERATOR", "BAIT WELL"], rh: ["LIGHTS", "PUMPS"], sub: "4 + 4" },
       { th: "twinflame", n: 12, p: "f12", split: 6, lab: ["NAV", "ANCHOR", "DECK LT", "COURTESY", "SPOT", "UNDERWATER LT", "BILGE", "LIVEWELL", "AERATOR", "BAIT WELL", "PUMP", "BLOWER"], rh: ["LIGHTS", "PUMPS"], sub: "2 rows of 6" },
-      { th: "arrows", n: 4, p: "f4sq", split: 0, lab: ["NAV", "ANCHOR", "BILGE", "LIVEWELL"], rh: ["LIGHTS", "PUMPS"], sub: "2 + 2" },
-      { th: "tactical", n: 6, p: "f6", split: 3, lab: ["NAV", "ANCHOR", "DECK LT", "BILGE", "LIVEWELL", "AERATOR"], rh: ["LIGHTS", "PUMPS"], sub: "2 rows of 3" },
+      { st: "slim-lit", th: "arrows", n: 4, p: "f4sq", split: 0, lab: ["NAV", "ANCHOR", "BILGE", "LIVEWELL"], rh: ["LIGHTS", "PUMPS"], sub: "2 + 2" },
+      { st: "round-3pos", th: "tactical", n: 6, p: "f6", split: 3, lab: ["NAV", "ANCHOR", "DECK LT", "BILGE", "LIVEWELL", "AERATOR"], rh: ["LIGHTS", "PUMPS"], sub: "2 rows of 3" },
       { th: "zigzag", n: 7, p: "f7", split: 4, lab: ["NAV", "ANCHOR", "DECK LT", "COURTESY", "BILGE", "LIVEWELL", "AERATOR"], rh: ["LIGHTS", "PUMPS"], sub: "4 over 3, staggered" },
-      { th: "laurel", n: 8, p: "f8", split: 4, lab: ["NAV", "ANCHOR", "DECK LT", "COURTESY", "BILGE", "LIVEWELL", "AERATOR", "BAIT WELL"], rh: ["LIGHTS", "PUMPS"], sub: "4 + 4" },
-      { th: "decoluxe", n: 12, p: "f12", split: 6, lab: ["NAV", "ANCHOR", "DECK LT", "COURTESY", "SPOT", "UNDERWATER LT", "BILGE", "LIVEWELL", "AERATOR", "BAIT WELL", "PUMP", "BLOWER"], rh: ["LIGHTS", "PUMPS"], sub: "2 rows of 6" },
-      { th: "classic", n: 4, p: "f4sq", split: 0, lab: ["NAV", "ANCHOR", "DECK LT", "COURTESY"], rh: ["LIGHTS"], sub: "1 row of 4" },
+      { st: "wide-led", th: "laurel", n: 8, p: "f8", split: 4, lab: ["NAV", "ANCHOR", "DECK LT", "COURTESY", "BILGE", "LIVEWELL", "AERATOR", "BAIT WELL"], rh: ["LIGHTS", "PUMPS"], sub: "4 + 4" },
+      { st: "slim-lit", th: "decoluxe", n: 12, p: "f12", split: 6, lab: ["NAV", "ANCHOR", "DECK LT", "COURTESY", "SPOT", "UNDERWATER LT", "BILGE", "LIVEWELL", "AERATOR", "BAIT WELL", "PUMP", "BLOWER"], rh: ["LIGHTS", "PUMPS"], sub: "2 rows of 6" },
+      { st: "round-3pos", th: "classic", n: 4, p: "f4sq", split: 0, lab: ["NAV", "ANCHOR", "DECK LT", "COURTESY"], rh: ["LIGHTS"], sub: "1 row of 4" },
       { th: "varsity", n: 8, p: "f8", split: 4, lab: ["NAV", "ANCHOR", "DECK LT", "COURTESY", "BILGE", "LIVEWELL", "AERATOR", "BAIT WELL"], rh: ["LIGHTS", "PUMPS"], sub: "4 + 4" },
-      { th: "harbor", n: 7, p: "f7", split: 3, lab: ["NAV", "ANCHOR", "DECK LT", "BILGE", "LIVEWELL", "AERATOR", "BAIT WELL"], rh: ["LIGHTS", "PUMPS"], sub: "3 over 4" },
-      { th: "scrollwork", n: 8, p: "f8", split: 4, lab: ["NAV", "ANCHOR", "DECK LT", "COURTESY", "BILGE", "LIVEWELL", "AERATOR", "BAIT WELL"], rh: ["LIGHTS", "PUMPS"], sub: "4 + 4" },
-      { th: "deco", n: 6, p: "f6", split: 3, lab: ["NAV", "ANCHOR", "DECK LT", "BILGE", "LIVEWELL", "AERATOR"], rh: ["LIGHTS", "PUMPS"], sub: "2 rows of 3" },
+      { st: "wide-led", th: "harbor", n: 7, p: "f7", split: 3, lab: ["NAV", "ANCHOR", "DECK LT", "BILGE", "LIVEWELL", "AERATOR", "BAIT WELL"], rh: ["LIGHTS", "PUMPS"], sub: "3 over 4" },
+      { st: "round-3pos", th: "scrollwork", n: 8, p: "f8", split: 4, lab: ["NAV", "ANCHOR", "DECK LT", "COURTESY", "BILGE", "LIVEWELL", "AERATOR", "BAIT WELL"], rh: ["LIGHTS", "PUMPS"], sub: "4 + 4" },
+      { st: "wide-led", th: "deco", n: 6, p: "f6", split: 3, lab: ["NAV", "ANCHOR", "DECK LT", "BILGE", "LIVEWELL", "AERATOR"], rh: ["LIGHTS", "PUMPS"], sub: "2 rows of 3" },
       { th: "gauge", n: 6, p: "f6", split: 3, lab: ["NAV", "ANCHOR", "DECK LT", "BILGE", "LIVEWELL", "AERATOR"], rh: ["LIGHTS", "PUMPS"], sub: "2 rows of 3" },
       { th: "column", n: 4, p: "custom", split: 0, lab: ["NAV", "ANCHOR", "BILGE", "LIVEWELL"], rh: ["", "", ""], sub: "1 column of 4" },
       { th: "minimal", n: 4, p: "f4sq", split: 0, lab: ["NAV", "ANCHOR", "BILGE", "LIVEWELL"], rh: ["LIGHTS", "PUMPS"], sub: "2 + 2" },
     ];
-    var TRIM_NAMES = { none: "None", ring: "Single ring", ring2: "Double ring", gauge: "Gauge bezel with ticks", hex: "Hex nut", rope: "Rope ring", scallop: "Scalloped ring", shield: "Badge shield", flame: "Flame-tip swoosh", diamond: "Diamond", square: "Rounded square", ticks: "Corner ticks" };
+    var TRIM_NAMES = { none: "None", match: "Match pinstripe", ring: "Single ring", ring2: "Double ring", gauge: "Gauge bezel with ticks", hex: "Hex nut", rope: "Rope ring", scallop: "Scalloped ring", shield: "Badge shield", flame: "Flame-tip swoosh", diamond: "Diamond", square: "Rounded square", ticks: "Corner ticks", octagon: "Octagon", star: "Star-point ring", splitring: "Split ring", rivetring: "Rivet ring", wave: "Wave ring", hex2: "Double hex nut", chevcap: "Chevron caps" };
+    var TRIM_MATCH = { none: "ring", single: "ring", double: "ring2", scroll: "swirl", knots: "ring2", deco: "stepped", rope: "rope", swoosh: "flame", flame: "flame", brackets: "ticks", triple: "ring2", diamonds: "diamond", weave: "wave", racing: "ring2", sunburst: "star", rivets: "rivetring", key: "square", dashes: "splitring", arrows: "chevcap", checker: "checker", laurel: "scallop", zigzag: "zigzag" };
+    var ROUND_ONLY = /^(hex|gauge|rope|scallop|flame|diamond|star|splitring|rivetring|wave|hex2|zigzag|swirl|checker)$/;
+    function rectTrim(k) { return /^(square|ticks|hex|shield|diamond|octagon|hex2|chevcap|stepped)$/.test(k); }
     var BORDER_NAMES = { none: "None", single: "Single line", double: "Double line", scroll: "Hot rod scrolls", knots: "Double line, corner loops", deco: "Art deco corners", rope: "Rope border", swoosh: "Speed swooshes", flame: "Flame licks",
       brackets: "Corner brackets", triple: "Triple line", diamonds: "Diamond chain", weave: "Rolling waves", racing: "Racing stripes", sunburst: "Corner sunbursts", rivets: "Riveted line", key: "Greek key corners", dashes: "Dashed line", arrows: "Arrowheads", checker: "Checkered bands", laurel: "Laurel leaves", zigzag: "Zigzag" };
     var CORNER_NAMES = { square: "Square", round: "Rounded", cut: "Cut corners" };
     var GROUP_NAMES = { none: "None", divider: "Two groups, divider line", frames: "Two groups, each framed", frame: "One frame around the row", rest: "Frame the lower rows" };
     var LABSTYLE_NAMES = { plain: "Plain", arc: "Curved over the switch", rule: "Underlined", plaque: "Plaque", tag: "Outlined tag" };
-    var HEAD_NAMES = { lines: "Line ends", banner: "Ribbon banner", scroll: "Scroll banner", tab: "Tab", plaque: "Plaque", plain: "Plain" };
+    var HEAD_NAMES = { lines: "Line ends", banner: "Ribbon banner", scroll: "Scroll banner", tab: "Tab", plaque: "Plaque", pill: "Pill", crest: "Shield crest", chevron: "Chevron tab", diam: "Diamond line ends", notched: "Notched frame", swoosh: "Underline swoosh", rivetplate: "Rivet plate", plain: "Plain" };
+    var FILLED_HEAD = /^(banner|scroll|tab|plaque|pill|crest|chevron|rivetplate)$/;
     var LAYOUT_NAMES = { rows: "Rows", staggered: "Staggered", grid: "Grid", column: "Single column" };
-    var LOGO_NAMES = { none: "No logo", pifer: "Pifer logo", brand: "Boat brand text", anchor: "Anchor", mitten: "Michigan mitten", wheel: "Ship's wheel", compass: "Compass star", oars: "Crossed oars", custom: "Custom logo (uploaded)" };
-    var EMBLEM_ORDER = ["none", "pifer", "anchor", "mitten", "wheel", "compass", "oars", "brand", "custom"];
+    var LOGO_NAMES = { none: "No logo", pifer: "Pifer logo", brand: "Boat brand text", anchor: "Anchor", mitten: "Michigan mitten", wheel: "Ship's wheel", compass: "Compass star", oars: "Crossed oars", boat: "Fishing boat", outboard: "Outboard motor", propeller: "Propeller", lighthouse: "Lighthouse", waves: "Waves", lifering: "Life ring", cleat: "Dock cleat", burgee: "Burgee flag", hook: "Fish hook", lure: "Crankbait lure", bobber: "Bobber", rodreel: "Rod and reel", crossrods: "Crossed rods", skeleton: "Fish skeleton", net: "Landing net", tacklebox: "Tackle box", duck: "Duck", antlers: "Deer antlers", pine: "Pine tree", mountains: "Mountains", tent: "Camp tent", bolt: "Lightning bolt", battery: "Battery", power: "Power symbol", plug: "Plug", toggle: "Toggle switch", custom: "Custom logo (uploaded)" };
+    var EMBLEM_ORDER = ["none", "pifer", "anchor", "mitten", "wheel", "compass", "oars", "brand", "custom", "boat", "outboard", "propeller", "lighthouse", "waves", "lifering", "cleat", "burgee", "hook", "lure", "bobber", "rodreel", "crossrods", "skeleton", "net", "tacklebox", "duck", "antlers", "pine", "mountains", "tent", "bolt", "battery", "power", "plug", "toggle"];
+    var EMB_GROUPS = [["Your logo", ["pifer", "brand", "custom"]], ["Boating", ["anchor", "wheel", "compass", "oars", "boat", "outboard", "propeller", "lighthouse", "waves", "lifering", "cleat", "burgee"]], ["Fishing", ["hook", "lure", "bobber", "rodreel", "crossrods", "skeleton", "net", "tacklebox"]], ["Outdoors", ["mitten", "duck", "antlers", "pine", "mountains", "tent"]], ["Electrical", ["bolt", "battery", "power", "plug", "toggle"]]];
 
     /* Josh's real one-color PIFER walleye logo (vector), drawn in the lettering color. Do not replace with a drawn fish. */
     var LOGO_VIEWBOX = [1.85, 5.13, 71.33997803, 26.54000549];
@@ -636,6 +823,7 @@
     function $(id) { return document.getElementById(id); }
     function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
     function num(v, d) { var x = parseFloat(v); return isFinite(x) ? x : d; }
+    function f2x(x) { return (Math.round(x * 1000) / 1000).toString(); }
     function f2(x) { return (Math.round(x * 100) / 100).toString(); }
     function byId(list, id) { for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i]; return list[0]; }
     function rng(seed) { var s = seed >>> 0; return function () { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; }
@@ -655,12 +843,134 @@
 
     /* ---------- state ---------- */
     var labels = [], rowHeads = [];
-    var LABEL_POOL = ["Nav", "Anchor", "Deck Lt", "Courtesy", "Spot", "Underwater Lt", "Bilge", "Livewell", "Aerator", "Bait Well", "Pump", "Blower", "Horn", "Wiper", "Stereo", "USB", "Acc", "Troll"];
-    var LABEL_GROUP = { "NAV": "lights", "ANCHOR": "lights", "DECK LT": "lights", "COURTESY": "lights", "SPOT": "lights", "UNDERWATER LT": "lights",
+    var LABEL_POOL = ["Nav", "Anchor", "Deck Lt", "Courtesy", "Spot", "Dock Lt", "Bilge", "Livewell", "Aerator", "Bait Well", "Pump", "Blower", "Horn", "Wiper", "Stereo", "USB", "Acc", "Troll"];
+    var LABEL_GROUP = { "NAV": "lights", "ANCHOR": "lights", "DECK LT": "lights", "COURTESY": "lights", "SPOT": "lights", "DOCK LT": "lights",
       "BILGE": "pumps", "LIVEWELL": "pumps", "AERATOR": "pumps", "BAIT WELL": "pumps", "PUMP": "pumps", "BLOWER": "pumps",
       "HORN": "acc", "WIPER": "acc", "STEREO": "acc", "USB": "acc", "ACC": "acc", "TROLL": "acc" };
     var GROUP_HEAD = { lights: "Lights", pumps: "Pumps", acc: "Accessories" };
     var headsAuto = true;
+
+    /* ---------- round 11: panel types, symbols ---------- */
+    var MIN_SYM = 0.22;
+    var PT = {
+      boat: { name: "Boat", veh: "Boat", model: "Boat make / model (optional)", ph: "e.g. 2018 Lund Alaskan", title: "Boat name, e.g. LUND ALASKAN", brand: "Boat brand or name", brandName: "Boat brand text",
+        pool: ["Nav", "Anchor", "Deck Lt", "Courtesy", "Spot", "Dock Lt", "Bilge", "Livewell", "Aerator", "Bait Well", "Pump", "Blower", "Horn", "Wiper", "Stereo", "USB", "Acc", "Troll"],
+        grp: { "NAV": "lights", "ANCHOR": "lights", "DECK LT": "lights", "COURTESY": "lights", "SPOT": "lights", "DOCK LT": "lights", "BILGE": "pumps", "LIVEWELL": "pumps", "AERATOR": "pumps", "BAIT WELL": "pumps", "PUMP": "pumps", "BLOWER": "pumps", "HORN": "acc", "WIPER": "acc", "STEREO": "acc", "USB": "acc", "ACC": "acc", "TROLL": "acc" },
+        head: { lights: "Lights", pumps: "Pumps", acc: "Accessories" } },
+      gen: { name: "Generator", veh: "Generator", model: "Generator make / model (optional)", ph: "e.g. Honda EU2200i", title: "Panel name, e.g. POWER", brand: "Brand or name", brandName: "Brand text",
+        pool: ["Power", "Start", "Stop", "Choke", "Outlet", "12V", "Inverter", "Hours", "Fuel", "Battery", "Eco", "USB", "Aux 1", "Aux 2", "Aux 3", "Aux 4"],
+        grp: { "POWER": "ctl", "START": "ctl", "STOP": "ctl", "CHOKE": "ctl", "ECO": "ctl", "OUTLET": "out", "12V": "out", "INVERTER": "out", "USB": "out", "HOURS": "mon", "FUEL": "mon", "BATTERY": "mon" },
+        head: { ctl: "Control", out: "Power", mon: "Status" } },
+      atv: { name: "ATV / UTV", veh: "ATV / UTV", model: "ATV / UTV make / model (optional)", ph: "e.g. 2021 Polaris Ranger", title: "Panel name, e.g. RANGER", brand: "Brand or name", brandName: "Brand text",
+        pool: ["Headlights", "Light Bar", "Rock Lts", "Hazards", "Winch In", "Winch Out", "Plow", "Fan", "Horn", "4WD", "Diff Lock", "Camera", "Grips", "USB", "Aux 1", "Aux 2"],
+        grp: { "HEADLIGHTS": "lights", "LIGHT BAR": "lights", "ROCK LTS": "lights", "HAZARDS": "lights", "WINCH IN": "winch", "WINCH OUT": "winch", "PLOW": "winch", "FAN": "acc", "HORN": "acc", "4WD": "acc", "DIFF LOCK": "acc", "CAMERA": "acc", "GRIPS": "acc", "USB": "acc" },
+        head: { lights: "Lights", winch: "Winch", acc: "Accessories" } },
+      other: { name: "Other", veh: "Vehicle or equipment", model: "What it mounts in (optional)", ph: "e.g. make and model", title: "Panel name (optional)", brand: "Brand or name", brandName: "Brand text",
+        pool: ["Aux 1", "Aux 2", "Aux 3", "Aux 4", "Aux 5", "Aux 6", "Aux 7", "Aux 8", "Aux 9", "Aux 10", "Aux 11", "Aux 12", "Aux 13", "Aux 14", "Aux 15", "Aux 16"], grp: {}, head: {} }
+    };
+    var PT_NAMES = { boat: "Boat", gen: "Generator", atv: "ATV / UTV", other: "Other" };
+    var SYMS = {
+      navlights: { n: "Nav lights", t: "boat", p: "<circle cx=\"12\" cy=\"13\" r=\"3\" fill=\"C\"/><path d=\"M2.5,13 H6.5 M4,7.5 L7.5,10 M4,18.5 L7.5,16 M21.5,13 H17.5 M20,7.5 L16.5,10 M20,18.5 L16.5,16\"/>" },
+      anchorlight: { n: "Anchor light", t: "boat", p: "<circle cx=\"12\" cy=\"5\" r=\"2.2\"/><path d=\"M12,7.2 V21 M7,11 H17 M4,15 C5,19 9,21 12,21 C15,21 19,19 20,15\"/>" },
+      allround: { n: "All-round light", t: "boat", p: "<path d=\"M12,21 V12 M8,21 H16\"/><circle cx=\"12\" cy=\"8\" r=\"3.5\"/><path d=\"M12,1 V2 M5.5,3.5 L6.5,4.5 M18.5,3.5 L17.5,4.5 M2.5,8 H3.5 M20.5,8 H21.5\"/>" },
+      bilge: { n: "Bilge pump", t: "boat", p: "<path d=\"M2,21 q2.5,-3 5,0 t5,0 t5,0 t5,0\"/><path d=\"M12,17 V3 M7,8 L12,3 L17,8\"/>" },
+      livewell: { n: "Livewell", t: "boat", p: "<path d=\"M3,12 C6,6 13,6 17,12 C13,18 6,18 3,12Z\"/><path d=\"M17,12 L22,7 V17Z\"/><circle cx=\"7.5\" cy=\"11\" r=\"0.9\" fill=\"C\"/>" },
+      aerator: { n: "Aerator", t: "boat", p: "<circle cx=\"8\" cy=\"17\" r=\"3.2\"/><circle cx=\"15.5\" cy=\"10.5\" r=\"2.6\"/><circle cx=\"9\" cy=\"5\" r=\"1.7\"/><circle cx=\"17.5\" cy=\"19\" r=\"1.4\"/>" },
+      baitwell: { n: "Bait well", t: "boat", p: "<path d=\"M14,5 V15 A4.5,4.5 0 0,1 5,15 V13\"/><path d=\"M3,15 L5,12.5 L7,15\"/><circle cx=\"14\" cy=\"3.6\" r=\"1.6\"/>" },
+      horn: { n: "Horn", t: "boat atv", p: "<path d=\"M3,9 H7 L15,4 V20 L7,15 H3Z\"/><path d=\"M18,9 C20,11 20,13 18,15 M20.5,6 C23.5,10 23.5,14 20.5,18\"/>" },
+      wiper: { n: "Wiper", t: "boat", p: "<path d=\"M3,19 A10,9 0 0,1 21,19\"/><path d=\"M12,19 L17.5,9\"/><circle cx=\"12\" cy=\"19\" r=\"1.2\" fill=\"C\"/>" },
+      washer: { n: "Washer", t: "boat", p: "<path d=\"M3,13 A10,8 0 0,1 21,13\"/><path d=\"M12,13 L17,6\"/><path d=\"M6,19 q1,-2 2,0 q-1,2 -2,0 M11,21 q1,-2 2,0 q-1,2 -2,0 M16,19 q1,-2 2,0 q-1,2 -2,0\"/>" },
+      spotlight: { n: "Spotlight", t: "boat atv", p: "<path d=\"M3,8 H8 V16 H3Z\"/><path d=\"M8,8 L13,5 V19 L8,16\"/><path d=\"M16,8 H22 M16,12 H23 M16,16 H22\"/>" },
+      decklight: { n: "Deck / courtesy light", t: "boat", p: "<path d=\"M12,2 V5 M4,6 L6,8 M20,6 L18,8\"/><path d=\"M8,14 a4,4 0 1,1 8,0 c0,2 -1,3 -1,4 H9 c0,-1 -1,-2 -1,-4Z\"/><path d=\"M9.5,21 H14.5\"/>" },
+      underwater: { n: "Underwater light", t: "boat", p: "<path d=\"M8,6 a4,4 0 1,1 8,0 c0,1.5 -1,2.5 -1,3.5 H9 c0,-1 -1,-2 -1,-3.5Z\"/><path d=\"M2,15 q2.5,-3 5,0 t5,0 t5,0 t5,0 M2,20 q2.5,-3 5,0 t5,0 t5,0 t5,0\"/>" },
+      blower: { n: "Blower", t: "boat", p: "<rect x=\"2.5\" y=\"2.5\" width=\"19\" height=\"19\" rx=\"3\"/><circle cx=\"12\" cy=\"12\" r=\"1.4\" fill=\"C\"/><path d=\"M12,10.5 C10,6 14,5 15,8\"/><g transform=\"rotate(120 12 12)\"><path d=\"M12,10.5 C10,6 14,5 15,8\"/></g><g transform=\"rotate(240 12 12)\"><path d=\"M12,10.5 C10,6 14,5 15,8\"/></g>" },
+      trolling: { n: "Trolling motor", t: "boat", p: "<path d=\"M12,2 V17 M7,2 H17\"/><ellipse cx=\"12\" cy=\"19.5\" rx=\"5.5\" ry=\"2.3\"/>" },
+      stereo: { n: "Stereo / radio", t: "boat", p: "<path d=\"M9,18 V6 L19,4 V16\"/><circle cx=\"6.5\" cy=\"18\" r=\"2.5\"/><circle cx=\"16.5\" cy=\"16\" r=\"2.5\"/>" },
+      usb: { n: "USB", t: "boat gen atv", p: "<path d=\"M12,3 V18\"/><circle cx=\"12\" cy=\"20.5\" r=\"1.6\"/><path d=\"M12,10 L7,7 V5 M12,13 L17,10 V8\"/><rect x=\"5.3\" y=\"2.3\" width=\"3.4\" height=\"3\" fill=\"C\"/><circle cx=\"17\" cy=\"7\" r=\"1.5\" fill=\"C\"/>" },
+      outlet12v: { n: "12V outlet", t: "boat atv", p: "<circle cx=\"12\" cy=\"12\" r=\"9\"/><circle cx=\"12\" cy=\"12\" r=\"3.5\"/><path d=\"M12,3 V7\"/>" },
+      fishfinder: { n: "Fish finder", t: "boat", p: "<rect x=\"2\" y=\"4\" width=\"20\" height=\"14\" rx=\"2\"/><path d=\"M5,14 L8,10 L11,13 L15,8 L19,12\"/><path d=\"M8,21 H16\"/>" },
+      trimtilt: { n: "Trim / tilt", t: "boat", p: "<path d=\"M7,3 V21 M3,7 L7,3 L11,7 M3,17 L7,21 L11,17\"/><path d=\"M15,8 H19 a2,2 0 0,1 2,2 V14 a2,2 0 0,1 -2,2 H15Z\"/>" },
+      washdown: { n: "Washdown pump", t: "boat", p: "<path d=\"M2,17 H9 L12,13 H15\"/><path d=\"M15,13 L21,8 M15,13 L22,13 M15,13 L21,18\"/><path d=\"M4,21 q1,-2 2,0 q-1,2 -2,0\"/>" },
+      cabin: { n: "Cabin light", t: "boat", p: "<path d=\"M12,3 V7\"/><path d=\"M5,15 A7,7 0 0,1 19,15 Z\"/><path d=\"M7,19 L5,22 M12,19 V22 M17,19 L19,22\"/>" },
+      fuel: { n: "Fuel", t: "boat gen", p: "<path d=\"M4,21 V5 a1,1 0 0,1 1,-1 H11 a1,1 0 0,1 1,1 V21 M3,21 H13\"/><rect x=\"6.5\" y=\"7\" width=\"3.5\" height=\"4\"/><path d=\"M12,9 h2.5 a2,2 0 0,1 2,2 v6.5 a1.6,1.6 0 0,0 3.2,0 V8.5 l-3,-3\"/>" },
+      power: { n: "Power on / off", t: "boat gen atv", p: "<path d=\"M7,5 A9,9 0 1,0 17,5\"/><path d=\"M12,2 V12\"/>" },
+      start: { n: "Start", t: "gen", p: "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M10,8 L16,12 L10,16Z\" fill=\"C\"/>" },
+      stop: { n: "Stop / kill", t: "gen", p: "<circle cx=\"12\" cy=\"12\" r=\"9\"/><rect x=\"9\" y=\"9\" width=\"6\" height=\"6\" fill=\"C\"/>" },
+      choke: { n: "Choke", t: "gen", p: "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12,3 V21\"/><path d=\"M12,3 A9,9 0 0,0 12,21Z\" fill=\"C\"/>" },
+      outlet: { n: "Outlet", t: "gen", p: "<rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"4\"/><path d=\"M8.5,8 V11.5 M15.5,8 V11.5\"/><path d=\"M9,16 H15\"/>" },
+      dc12: { n: "12V DC", t: "gen", p: "<path d=\"M3,8 H21\"/><path d=\"M3,16 H7 M10,16 H14 M17,16 H21\"/>" },
+      inverter: { n: "Inverter", t: "gen", p: "<rect x=\"2\" y=\"5\" width=\"20\" height=\"14\" rx=\"2\"/><path d=\"M5,12 q1.75,-5 3.5,0 t3.5,0\"/><path d=\"M15,12 H19\"/>" },
+      hours: { n: "Hour meter", t: "gen", p: "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12,6.5 V12 L15.5,14\"/>" },
+      battery: { n: "Battery", t: "gen", p: "<rect x=\"2\" y=\"7\" width=\"17\" height=\"11\" rx=\"1.5\"/><path d=\"M21.5,11 V14\"/><path d=\"M5.5,12.5 H9.5 M7.5,10.5 V14.5 M13,12.5 H16\"/>" },
+      eco: { n: "Eco mode", t: "gen", p: "<path d=\"M4,20 C4,10 10,4 21,4 C21,14 15,20 4,20Z\"/><path d=\"M4,20 L15,9\"/>" },
+      headlights: { n: "Headlights", t: "atv", p: "<path d=\"M10,5 C16,5 20,8.5 20,12 C20,15.5 16,19 10,19Z\"/><path d=\"M2,8 H7 M2,12 H7 M2,16 H7\"/>" },
+      lightbar: { n: "Light bar", t: "atv", p: "<rect x=\"2\" y=\"11\" width=\"20\" height=\"6\" rx=\"3\"/><path d=\"M6,8 V4 M12,8 V3 M18,8 V4\"/><circle cx=\"7\" cy=\"14\" r=\"0.9\" fill=\"C\"/><circle cx=\"12\" cy=\"14\" r=\"0.9\" fill=\"C\"/><circle cx=\"17\" cy=\"14\" r=\"0.9\" fill=\"C\"/>" },
+      rocklights: { n: "Rock lights", t: "atv", p: "<path d=\"M2,21 L8,11 L13,17 L16,13 L22,21Z\"/><circle cx=\"8\" cy=\"5.5\" r=\"2\"/><path d=\"M8,1.5 V2 M4.5,3.5 L5,4 M11.5,3.5 L11,4\"/>" },
+      winchin: { n: "Winch in", t: "atv", p: "<rect x=\"2\" y=\"7\" width=\"7\" height=\"10\" rx=\"1.5\"/><path d=\"M9,12 H22\"/><path d=\"M14,8 L9,12 L14,16\"/>" },
+      winchout: { n: "Winch out", t: "atv", p: "<rect x=\"2\" y=\"7\" width=\"7\" height=\"10\" rx=\"1.5\"/><path d=\"M9,12 H22\"/><path d=\"M17,8 L22,12 L17,16\"/>" },
+      fan: { n: "Fan", t: "atv gen", p: "<circle cx=\"12\" cy=\"12\" r=\"10\"/><circle cx=\"12\" cy=\"12\" r=\"1.4\" fill=\"C\"/><path d=\"M12,10.5 C10,6 14,5 15,8\"/><g transform=\"rotate(120 12 12)\"><path d=\"M12,10.5 C10,6 14,5 15,8\"/></g><g transform=\"rotate(240 12 12)\"><path d=\"M12,10.5 C10,6 14,5 15,8\"/></g>" },
+      hazards: { n: "Hazards", t: "atv boat", p: "<path d=\"M12,3 L22,20 H2Z\"/><path d=\"M12,9 L17,18 H7Z\"/>" },
+      fourwd: { n: "4WD", t: "atv", p: "<rect x=\"2.5\" y=\"3\" width=\"5\" height=\"7\" rx=\"1.2\"/><rect x=\"16.5\" y=\"3\" width=\"5\" height=\"7\" rx=\"1.2\"/><rect x=\"2.5\" y=\"14\" width=\"5\" height=\"7\" rx=\"1.2\"/><rect x=\"16.5\" y=\"14\" width=\"5\" height=\"7\" rx=\"1.2\"/><path d=\"M7.5,6.5 H16.5 M7.5,17.5 H16.5 M12,6.5 V17.5\"/>" },
+      difflock: { n: "Diff lock", t: "atv", p: "<path d=\"M2,12 H8 M16,12 H22\"/><circle cx=\"12\" cy=\"12\" r=\"4.5\"/><path d=\"M12,2 V7.5 M12,16.5 V22\"/><rect x=\"9.8\" y=\"9.8\" width=\"4.4\" height=\"4.4\" fill=\"C\"/>" },
+      camera: { n: "Camera", t: "atv boat", p: "<path d=\"M3,8 H7 L9,5 H15 L17,8 H21 V19 H3Z\"/><circle cx=\"12\" cy=\"13\" r=\"3.6\"/>" },
+      grips: { n: "Heated grips", t: "atv", p: "<rect x=\"2\" y=\"14\" width=\"15\" height=\"6\" rx=\"3\"/><path d=\"M6,11 q-2,-2 0,-4 t0,-4 M11,11 q-2,-2 0,-4 t0,-4 M16,11 q-2,-2 0,-4 t0,-4\"/>" },
+      plow: { n: "Plow", t: "atv", p: "<path d=\"M3,5 L21,9 V17 L3,13Z\"/><path d=\"M12,14 V21\"/>" },
+    };
+    var SYM_BY_LABEL = {"NAV": "navlights", "ANCHOR": "anchorlight", "BILGE": "bilge", "PUMP": "bilge", "LIVEWELL": "livewell", "AERATOR": "aerator", "BAIT WELL": "baitwell", "HORN": "horn", "WIPER": "wiper", "SPOT": "spotlight", "DECK LT": "decklight", "COURTESY": "decklight", "DOCK LT": "underwater", "BLOWER": "blower", "TROLL": "trolling", "STEREO": "stereo", "USB": "usb", "ACC": "outlet12v", "POWER": "power", "START": "start", "STOP": "stop", "CHOKE": "choke", "OUTLET": "outlet", "12V": "dc12", "INVERTER": "inverter", "HOURS": "hours", "FUEL": "fuel", "BATTERY": "battery", "ECO": "eco", "HEADLIGHTS": "headlights", "LIGHT BAR": "lightbar", "ROCK LTS": "rocklights", "WINCH IN": "winchin", "WINCH OUT": "winchout", "FAN": "fan", "HAZARDS": "hazards", "4WD": "fourwd", "DIFF LOCK": "difflock", "CAMERA": "camera", "GRIPS": "grips", "PLOW": "plow"};
+    var symbols = [];
+    function applyPtDefs(k) { var p = PT[k] || PT.boat; LABEL_POOL = p.pool; LABEL_GROUP = p.grp; GROUP_HEAD = p.head; }
+    function symFor(s, i) {
+      var k = s.sy && s.sy[i];
+      if (k === "none") return "";
+      if (k && SYMS[k]) return k;
+      var lb = (s.lab[i] || "").trim().toUpperCase().replace(/\s+/g, " ");
+      return SYM_BY_LABEL[lb] || "";
+    }
+    function symInner(id, color) { return '<g stroke="' + color + '" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round">' + SYMS[id].p.split('C"').join(color + '"') + "</g>"; }
+    function symSvg(id, cx, top, size, color) {
+      if (!SYMS[id]) return "";
+      return '<svg x="' + f2(cx - size / 2) + '" y="' + f2(top) + '" width="' + f2(size) + '" height="' + f2(size) + '" viewBox="0 0 24 24">' + symInner(id, color) + "</svg>";
+    }
+    function symIcon(id) { return '<svg viewBox="0 0 24 24" aria-hidden="true">' + symInner(id, "currentColor") + "</svg>"; }
+    function symsFor(pt) { return Object.keys(SYMS).filter(function (k) { return pt === "other" || SYMS[k].t.split(" ").indexOf(pt) >= 0; }); }
+    function updateSymButtons(s) {
+      var b = document.querySelectorAll(".dz-symbtn"), i, id;
+      for (i = 0; i < b.length; i++) {
+        id = symFor(s, parseInt(b[i].getAttribute("data-sy"), 10));
+        b[i].innerHTML = id ? symIcon(id) : "+";
+        b[i].title = id ? SYMS[id].n : "Choose a symbol";
+      }
+      $("labels").className = s.lm !== "text" ? "has-sym" : "";
+    }
+    function openSymPop(btn) {
+      var old = document.getElementById("symPop"), idx = parseInt(btn.getAttribute("data-sy"), 10), row = btn.closest(".dz-sw"), had = old && old.getAttribute("data-for") === String(idx);
+      if (old) old.parentNode.removeChild(old);
+      if (had) return;
+      var pt = rv("pt", "boat"), h = '<button type="button" class="dz-tilebtn" data-pick="auto"><b>Auto</b><small>from the name</small></button><button type="button" class="dz-tilebtn" data-pick="none"><b>None</b></button>';
+      symsFor(pt).forEach(function (k) { h += '<button type="button" class="dz-tilebtn" data-pick="' + k + '">' + symIcon(k) + "<b>" + esc(SYMS[k].n) + "</b></button>"; });
+      var pop = document.createElement("div"); pop.id = "symPop"; pop.className = "dz-sympop"; pop.setAttribute("data-for", String(idx)); pop.innerHTML = h;
+      row.parentNode.insertBefore(pop, row.nextSibling);
+    }
+    function pickSym(v) {
+      var pop = document.getElementById("symPop"); if (!pop) return;
+      var idx = parseInt(pop.getAttribute("data-for"), 10);
+      if (v === "auto") symbols[idx] = undefined; else symbols[idx] = v;
+      pop.parentNode.removeChild(pop);
+      render(false);
+    }
+    function applyPanelType(k) {
+      var isPool = {}, i, p = PT[k] || PT.boat, n = parseInt($("count").value, 10) || 1;
+      Object.keys(PT).forEach(function (q) { PT[q].pool.forEach(function (x) { isPool[x.toUpperCase()] = 1; }); });
+      for (i = 0; i < labels.length; i++) if (labels[i] && isPool[labels[i].toUpperCase()]) labels[i] = "";
+      applyPtDefs(k);
+      fillNewLabels(0, n);
+      symbols = []; if (headsAuto) { rowHeads = []; }
+      lastSig = "";
+      $("title").placeholder = p.title; $("lblBoat").textContent = p.model; $("boat").placeholder = p.ph; $("lblBrand").textContent = p.brand;
+      LOGO_NAMES.brand = p.brandName;
+      var bt = document.querySelector("input[name='logo'][value='brand'] + .dz-emb b"); if (bt) bt.textContent = p.brandName;
+      $("ptNote").textContent = k === "other" ? "Generic names (Aux 1, Aux 2 ...) to start. Type anything you like." : "Starting names and symbols are for a " + p.veh.toLowerCase() + ". Change any of them.";
+    }
     /* pick each row header from the switches in that row: Lights, Pumps or Accessories when they all belong together,
        otherwise no header. Headers the customer typed or cleared are left alone. */
     function autoHeads(counts) {
@@ -712,6 +1022,7 @@
       if ($("split").selectedIndex < 0) $("split").value = "0";
     }
     function rv(name, d) { var e = document.querySelector("input[name='" + name + "']:checked"); return e ? e.value : d; }
+    function effLs() { var l = rv("lm", "text"), v = rv("ls", "plain"); return (l === "sym" || (l === "both" && v === "arc")) ? "plain" : v; }
     function readState() {
       var p = byId(PRESETS, $("preset").value);
       var w = p.custom ? num($("cw").value, 6) : p.w;
@@ -723,7 +1034,8 @@
         n: parseInt($("count").value, 10) || 1,
         lay: $("lay").value || "rows",
         split: splitVal(),
-        side: $("side").value === "side",
+        side: false,
+        fd: fastInfo().d,
         st: $("stype").value || SWITCH_TYPES[0].id,
         title: $("title").value.trim(),
         lab: labels.slice(), rh: rowHeads.slice(),
@@ -733,7 +1045,7 @@
         hox: $("hox").value === "" ? null : num($("hox").value, 0),
         hoy: $("hoy").value === "" ? null : num($("hoy").value, 0),
         th: (document.querySelector("input[name='theme']:checked") || { value: THEMES[0].id }).value,
-        bd: rv("bd", "none"), cr: rv("cr", "square"), tr: rv("tr", "none"), gp: rv("gp", "none"), ls: rv("ls", "plain"), ft: rv("ft", "sans"), hd: rv("hd", "lines"),
+        bd: rv("bd", "none"), cr: rv("cr", "square"), tr: rv("tr", "none"), gp: rv("gp", "none"), ls: effLs(), ft: rv("ft", "sans"), hd: rv("hd", "lines"),
         pc: (document.querySelector("input[name='pc']:checked") || { value: THEMES[0].pc }).value,
         bc: (document.querySelector("input[name='bc']:checked") || { value: THEMES[0].ac }).value,
         tc: (document.querySelector("input[name='tc']:checked") || { value: THEMES[0].ac }).value,
@@ -741,6 +1053,8 @@
         slc: (document.querySelector("input[name='slc']:checked") || { value: THEMES[0].lc }).value,
         ec: (document.querySelector("input[name='ec']:checked") || { value: THEMES[0].lc }).value,
         logo: rv("logo", "none"),
+        pt: rv("pt", "boat"), lm: rv("lm", "text"), sy: symbols.slice(),
+        mt: $("mt").checked, tr2: rv("tr2", "none"), hd2: rv("hd2", "lines"),
         brand: $("brand").value.trim(),
         labels: (document.querySelector("input[name='labpos']:checked") || { value: "below" }).value
       };
@@ -794,9 +1108,18 @@
       condensed: { name: "Marine condensed", fam: "'Oswald', 'Arial Narrow', sans-serif", w: 600, caps: true, ls: 0.07, cap: 0.78, hk: 1.25, lab: "condensed" },
       rounded:   { name: "Retro rounded", fam: "'Righteous', sans-serif", w: 400, caps: true, ls: 0.05, cap: 0.72, hk: 1.1, lab: "rounded" },
       serif:     { name: "Roman serif caps", fam: "'Cinzel', Georgia, serif", w: 800, caps: true, ls: 0.06, cap: 0.7, hk: 1.15, lab: "serif" },
+      bebas: { name: "Bebas Neue", fam: "'Bebas Neue', Impact, sans-serif", w: 400, caps: true, ls: 0.06, cap: 0.7, hk: 1.3, lab: "bebas" },
+      russo: { name: "Russo One", fam: "'Russo One', sans-serif", w: 400, caps: true, ls: 0.04, cap: 0.72, hk: 1.05, lab: "russo" },
+      teko: { name: "Teko tall", fam: "'Teko', 'Arial Narrow', sans-serif", w: 600, caps: true, ls: 0.06, cap: 0.66, hk: 1.35, lab: "teko" },
+      bungee: { name: "Bungee sign", fam: "'Bungee', sans-serif", w: 400, caps: true, ls: 0.02, cap: 0.72, hk: 0.95, lab: "bungee" },
+      saira: { name: "Saira Stencil", fam: "'Saira Stencil One', sans-serif", w: 400, caps: true, ls: 0.04, cap: 0.7, hk: 1.1, lab: "saira" },
+      racing: { name: "Racing Sans", fam: "'Racing Sans One', sans-serif", w: 400, caps: true, ls: 0.04, cap: 0.72, hk: 1.1, lab: "racing" },
+      lobster: { name: "Lobster", fam: "'Lobster', cursive", w: 400, caps: false, ls: 0, cap: 0.66, hk: 1.4, lab: "rounded" },
+      patua: { name: "Patua slab", fam: "'Patua One', Georgia, serif", w: 400, caps: true, ls: 0.05, cap: 0.68, hk: 1.1, lab: "patua" },
+      stat: { name: "Staatliches", fam: "'Staatliches', Impact, sans-serif", w: 400, caps: true, ls: 0.06, cap: 0.7, hk: 1.2, lab: "stat" },
       sans:      { name: "Bold block", fam: FONT, w: 800, st: "italic", caps: true, ls: 0.05, cap: 0.72, hk: 1, lab: "sans" }
     };
-    var FONT_LOAD = ["400 20px 'Kaushan Script'", "400 20px 'Pacifico'", "400 20px 'Black Ops One'", "400 20px 'Alfa Slab One'", "600 20px 'Oswald'", "400 20px 'Righteous'", "800 20px 'Cinzel'"];
+    var FONT_LOAD = ["400 20px 'Kaushan Script'", "400 20px 'Pacifico'", "400 20px 'Black Ops One'", "400 20px 'Alfa Slab One'", "600 20px 'Oswald'", "400 20px 'Righteous'", "800 20px 'Cinzel'", "400 20px 'Bebas Neue'", "400 20px 'Russo One'", "600 20px 'Teko'", "400 20px 'Bungee'", "400 20px 'Saira Stencil One'", "400 20px 'Racing Sans One'", "400 20px 'Lobster'", "400 20px 'Patua One'", "400 20px 'Staatliches'"];
     var fontsReady = false, measureCtx = null, measureCache = {};
     function fontOf(k) { return FONTS[k] || FONTS.sans; }
     function fontParts(k, label) { var F = fontOf(k), st = F.st || "normal", w = F.w; if (label && k === "sans") { st = "normal"; w = 700; } return { fam: F.fam, st: st, w: w, ls: F.ls }; }
@@ -844,16 +1167,16 @@
     function holeIns(s) { return s.bd === "rope" ? 0.6 : 0.46; }
     function topM(s) { return pinInfo(s).top; }
     function botM(s) { return topM(s); }
-    var HEAD_BAND = { lines: 0.32, plain: 0.3, banner: 0.44, scroll: 0.44, tab: 0.38, plaque: 0.4 };
-    function headBand(s) { return (HEAD_BAND[s.hd] || 0.3) * (fontOf(s.ft).caps ? 1 : 1.12); }
+    var HEAD_BAND = { lines: 0.32, plain: 0.3, banner: 0.44, scroll: 0.44, tab: 0.38, plaque: 0.4, pill: 0.4, crest: 0.5, chevron: 0.42, diam: 0.3, notched: 0.42, swoosh: 0.4, rivetplate: 0.44 };
+    function headBand(s) { var b = HEAD_BAND[s.hd] || 0.3; if (s.mt === false) b = Math.max(b, HEAD_BAND[s.hd2] || 0.3); return b * (fontOf(s.ft).caps ? 1 : 1.12); }
 
-    var TRIM_M = { none: 0, ring: 0.14, ring2: 0.22, square: 0.15, ticks: 0.15, hex: 0.17, gauge: 0.23, rope: 0.22, scallop: 0.21, shield: 0.17, flame: 0.19, diamond: 0.22 };
+    var TRIM_M = { none: 0, ring: 0.14, ring2: 0.22, square: 0.15, ticks: 0.15, hex: 0.17, gauge: 0.23, rope: 0.22, scallop: 0.21, shield: 0.17, flame: 0.19, diamond: 0.22, octagon: 0.18, star: 0.22, splitring: 0.15, rivetring: 0.2, wave: 0.2, hex2: 0.24, chevcap: 0.17, zigzag: 0.2, swirl: 0.22, stepped: 0.18, checker: 0.2, match: 0.14 };
     function shortPanel(s) { return s.h < 3.05; }
-    function effTrim(s, td) { var k = s.tr; if (td.t.shape !== "round" && (k === "hex" || k === "gauge" || k === "rope" || k === "scallop" || k === "flame" || k === "diamond")) k = "square"; return k; }
+    function effTrim(s, td) { var k = s.tr; if (k === "match") k = TRIM_MATCH[s.bd] || "ring"; if (td.t.shape !== "round" && ROUND_ONLY.test(k)) k = "square"; return k; }
     function bezelFor(td, s) {
       var tr = effTrim(s, td), m = (TRIM_M[tr] || 0) * (shortPanel(s) ? 0.85 : 1) * (s.tk || 1), hw = td.w / 2 + m, hh = td.h / 2 + m, r0 = td.w / 2;
       if (td.t.shape === "round") {
-        if (tr === "hex") { hh = r0 + m; hw = hh / 0.866; }
+        if (tr === "hex" || tr === "hex2") { hh = r0 + m; hw = hh / 0.866; }
         else if (tr === "shield") { hw = r0 + m; hh = r0 + 0.3 * (s.tk || 1); }
       } else if (tr === "shield") { hw = td.w / 2 + 0.17 * (s.tk || 1); hh = td.h / 2 + 0.3 * (s.tk || 1); }
       return { hw: hw, hh: hh, tr: tr, tk: s.tk || 1 };
@@ -870,12 +1193,13 @@
       splitN = s.split || 0;
       var td = typeDims(s), counts = rowCounts(s.n, r), maxC = Math.max.apply(null, counts), i;
       var sideLab = s.lay === "column";
-      var above = s.labels === "above" || (s.ls === "arc" && !sideLab), stag = s.lay === "staggered";
+      var above = s.labels === "above" || (s.ls === "arc" && !sideLab && (s.lm || "text") === "text"), stag = s.lay === "staggered";
       var anyFrame = false;
       for (i = 0; i < r; i++) if (rowFramed(s, r, i)) anyFrame = true;
       var clus = clusterOn(s) && maxC >= 2;
-      var hasLabel = false;
-      for (i = 0; i < s.n; i++) if (s.lab[i]) hasLabel = true;
+      var lm = s.lm || "text", hasText = false, hasSym = false;
+      for (i = 0; i < s.n; i++) { if (s.lab[i] && lm !== "sym") hasText = true; if (lm !== "text" && symFor(s, i)) hasSym = true; }
+      var hasLabel = hasText || hasSym;
       var titleBand = s.title ? TITLE_H : 0;
       var logoBand = bottomBand(s);
       var y0 = topM(s) + titleBand;
@@ -885,31 +1209,33 @@
       var sideB = sideBand(s);
       var pitch = (s.w - 2 * EDGE_X - sideB) / slots;
       var bz = bezelFor(td, s);
+      if (s.mt === false) { var s2b = cloneState(s); s2b.tr = s.tr2 || s.tr; var bz2 = bezelFor(td, s2b); bz = { hw: Math.max(bz.hw, bz2.hw), hh: Math.max(bz.hh, bz2.hh), tr: bz.tr, tk: bz.tk }; }
       var opad = bz.hh - td.h / 2, padX = bz.hw - td.w / 2, gpad = anyFrame ? PAD_GROUP : 0;
       var tight = false, anyHead = false;
       for (i = 0; i < r; i++) if (s.rh[i] && s.h >= 2.4) anyHead = true;
       var sideHead = sideLab && anyHead;
 
-      var labFs = 0.19, headFs = 0.22 * fontOf(s.ft).hk, gapL = (s.ls === "plain" || s.ls === "arc") ? 0.08 : 0.12, headH = (anyHead && !sideHead) ? headBand(s) : 0, lx = labExtra(s);
-      var labH = hasLabel && !sideLab ? gapL + labFs * 1.05 + lx : 0;
+      var labFs = 0.19, headFs = 0.22 * fontOf(s.ft).hk, gapL = (s.ls === "plain" || s.ls === "arc") ? 0.08 : 0.12, headH = (anyHead && !sideHead) ? headBand(s) : 0, lx = hasText ? labExtra(s) : 0, symS = 0.36;
+      function labHf() { if (!hasLabel || sideLab) return 0; var q = gapL; if (hasSym) q += symS; if (hasText) q += (hasSym ? 0.05 * (labFs / 0.19) : 0) + labFs * 1.05 + lx; return q; }
+      var labH = labHf();
       var fixed = td.h + 2 * opad + 2 * gpad;
       var flex = labH + headH + (headH ? GAP_HEAD : 0);
       var k = 1;
       if (fixed + flex + 0.04 > bandH && flex > 0) k = Math.max(0.42, (bandH - fixed - 0.04) / flex);
-      labFs *= k; headFs *= k; gapL *= k; headH *= k; lx *= k;
-      labH = hasLabel && !sideLab ? gapL + labFs * 1.05 + lx : 0;
+      labFs *= k; headFs *= k; gapL *= k; headH *= k; lx *= k; symS *= k;
+      labH = labHf();
       var contentH = fixed + labH + headH + (headH ? GAP_HEAD * k : 0);
       if (contentH + 0.02 > bandH) {
         tight = true;
         gapL = Math.min(gapL, 0.05); gpad = Math.min(gpad, 0.05);
         fixed = td.h + 2 * opad + 2 * gpad;
-        labH = hasLabel && !sideLab ? gapL + labFs * 1.05 + lx : 0;
+        labH = labHf();
         flex = labH + headH + (headH ? GAP_HEAD : 0);
         if (fixed + flex + 0.02 > bandH && flex > 0) {
           var k2 = Math.max(0.3, (bandH - fixed - 0.02) / flex);
-          labFs *= k2; headFs *= k2; gapL *= k2; headH *= k2; lx *= k2; k *= k2;
+          labFs *= k2; headFs *= k2; gapL *= k2; headH *= k2; lx *= k2; symS *= k2; k *= k2;
         }
-        labH = hasLabel && !sideLab ? gapL + labFs * 1.05 + lx : 0;
+        labH = labHf();
         contentH = fixed + labH + headH + (headH ? GAP_HEAD * k : 0);
       } else if (anyFrame && bandH - contentH > 0.72) {
         var grow = Math.min(0.5, (bandH - contentH - 0.7) / 2);
@@ -917,7 +1243,7 @@
       }
       var needW = 2 * bz.hw + 0.03 + (anyFrame ? 0.1 : 0);
       return { bz: bz, padX: padX, td: td, counts: counts, maxC: maxC, y0: y0, y1: y1, bandH: bandH, pitch: pitch, sideB: sideB, sideHead: sideHead, sideLab: sideLab,
-               tight: tight, above: above, stag: stag, clus: clus, anyFrame: anyFrame, opad: opad, gpad: gpad, titleBand: titleBand, logoBand: logoBand, hasLabel: hasLabel,
+               tight: tight, above: above, stag: stag, clus: clus, anyFrame: anyFrame, opad: opad, gpad: gpad, titleBand: titleBand, logoBand: logoBand, hasLabel: hasLabel, hasText: hasText, hasSym: hasSym, symS: symS, lm: lm,
                labFs: labFs, headFs: headFs, gapL: gapL, headH: headH, labH: labH, k: k, contentH: contentH,
                fitsW: pitch >= needW, fitsH: contentH <= bandH + 0.005, slackW: pitch - needW, slackH: bandH - contentH };
     }
@@ -1004,6 +1330,32 @@
     /* Emblem symbols. Bold shapes only, drawn in the lettering color. The Michigan mitten is the Lower Peninsula from the
        real U.S. Census land boundary, simplified (Douglas-Peucker) so it stays bold and easy to make. */
     var EMBLEMS = {
+      boat: { vb: [0, 0, 100, 100], d: "<path fill=\"C\" d=\"M6,56 H94 L82,80 H22Z\"/><path fill=\"C\" d=\"M32,56 V34 H52 L62,56Z\"/><path fill=\"C\" d=\"M66,56 V46 H76 V56Z\"/><path d=\"M6,92 q11,-8 22,0 t22,0 t22,0 t22,0\" stroke-width=\"7\" stroke=\"C\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>" },
+      outboard: { vb: [0, 0, 100, 100], d: "<path fill=\"C\" d=\"M26,8 H60 Q70,8 70,18 V40 H26Z\"/><rect fill=\"C\" x=\"40\" y=\"40\" width=\"14\" height=\"38\"/><ellipse fill=\"C\" cx=\"46\" cy=\"82\" rx=\"20\" ry=\"9\"/><path fill=\"C\" d=\"M34,88 L42,98 L50,88Z\"/><rect fill=\"C\" x=\"72\" y=\"68\" width=\"7\" height=\"28\" rx=\"3.5\"/>" },
+      propeller: { vb: [0, 0, 100, 100], d: "<g fill=\"C\"><circle cx=\"50\" cy=\"50\" r=\"9\"/><ellipse cx=\"50\" cy=\"26\" rx=\"10\" ry=\"19\" transform=\"rotate(-12 50 26)\"/><ellipse cx=\"50\" cy=\"26\" rx=\"10\" ry=\"19\" transform=\"rotate(108 50 50)\"/><ellipse cx=\"50\" cy=\"26\" rx=\"10\" ry=\"19\" transform=\"rotate(228 50 50)\"/></g>" },
+      lighthouse: { vb: [0, 0, 100, 100], d: "<path fill=\"C\" d=\"M36,92 L43,38 H57 L64,92Z\"/><rect fill=\"C\" x=\"42\" y=\"26\" width=\"16\" height=\"12\"/><path fill=\"C\" d=\"M38,26 L50,10 L62,26Z\"/><path d=\"M28,32 H6 M72,32 H94 M24,20 L10,14 M76,20 L90,14 M24,44 L10,50 M76,44 L90,50\" stroke-width=\"5\" stroke=\"C\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M26,94 H74\" stroke-width=\"8\" stroke=\"C\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>" },
+      waves: { vb: [0, 0, 100, 100], d: "<g stroke-width=\"9\" stroke=\"C\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6,30 q11,-14 22,0 t22,0 t22,0 t22,0\"/><path d=\"M6,52 q11,-14 22,0 t22,0 t22,0 t22,0\"/><path d=\"M6,74 q11,-14 22,0 t22,0 t22,0 t22,0\"/></g>" },
+      lifering: { vb: [0, 0, 100, 100], d: "<circle cx=\"50\" cy=\"50\" r=\"31\" stroke=\"C\" stroke-width=\"24\" fill=\"none\" stroke-dasharray=\"43.6 6.2\" transform=\"rotate(-70 50 50)\"/>" },
+      cleat: { vb: [0, 0, 100, 100], d: "<path fill=\"C\" d=\"M10,46 Q10,32 24,32 H76 Q90,32 90,46 Q90,58 76,58 H64 V84 H36 V58 H24 Q10,58 10,46Z\"/><rect fill=\"C\" x=\"22\" y=\"86\" width=\"56\" height=\"8\" rx=\"4\"/>" },
+      burgee: { vb: [0, 0, 100, 100], d: "<path d=\"M24,8 V94\" stroke-width=\"8\" stroke=\"C\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path fill=\"C\" d=\"M28,14 H88 L70,34 L88,54 H28Z\"/>" },
+      hook: { vb: [0, 0, 100, 100], d: "<circle cx=\"56\" cy=\"12\" r=\"6\" stroke-width=\"5\" stroke=\"C\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M56,20 V62 Q56,90 34,90 Q14,90 14,66\" stroke-width=\"9\" stroke=\"C\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path fill=\"C\" d=\"M14,70 L2,52 L26,58Z\"/>" },
+      lure: { vb: [0, 0, 100, 100], d: "<path fill=\"C\" fill-rule=\"evenodd\" d=\"M12,48 C24,28 66,28 86,46 L94,40 L94,60 L86,54 C66,72 24,70 12,48Z M30,46 a4.5,4.5 0 1,0 9,0 a4.5,4.5 0 1,0 -9,0Z M50,36 h4 v24 h-4Z M60,37 h4 v22 h-4Z\"/><path d=\"M36,64 V82 Q36,88 42,88 M62,63 V82 Q62,88 68,88\" stroke-width=\"5\" stroke=\"C\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M12,46 L4,34\" stroke-width=\"5\" stroke=\"C\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>" },
+      bobber: { vb: [0, 0, 100, 100], d: "<path d=\"M50,4 V22\" stroke-width=\"7\" stroke=\"C\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path fill=\"C\" d=\"M23,52 A27,27 0 0,1 77,52Z\"/><path d=\"M23,52 A27,27 0 0,0 77,52Z M50,79 V96\" stroke-width=\"7\" stroke=\"C\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M23,52 H77\" stroke-width=\"5\" stroke=\"C\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>" },
+      rodreel: { vb: [0, 0, 100, 100], d: "<path d=\"M12,94 L88,12\" stroke-width=\"6\" stroke=\"C\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle fill=\"C\" cx=\"34\" cy=\"68\" r=\"14\"/><path d=\"M34,68 L22,86\" stroke-width=\"5\" stroke=\"C\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><g stroke-width=\"3.5\" stroke=\"C\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"56\" cy=\"46\" r=\"3.6\"/><circle cx=\"72\" cy=\"29\" r=\"3.2\"/></g><path d=\"M88,12 Q99,46 80,70\" stroke-width=\"2.6\" stroke=\"C\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M80,70 q-6,10 4,14\" stroke-width=\"3.5\" stroke=\"C\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>" },
+      crossrods: { vb: [0, 0, 100, 100], d: "<path d=\"M10,90 L90,10 M90,90 L10,10\" stroke-width=\"6\" stroke=\"C\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle fill=\"C\" cx=\"30\" cy=\"70\" r=\"10\"/><circle fill=\"C\" cx=\"70\" cy=\"70\" r=\"10\"/><path d=\"M30,70 L20,82 M70,70 L80,82\" stroke-width=\"4\" stroke=\"C\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>" },
+      skeleton: { vb: [0, 0, 100, 100], d: "<path fill=\"C\" d=\"M6,50 L24,34 L32,50 L24,66Z\"/><path d=\"M32,50 H80\" stroke-width=\"5\" stroke=\"C\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M42,50 L50,30 M42,50 L50,70 M54,50 L62,32 M54,50 L62,68 M66,50 L72,36 M66,50 L72,64\" stroke-width=\"4.5\" stroke=\"C\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path fill=\"C\" d=\"M78,50 L94,30 V70Z\"/>" },
+      net: { vb: [0, 0, 100, 100], d: "<circle cx=\"38\" cy=\"38\" r=\"26\" stroke-width=\"7\" stroke=\"C\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M15,26 H61 M12,38 H64 M15,50 H61 M26,15 V61 M38,12 V64 M50,15 V61\" stroke-width=\"3\" stroke=\"C\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M57,57 L92,92\" stroke-width=\"9\" stroke=\"C\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>" },
+      tacklebox: { vb: [0, 0, 100, 100], d: "<path fill=\"C\" fill-rule=\"evenodd\" d=\"M8,36 H92 V88 H8Z M8,56 H92 V60 H8Z M44,60 H56 V72 H44Z\"/><path d=\"M32,36 V26 Q32,16 42,16 H58 Q68,16 68,26 V36\" stroke-width=\"7\" stroke=\"C\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>" },
+      duck: { vb: [0, 0, 100, 100], d: "<path fill=\"C\" d=\"M20,66 C20,48 40,44 56,50 C70,54 80,48 94,40 C92,58 90,82 54,84 C34,84 20,78 20,66Z\"/><path fill=\"C\" fill-rule=\"evenodd\" d=\"M12,32 a16,16 0 1,1 32,0 a16,16 0 1,1 -32,0Z M22,30 a3.6,3.6 0 1,0 7.2,0 a3.6,3.6 0 1,0 -7.2,0Z\"/><path fill=\"C\" d=\"M20,44 L38,44 L42,62 L22,64Z\"/><path fill=\"C\" d=\"M13,30 L1,36 L14,41Z\"/><path d=\"M8,94 q10,-7 20,0 t20,0 t20,0 t20,0\" stroke-width=\"5\" stroke=\"C\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>" },
+      antlers: { vb: [0, 0, 100, 100], d: "<g stroke-width=\"7\" stroke=\"C\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M44,84 C40,66 26,58 22,28\"/><path d=\"M33,64 L10,58 M26,46 L8,34 M23,30 L22,8\"/><g transform=\"translate(100 0) scale(-1 1)\"><path d=\"M44,84 C40,66 26,58 22,28\"/><path d=\"M33,64 L10,58 M26,46 L8,34 M23,30 L22,8\"/></g></g><path fill=\"C\" d=\"M40,80 H60 L55,96 H45Z\"/>" },
+      pine: { vb: [0, 0, 100, 100], d: "<path fill=\"C\" d=\"M50,4 L72,34 H60 L80,62 H64 L88,88 H12 L36,62 H20 L40,34 H28Z\"/><rect fill=\"C\" x=\"43\" y=\"88\" width=\"14\" height=\"8\"/>" },
+      mountains: { vb: [0, 0, 100, 100], d: "<path fill=\"C\" d=\"M2,88 L34,30 L52,60 L64,42 L98,88Z\"/><circle fill=\"C\" cx=\"78\" cy=\"20\" r=\"11\"/>" },
+      tent: { vb: [0, 0, 100, 100], d: "<path fill=\"C\" fill-rule=\"evenodd\" d=\"M50,10 L96,88 H4Z M50,44 L67,88 H33Z\"/>" },
+      bolt: { vb: [0, 0, 100, 100], d: "<path fill=\"C\" d=\"M60,2 L20,56 H46 L38,98 L80,40 H54Z\"/>" },
+      battery: { vb: [0, 0, 100, 100], d: "<path d=\"M8,26 H78 V74 H8Z\" stroke-width=\"7\" stroke=\"C\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path fill=\"C\" d=\"M80,40 h10 v20 h-10Z\"/><path d=\"M22,50 H42 M32,40 V60 M56,50 H68\" stroke-width=\"6\" stroke=\"C\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>" },
+      power: { vb: [0, 0, 100, 100], d: "<path d=\"M30,20 A36,36 0 1,0 70,20\" stroke-width=\"9\" stroke=\"C\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M50,6 V50\" stroke-width=\"9\" stroke=\"C\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>" },
+      plug: { vb: [0, 0, 100, 100], d: "<path fill=\"C\" d=\"M32,6 h9 v24 h-9Z M59,6 h9 v24 h-9Z M24,30 H76 V52 Q76,72 50,72 Q24,72 24,52Z\"/><path d=\"M50,72 V96\" stroke-width=\"8\" stroke=\"C\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>" },
+      toggle: { vb: [0, 0, 100, 100], d: "<rect x=\"10\" y=\"34\" width=\"80\" height=\"32\" rx=\"16\" stroke-width=\"7\" stroke=\"C\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle fill=\"C\" cx=\"70\" cy=\"50\" r=\"13\"/>" },
       anchor: { vb: [0, 0, 100, 110], d: '<g fill="none" stroke="C" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><circle cx="50" cy="15" r="9"/><path d="M50,24V96"/><path d="M29,40H71"/><path d="M17,66C19,90 37,98 50,98C63,98 81,90 83,66"/></g><g fill="C"><polygon points="3,70 31,70 17,46"/><polygon points="69,70 97,70 83,46"/></g>' },
       mitten: { vb: [0, 0, 541, 701], d: '<path fill="C" transform="translate(-441 -293)" d="M441,989L469,962L512,863L515,782L476,668L489,631L479,592L509,542L511,482L531,473L534,445L566,437L598,392L585,455L592,469L606,430L600,472L619,382L675,360L651,336L672,306L664,297L698,293L761,319L776,343L850,367L878,424L863,415L853,428L877,479L869,543L844,559L839,593L806,603L793,645L826,674L870,622L861,616L914,590L942,603L982,779L969,842L949,857L955,831L934,835L854,994Z"/>' },
       wheel: { vb: [0, 0, 100, 100], d: '<g fill="none" stroke="C" stroke-width="9"><circle cx="50" cy="50" r="31"/><circle cx="50" cy="50" r="9"/></g><g fill="C"><line x1="57.0" y1="50.0" x2="81.0" y2="50.0" stroke="C" stroke-width="8" stroke-linecap="butt"/><line x1="54.9" y1="54.9" x2="71.9" y2="71.9" stroke="C" stroke-width="8" stroke-linecap="butt"/><line x1="50.0" y1="57.0" x2="50.0" y2="81.0" stroke="C" stroke-width="8" stroke-linecap="butt"/><line x1="45.1" y1="54.9" x2="28.1" y2="71.9" stroke="C" stroke-width="8" stroke-linecap="butt"/><line x1="43.0" y1="50.0" x2="19.0" y2="50.0" stroke="C" stroke-width="8" stroke-linecap="butt"/><line x1="45.1" y1="45.1" x2="28.1" y2="28.1" stroke="C" stroke-width="8" stroke-linecap="butt"/><line x1="50.0" y1="43.0" x2="50.0" y2="19.0" stroke="C" stroke-width="8" stroke-linecap="butt"/><line x1="54.9" y1="45.1" x2="71.9" y2="28.1" stroke="C" stroke-width="8" stroke-linecap="butt"/><line x1="83.0" y1="50.0" x2="96.0" y2="50.0" stroke="C" stroke-width="9" stroke-linecap="round"/><line x1="73.3" y1="73.3" x2="82.5" y2="82.5" stroke="C" stroke-width="9" stroke-linecap="round"/><line x1="50.0" y1="83.0" x2="50.0" y2="96.0" stroke="C" stroke-width="9" stroke-linecap="round"/><line x1="26.7" y1="73.3" x2="17.5" y2="82.5" stroke="C" stroke-width="9" stroke-linecap="round"/><line x1="17.0" y1="50.0" x2="4.0" y2="50.0" stroke="C" stroke-width="9" stroke-linecap="round"/><line x1="26.7" y1="26.7" x2="17.5" y2="17.5" stroke="C" stroke-width="9" stroke-linecap="round"/><line x1="50.0" y1="17.0" x2="50.0" y2="4.0" stroke="C" stroke-width="9" stroke-linecap="round"/><line x1="73.3" y1="26.7" x2="82.5" y2="17.5" stroke="C" stroke-width="9" stroke-linecap="round"/></g>' },
@@ -1275,7 +1627,7 @@
       opt = opt || {};
       var F = fontOf(s.ft), t = caseFor(s.ft, txt), tw = measure(t, s.ft, fs), capH = F.cap * fs, my = by - capH / 2, o = "", fillT = cols.T, A = cols.A, P = cols.P, HF = cols.H || cols.A;
       var hd = s.hd, he = pinInfo(s).hend, box = { x0: cx - tw / 2, x1: cx + tw / 2, y0: by - capH - (F.caps ? 0 : fs * 0.12), y1: by + (F.caps ? 0 : fs * 0.18) }, lines = [];
-      if (opt.over && hd !== "banner" && hd !== "scroll" && hd !== "tab" && hd !== "plaque") hd = "pad";
+      if (opt.over && !FILLED_HEAD.test(hd)) hd = "pad";
       var kk = Math.max(0.6, Math.min(1, opt.k || 1)), bh = capH + 0.2 * kk + (F.caps ? 0 : fs * 0.12), bt = my - bh / 2 + (F.caps ? 0 : fs * 0.03);
       if (hd === "banner") {
         var bw = tw + 0.5, bl = cx - bw / 2, br = cx + bw / 2, tl = 0.3, dn = 0.07 * kk;
@@ -1298,6 +1650,37 @@
         o += '<rect x="' + f2(pl) + '" y="' + f2(bt) + '" width="' + f2(pw) + '" height="' + f2(bh) + '" rx="0.07" fill="' + HF + '"/>';
         o += '<rect x="' + f2(pl + 0.055) + '" y="' + f2(bt + 0.055) + '" width="' + f2(pw - 0.11) + '" height="' + f2(bh - 0.11) + '" rx="0.04" fill="none" stroke="' + P + '" stroke-width="0.034"/>';
         fillT = P; box = { x0: pl, x1: pl + pw, y0: bt, y1: bt + bh };
+      } else if (hd === "pill") {
+        var pw2 = tw + 0.5, pl2 = cx - pw2 / 2;
+        o += pill(pl2, bt, pw2, bh, HF);
+        fillT = P; box = { x0: pl2, x1: pl2 + pw2, y0: bt, y1: bt + bh };
+      } else if (hd === "crest") {
+        var cw = tw + 0.5, cl = cx - cw / 2, cy2 = bt + bh;
+        o += '<path d="M' + f2(cl) + "," + f2(bt) + "H" + f2(cl + cw) + "V" + f2(bt + bh * 0.6) + "Q" + f2(cl + cw) + "," + f2(cy2 - 0.01) + " " + f2(cx) + "," + f2(cy2 + 0.08) + "Q" + f2(cl) + "," + f2(cy2 - 0.01) + " " + f2(cl) + "," + f2(bt + bh * 0.6) + 'Z" fill="' + HF + '"/>';
+        fillT = P; box = { x0: cl, x1: cl + cw, y0: bt, y1: cy2 + 0.08 };
+      } else if (hd === "chevron") {
+        var vw = tw + 0.5, vl = cx - vw / 2, vr = cx + vw / 2, vn = 0.16;
+        o += '<polygon points="' + pts([[vl, bt], [vr, bt], [vr + vn, bt + bh / 2], [vr, bt + bh], [vl, bt + bh], [vl + vn, bt + bh / 2]]) + '" fill="' + HF + '"/>';
+        fillT = P; box = { x0: vl, x1: vr + vn, y0: bt, y1: bt + bh };
+      } else if (hd === "rivetplate") {
+        var rw2 = tw + 0.55, rl = cx - rw2 / 2, rr2 = 0.055;
+        o += '<rect x="' + f2(rl) + '" y="' + f2(bt) + '" width="' + f2(rw2) + '" height="' + f2(bh) + '" rx="0.03" fill="' + HF + '"/>';
+        o += dot(rl + 0.1, bt + 0.1, 0.028, P) + dot(rl + rw2 - 0.1, bt + 0.1, 0.028, P) + dot(rl + 0.1, bt + bh - 0.1, 0.028, P) + dot(rl + rw2 - 0.1, bt + bh - 0.1, 0.028, P);
+        fillT = P; box = { x0: rl, x1: rl + rw2, y0: bt, y1: bt + bh };
+      } else if (hd === "notched") {
+        var nw = tw + 0.5, nl = cx - nw / 2, nn = 0.09, nb = bt - 0.01, nh = bh + 0.02;
+        o += '<polygon points="' + pts([[nl + nn, nb], [nl + nw - nn, nb], [nl + nw, nb + nn], [nl + nw, nb + nh - nn], [nl + nw - nn, nb + nh], [nl + nn, nb + nh], [nl, nb + nh - nn], [nl, nb + nn]]) + '" fill="none" stroke="' + A + '" stroke-width="' + SW + '" stroke-linejoin="miter"/>';
+        box = { x0: nl, x1: nl + nw, y0: nb, y1: nb + nh };
+      } else if (hd === "swoosh") {
+        var sy = by + (F.caps ? 0.075 : fs * 0.28), sx0 = box.x0 - 0.12, sx1 = box.x1 + 0.12;
+        o += '<path d="M' + f2(sx0) + "," + f2(sy) + "Q" + f2(cx) + "," + f2(sy + 0.15) + " " + f2(sx1) + "," + f2(sy - 0.03) + "Q" + f2(cx) + "," + f2(sy + 0.06) + " " + f2(sx0) + "," + f2(sy) + 'Z" fill="' + A + '"/>';
+        box = { x0: sx0, x1: sx1, y0: box.y0, y1: sy + 0.1 };
+      } else if (hd === "diam" && !opt.noLine) {
+        var dl = box.x0 - 0.15, dr = box.x1 + 0.15;
+        o += diamondAt(dl, my, 0.075, A) + diamondAt(dr, my, 0.075, A) + diamondAt(dl - 0.19, my, 0.04, A) + diamondAt(dr + 0.19, my, 0.04, A);
+        if (dl - 0.3 > x0 + 0.05) { o += lineP(x0, my, dl - 0.3, my, A); lines.push({ x0: x0, x1: dl - 0.25, y: my }); }
+        if (dr + 0.3 < x1 - 0.05) { o += lineP(dr + 0.3, my, x1, my, A); lines.push({ x0: dr + 0.25, x1: x1, y: my }); }
+        box = { x0: dl - 0.25, x1: dr + 0.25, y0: box.y0, y1: box.y1 };
       } else if (hd === "pad") {
         o += pill(box.x0 - 0.15, box.y0 - 0.08, tw + 0.3, box.y1 - box.y0 + 0.16, P, 0.03);
       } else if (hd === "lines" && !opt.noLine) {
@@ -1373,6 +1756,54 @@
         var Rd = r0 + (bz.hw - r0) * 0.36, Dd = bz.hw - 0.03 - (r0 + (bz.hw - r0) * 0.68);
         o += ring(cx, cy, Rd, A);
         o += diamondAt(cx, cy - r0 - (bz.hw - r0) * 0.68, Dd + 0.02, A) + diamondAt(cx, cy + r0 + (bz.hw - r0) * 0.68, Dd + 0.02, A) + diamondAt(cx - r0 - (bz.hw - r0) * 0.68, cy, Dd + 0.02, A) + diamondAt(cx + r0 + (bz.hw - r0) * 0.68, cy, Dd + 0.02, A);
+      } else if (k === "octagon") {
+        var ap = bz.hh - 0.03, ow = bz.hw - 0.03, op = [];
+        if (round) { var Ro = ap / Math.cos(Math.PI / 8); for (i = 0; i < 8; i++) op.push([cx + Ro * Math.cos((i + 0.5) * Math.PI / 4), cy + Ro * Math.sin((i + 0.5) * Math.PI / 4)]); }
+        else { var cc = 0.15; op = [[cx - ow + cc, cy - ap], [cx + ow - cc, cy - ap], [cx + ow, cy - ap + cc], [cx + ow, cy + ap - cc], [cx + ow - cc, cy + ap], [cx - ow + cc, cy + ap], [cx - ow, cy + ap - cc], [cx - ow, cy - ap + cc]]; }
+        o += '<polygon points="' + pts(op) + '" fill="none" stroke="' + A + '" stroke-width="0.05" stroke-linejoin="round"/>';
+      } else if (k === "hex2") {
+        o += '<polygon points="' + hexFlat(cx, cy, bz.hh - 0.03) + '" fill="none" stroke="' + A + '" stroke-width="0.05" stroke-linejoin="round"/>';
+        o += '<polygon points="' + hexFlat(cx, cy, bz.hh - 0.115) + '" fill="none" stroke="' + A + '" stroke-width="0.034" stroke-linejoin="round"/>';
+      } else if (k === "star") {
+        var Rr = bz.hw - 0.1, as;
+        o += ring(cx, cy, Rr, A, 0.034);
+        for (i = 0; i < 8; i++) { as = i * Math.PI / 4; o += '<polygon points="' + pts([[cx + Rr * Math.cos(as - 0.13), cy + Rr * Math.sin(as - 0.13)], [cx + Rr * Math.cos(as + 0.13), cy + Rr * Math.sin(as + 0.13)], [cx + (bz.hw - 0.015) * Math.cos(as), cy + (bz.hw - 0.015) * Math.sin(as)]]) + '" fill="' + A + '"/>'; }
+      } else if (k === "splitring") {
+        var Rsp = bz.hw - 0.04, a0, a1;
+        for (i = 0; i < 4; i++) {
+          a0 = (i * 90 + 20) * Math.PI / 180; a1 = (i * 90 + 70) * Math.PI / 180;
+          o += '<path d="M' + f2(cx + Rsp * Math.cos(a0)) + "," + f2(cy + Rsp * Math.sin(a0)) + "A" + f2(Rsp) + "," + f2(Rsp) + " 0 0 1 " + f2(cx + Rsp * Math.cos(a1)) + "," + f2(cy + Rsp * Math.sin(a1)) + '" fill="none" stroke="' + A + '" stroke-width="0.05" stroke-linecap="round"/>';
+        }
+      } else if (k === "rivetring") {
+        o += ring(cx, cy, bz.hw - 0.03, A, 0.03);
+        for (i = 0; i < 12; i++) o += dot(cx + (bz.hw - 0.1) * Math.cos(i * Math.PI / 6), cy + (bz.hw - 0.1) * Math.sin(i * Math.PI / 6), 0.032, A);
+      } else if (k === "wave" || k === "zigzag") {
+        var wd = "", NP = k === "wave" ? 96 : 36, tt, rw;
+        for (i = 0; i < NP; i++) {
+          tt = i * 2 * Math.PI / NP;
+          rw = k === "wave" ? bz.hw - 0.08 + 0.04 * Math.sin(tt * 12) : bz.hw - 0.08 + (i % 2 ? 0.045 : -0.02);
+          wd += (i ? "L" : "M") + f2(cx + rw * Math.cos(tt)) + "," + f2(cy + rw * Math.sin(tt));
+        }
+        o += '<path d="' + wd + 'Z" fill="none" stroke="' + A + '" stroke-width="0.036" stroke-linejoin="round"/>';
+      } else if (k === "chevcap") {
+        var cw2 = Math.min(td.w / 2 * 0.8, 0.5), yt = cy - bz.hh + 0.04, yb = cy + bz.hh - 0.04;
+        o += '<polyline points="' + pts([[cx - cw2, yt + 0.12], [cx, yt], [cx + cw2, yt + 0.12]]) + '" fill="none" stroke="' + A + '" stroke-width="0.05" stroke-linejoin="miter"/>';
+        o += '<polyline points="' + pts([[cx - cw2, yb - 0.12], [cx, yb], [cx + cw2, yb - 0.12]]) + '" fill="none" stroke="' + A + '" stroke-width="0.05" stroke-linejoin="miter"/>';
+      } else if (k === "swirl") {
+        var Rw = bz.hw - 0.07;
+        o += ring(cx, cy, Rw, A, 0.034);
+        for (i = 0; i < 4; i++) o += '<circle cx="' + f2(cx + Rw * Math.cos((45 + i * 90) * Math.PI / 180)) + '" cy="' + f2(cy + Rw * Math.sin((45 + i * 90) * Math.PI / 180)) + '" r="0.05" fill="none" stroke="' + A + '" stroke-width="0.03"/>';
+      } else if (k === "stepped") {
+        var sa = bz.hh - 0.03, sw3 = bz.hw - 0.03, TLs = [[-sw3, -sa + 0.2], [-sw3 + 0.07, -sa + 0.2], [-sw3 + 0.07, -sa + 0.07], [-sw3 + 0.2, -sa + 0.07], [-sw3 + 0.2, -sa]], sp = [], qq;
+        for (qq = 0; qq < 5; qq++) sp.push([cx + TLs[qq][0], cy + TLs[qq][1]]);
+        for (qq = 4; qq >= 0; qq--) sp.push([cx - TLs[qq][0], cy + TLs[qq][1]]);
+        for (qq = 0; qq < 5; qq++) sp.push([cx - TLs[qq][0], cy - TLs[qq][1]]);
+        for (qq = 4; qq >= 0; qq--) sp.push([cx + TLs[qq][0], cy - TLs[qq][1]]);
+        o += '<polygon points="' + pts(sp) + '" fill="none" stroke="' + A + '" stroke-width="0.04" stroke-linejoin="miter"/>';
+      } else if (k === "checker") {
+        var Rc = bz.hw - 0.07;
+        for (i = 0; i < 24; i += 2) { var ac = i * Math.PI / 12; o += '<rect x="-0.032" y="-0.032" width="0.064" height="0.064" transform="translate(' + f2(cx + Rc * Math.cos(ac)) + " " + f2(cy + Rc * Math.sin(ac)) + ") rotate(" + f2(ac * 180 / Math.PI) + ')" fill="' + A + '"/>'; }
+        o += ring(cx, cy, Rc, A, 0.016);
       }
       return o;
     }
@@ -1601,6 +2032,7 @@
       var P = colorOf(s.pc).hex, B = colorOf(s.bc).hex, TR = colorOf(s.tc).hex, HD = colorOf(s.hdc).hex, SL = colorOf(s.slc).hex, EM = colorOf(s.ec).hex;
       var A = B, T = SL, cols = { P: P, A: B, T: HD, H: HD };
       var swHex = byId(SWITCH_COLORS, DEFAULT_SWITCH_COLOR).hex;
+      var fitInfo = { labels: [], heads: [], title: null }, holeErr = { out: false, hit: false }, hrad = s.fd ? (s.fd + FAST_CLEAR) / 2 : 0;
       var C = { items: [], rows: [] }, obs = [], platePad = labPad(s), bz = L.bz, PI = pinInfo(s);
       var clusOn = L.clus, hasBorder = s.bd !== "none", lk = labFont(s), arc = s.ls === "arc" && !L.sideLab;
 
@@ -1624,11 +2056,12 @@
           else if (i === 0 && L.counts.length > 1 && L.counts[1] === cnt) startX = (w - L.sideB - rowW) / 2 - L.pitch * 0.25;
           else startX = (w - L.sideB - rowW) / 2 + (i === 1 ? L.pitch * 0.25 : -L.pitch * 0.25);
         }
-        var ly = L.above ? cy - td.h / 2 - L.opad - L.gapL : cy + td.h / 2 + L.opad + L.gapL + L.labFs * 0.8;
+        var symT = L.hasSym ? L.symS + (L.hasText ? 0.05 * L.k : 0) : 0;
+        var ly = L.above ? cy - td.h / 2 - L.opad - L.gapL - symT : cy + td.h / 2 + L.opad + L.gapL + symT + L.labFs * 0.8;
         var row = { i: i, top: top, cy: cy, startX: startX, rowW: rowW, cnt: cnt, headH: headH, leftN: leftN, gapW: gapW, blockTop: blockTop };
         C.rows.push(row);
         for (j = 0; j < cnt; j++, idx++) {
-          var cx = startX + L.pitch * (j + 0.5) + (j >= leftN ? gapW : 0), lb = (s.lab[idx] || "").toUpperCase();
+          var cx = startX + L.pitch * (j + 0.5) + (j >= leftN ? gapW : 0), lb = L.lm === "sym" ? "" : (s.lab[idx] || "").toUpperCase();
           var it = { x: cx, y: cy, row: i, idx: idx, lab: lb, fs: L.labFs, anchor: "middle", lx: cx, ly: ly };
           C.items.push(it);
         }
@@ -1641,11 +2074,12 @@
           if (!q.lab) continue;
           var mw = measure(q.lab, fk, 1, true);
           if (L.sideLab) {
-            q.anchor = "start"; q.lx = q.x + bz.hw + 0.2; q.fs = Math.min(0.19, L.labFs * 1.3, (w - q.lx - 0.5) / mw); q.ly = q.y + q.fs * 0.36;
+            q.anchor = "start"; q.lx = q.x + bz.hw + 0.2 + (L.hasSym ? L.symS + 0.08 : 0); q.fs = Math.min(0.19, L.labFs * 1.3, (w - q.lx - 0.5) / mw); q.ly = q.y + q.fs * 0.36;
           } else if (arc) {
             var R = bz.hh + L.gapL * 0.5 + 0.02;
             q.fs = Math.min(L.labFs, (L.pitch - platePad) / mw, (R * 2.1) / mw);
           } else q.fs = Math.min(L.labFs, (L.pitch - platePad) / mw);
+          q.nat = q.fs;
           if (!L.sideLab && q.fs < uf) uf = q.fs;
         }
         if (!L.sideLab && uf < 9) for (ui = 0; ui < C.items.length; ui++) C.items[ui].fs = uf;
@@ -1653,6 +2087,7 @@
       }
       var ufs = sizeLabels(lk);
       if (lk !== "sans" && ufs < 0.115) { lk = "sans"; sizeLabels(lk); }
+      for (i = 0; i < C.items.length; i++) if (C.items[i].lab) fitInfo.labels.push({ idx: C.items[i].idx, txt: C.items[i].lab, nat: C.items[i].nat });
 
       var shapeD = panelPathS(s);
       o += '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + f2(w) + " " + f2(h) + '"';
@@ -1669,6 +2104,7 @@
       /* panel title */
       if (s.title) {
         var tfs0 = 0.26 * fontOf(s.ft).hk, tt = caseFor(s.ft, s.title), tmw = measure(tt, s.ft, 1), tfs = Math.max(0.14, Math.min(tfs0, (w - 2.8) / tmw)), ty = topM(s) + 0.36;
+        fitInfo.title = { need: tmw * tfs, avail: w - 2.8 };
         var tHd = headerSvg(s, s.title, w / 2, ty, tfs, lineX0, w - lineX0, cols, { noLine: !hasBorder && s.tr === "none" && s.gp === "none" && s.hd === "lines" && false });
         o += tHd.svg; obs.push({ k: "r", x0: tHd.box.x0, x1: tHd.box.x1, y0: tHd.box.y0, y1: tHd.box.y1, row: -2 }); addLines(tHd.lines);
       }
@@ -1705,11 +2141,13 @@
         if (L.sideHead && ht) {
           var hLeft = rw.startX + L.pitch * 0.5 - bz.hw - 0.2, sht = caseFor(s.ft, ht);
           var hfs2 = Math.max(0.09, Math.min(0.17 * fontOf(s.ft).hk, (hLeft - EDGE_X + 0.25) / measure(sht, s.ft, 1)));
+          fitInfo.heads.push({ row: i, txt: ht, fs: hfs2, lim: 0.17 * fontOf(s.ft).hk });
           o += '<text x="' + f2(hLeft) + '" y="' + f2(rw.cy + hfs2 * 0.35) + '" font-size="' + f2(hfs2) + '" ' + fontAttr(s.ft, false) + ' text-anchor="end" fill="' + T + '">' + esc(sht) + '</text>';
         }
         if (headH2 && ht) {
+          fitInfo.heads.push({ row: i, txt: ht, fs: hfs, lim: hfs0 });
           var lx0 = (hy < 1.1) ? lineX0 : 0.85;
-          var hd = headerSvg(s, ht, hx, hy, hfs, lx0, w - L.sideB - lx0, cols, { over: overlap, k: L.k });
+          var hd = headerSvg(rowS(s, i, r), ht, hx, hy, hfs, lx0, w - L.sideB - lx0, cols, { over: overlap, k: L.k });
           o += hd.svg; obs.push({ k: "r", x0: hd.box.x0, x1: hd.box.x1, y0: hd.box.y0, y1: hd.box.y1, row: -2 }); addLines(hd.lines);
         }
       }
@@ -1719,15 +2157,26 @@
       for (i = 0; i < C.items.length; i++) {
         var m = C.items[i];
         positions.push({ x: m.x, y: m.y });
-        o += trimSvg(s, td, bz, m.x, m.y, TR);
-        if (td.t.shape !== "round" || bz.tr === "square" || bz.tr === "ticks" || bz.tr === "hex" || bz.tr === "shield" || bz.tr === "diamond") obs.push({ k: "r", x0: m.x - bz.hw, x1: m.x + bz.hw, y0: m.y - bz.hh, y1: m.y + bz.hh, row: m.row, own: true });
-        else obs.push({ k: "c", cx: m.x, cy: m.y, r: bz.hw + (bz.tr === "none" ? 0.05 : 0.02), row: m.row });
+        var sr = rowS(s, m.row, r), bzr = bezelFor(td, sr);
+        o += trimSvg(sr, td, bzr, m.x, m.y, TR);
+        if (td.t.shape !== "round" || rectTrim(bzr.tr)) obs.push({ k: "r", x0: m.x - bzr.hw, x1: m.x + bzr.hw, y0: m.y - bzr.hh, y1: m.y + bzr.hh, row: m.row, own: true });
+        else obs.push({ k: "c", cx: m.x, cy: m.y, r: bzr.hw + (bzr.tr === "none" ? 0.05 : 0.02), row: m.row });
         o += switchSvg(m.x, m.y, td, swHex, pre, s.side);
       }
 
       /* labels */
       for (i = 0; i < C.items.length; i++) {
         var q = C.items[i];
+        if (L.hasSym) {
+          var sid = symFor(s, q.idx);
+          if (sid) {
+            var S2 = L.symS, sx, sy0;
+            if (L.sideLab) { sx = q.x + bz.hw + 0.2 + S2 / 2; sy0 = q.y - S2 / 2; }
+            else { sx = q.x; sy0 = L.above ? q.y - td.h / 2 - L.opad - L.gapL - S2 : q.y + td.h / 2 + L.opad + L.gapL; }
+            o += symSvg(sid, sx, sy0, S2, SL);
+            obs.push({ k: "r", x0: sx - S2 / 2, x1: sx + S2 / 2, y0: sy0, y1: sy0 + S2, row: q.row });
+          }
+        }
         if (!q.lab) continue;
         var fs = Math.max(0.06, q.fs), capH = 0.72 * fs, tw = measure(q.lab, lk, fs, true), fill = SL, fa = fontAttr(lk, true);
         if (q.fs < minFs) minFs = q.fs;
@@ -1780,12 +2229,12 @@
         var ins = holeIns(s), pos = [[ins, ins], [w - ins, ins], [ins, h - ins], [w - ins, h - ins]];
         for (i = 0; i < 4; i++) {
           holeZ.push({ cx: pos[i][0], cy: pos[i][1] });
-          if (PI.ring) o += ring(pos[i][0], pos[i][1], 0.17, A);
-          o += '<circle cx="' + f2(pos[i][0]) + '" cy="' + f2(pos[i][1]) + '" r="0.085" fill="#05090b" stroke="' + SL + '" stroke-width="0.02" stroke-dasharray="0.04 0.03"/>';
+          if (PI.ring) o += ring(pos[i][0], pos[i][1], Math.max(0.17, (hrad || 0.085) + 0.085), A);
+          o += '<circle cx="' + f2(pos[i][0]) + '" cy="' + f2(pos[i][1]) + '" r="' + f2x(hrad || 0.085) + '" fill="#05090b" stroke="' + SL + '" stroke-width="0.02" stroke-dasharray="0.04 0.03"/>';
         }
       } else if (s.holes === "reuse") {
         for (i = 0; i < hp.length; i++) {
-          o += '<g><circle cx="' + f2(hp[i].x) + '" cy="' + f2(hp[i].y) + '" r="0.09" fill="#05090b" stroke="#ffd25a" stroke-width="0.025"/>';
+          o += '<g><circle cx="' + f2(hp[i].x) + '" cy="' + f2(hp[i].y) + '" r="' + f2x(hrad || 0.09) + '" fill="#05090b" stroke="#ffd25a" stroke-width="0.025"/>';
           o += '<path d="M' + f2(hp[i].x - 0.07) + ',' + f2(hp[i].y) + 'h0.14M' + f2(hp[i].x) + ',' + f2(hp[i].y - 0.07) + 'v0.14" stroke="#ffd25a" stroke-width="0.012"/></g>';
         }
         if (hp.length > 1 && !opts.thumb) {
@@ -1830,10 +2279,7 @@
 
       /* warnings */
       var warn = [];
-      if (!L.fitsW) warn.push("The switches are tight side to side. Try fewer switches per row, another layout, or a wider panel.");
-      if (!L.fitsH) warn.push("There isn&rsquo;t enough height for this layout. Try fewer rows" + (s.side ? "" : ", sideways switches") + " or a taller panel.");
-      if (minFs < 0.12) warn.push("Some labels are long and will be small. Shorter names look better.");
-      var filledHead = s.hd === "banner" || s.hd === "scroll" || s.hd === "tab" || s.hd === "plaque";
+      var filledHead = FILLED_HEAD.test(s.hd);
       if (contrast(SL, P) < 2.2) warn.push("The switch label color is too close to the panel color. Pick a different label color.");
       if (s.ls === "plaque" && contrast(P, B) < 1.8) warn.push("The label plaques use the pinstripe color with panel-colored lettering, and those two colors are close.");
       if (filledHead && s.rh.join("") && contrast(P, HD) < 1.8) warn.push("Header lettering is cut from the panel color on the header banner, and those two colors are close. Pick a different header color.");
@@ -1847,16 +2293,16 @@
       if (s.holes === "reuse") {
         var hx2 = hp.map(function (p) { return p.x; }), hy2 = hp.map(function (p) { return p.y; });
         if (Math.min.apply(null, hx2) < 0.15 || Math.max.apply(null, hx2) > w - 0.15 || Math.min.apply(null, hy2) < 0.15 || Math.max.apply(null, hy2) > h - 0.15)
-          warn.push("Your hole spacing doesn&rsquo;t fit inside this panel size. Check the size and measurements.");
-        else if (hitsSwitch(positions, td, hp)) warn.push("A mounting hole lands on a switch spot. We&rsquo;ll work out the layout with you.");
+          holeErr.out = true;
+        else if (hitsSwitch(positions, td, hp, hrad)) holeErr.hit = true;
       }
-      return { svg: o, warn: warn, rows: r, layout: L, fit: L.fitsW && L.fitsH, clash: holeBad };
+      return { svg: o, warn: warn, rows: r, layout: L, fit: L.fitsW && L.fitsH, clash: holeBad, fitInfo: fitInfo, holeErr: holeErr };
     }
 
     /* If the chosen design does not fit this panel (or would touch a mounting hole), step down to something simpler automatically:
        first the grouping, then the switch trim, then the pinstripe; then the plain row layout; last of all the logo. */
     var GP_NEXT = { frames: "divider", divider: "none", frame: "none", rest: "none" };
-    var TR_NEXT = { ring2: "ring", ring: "none", square: "ring", ticks: "ring", hex: "ring", gauge: "ring", rope: "ring", scallop: "ring", shield: "ring", flame: "ring", diamond: "ring" };
+    var TR_NEXT = { match: "ring", octagon: "ring", star: "ring", splitring: "ring", rivetring: "ring", wave: "ring", hex2: "ring", chevcap: "ring", ring2: "ring", ring: "none", square: "ring", ticks: "ring", hex: "ring", gauge: "ring", rope: "ring", scallop: "ring", shield: "ring", flame: "ring", diamond: "ring" };
     var BD_NEXT = { brackets: "single", triple: "double", diamonds: "single", weave: "single", racing: "single", sunburst: "none", rivets: "single", key: "single", dashes: "single", arrows: "none", checker: "single", laurel: "single", zigzag: "single", scroll: "single", knots: "double", deco: "double", rope: "single", swoosh: "none", flame: "none", double: "single" };
     function tryChain(s, pre, opts, strict, st) {
       var c = { gp: s.gp, tr: s.tr, bd: s.bd }, list = [{ gp: c.gp, tr: c.tr, bd: c.bd }], i, res;
@@ -1890,11 +2336,11 @@
           for (k in variants[v]) s3[k] = variants[v][k];
           st.changed = v > 0 || pass === 2;
           res = tryChain(s3, pre, opts, pass === 0, st);
-          if (res) { if (pass === 2) res.logoDropped = true; return res; }
+          if (res) { if (pass === 2) res.logoDropped = true; if (v > 0) res.layoutChanged = true; return res; }
         }
       }
       if (st.ok) return st.ok;
-      if (st.fit) { st.fit.warn.push("A mounting hole is very close to the trim on this size. We&rsquo;ll adjust it when we review."); return st.fit; }
+      if (st.fit) return st.fit;
       return st.first;
     }
 
@@ -1908,9 +2354,9 @@
     }
     function contrast(a, b) { var x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); }
 
-    function hitsSwitch(positions, td, hp) {
+    function hitsSwitch(positions, td, hp, hr) {
       for (var a = 0; a < positions.length; a++) for (var k = 0; k < hp.length; k++)
-        if (Math.abs(hp[k].x - positions[a].x) < td.w / 2 + 0.09 && Math.abs(hp[k].y - positions[a].y) < td.h / 2 + 0.09) return true;
+        if (Math.abs(hp[k].x - positions[a].x) < td.w / 2 + Math.max(0.09, hr || 0) && Math.abs(hp[k].y - positions[a].y) < td.h / 2 + Math.max(0.09, hr || 0)) return true;
       return false;
     }
 
@@ -1924,7 +2370,7 @@
         html += '<input type="text" maxlength="18" data-rh="' + i + '" placeholder="Row header (optional), e.g. LIGHTS" value="' + esc(rowHeads[i] || "") + '" autocomplete="off" aria-label="Row ' + (i + 1) + ' header">';
         html += '</div>';
         for (j = 0; j < counts[i]; j++, idx++) {
-          html += '<div class="dz-sw"><b>' + (idx + 1) + '</b><input type="text" maxlength="14" data-lab="' + idx + '" placeholder="Switch ' + (idx + 1) + ' name" value="' + esc(labels[idx] || "") + '" autocomplete="off" aria-label="Switch ' + (idx + 1) + ' name"></div>';
+          html += '<div class="dz-sw"><b>' + (idx + 1) + '</b><input type="text" maxlength="14" data-lab="' + idx + '" placeholder="Switch ' + (idx + 1) + ' name" value="' + esc(labels[idx] || "") + '" autocomplete="off" aria-label="Switch ' + (idx + 1) + ' name"><button type="button" class="dz-symbtn" data-sy="' + idx + '" aria-label="Choose symbol for switch ' + (idx + 1) + '">+</button></div>';
         }
       }
       wrap.innerHTML = html;
@@ -1939,7 +2385,7 @@
       var th = byId(THEMES, id);
       setRadio("theme", th.id);
       for (var pi = 0; pi < PARTS.length; pi++) setRadio(PARTS[pi].k, themePart(th, PARTS[pi].k));
-      setRadio("labpos", th.labels);
+      setRadio("labpos", th.labels); setRadio("tr2", th.tr); setRadio("hd2", th.hd); $("mt").checked = true;
       setRadio("bd", th.bd); setRadio("cr", th.cr); setRadio("tr", th.tr); setRadio("gp", th.gp); setRadio("ls", th.ls); setRadio("ft", th.ft); setRadio("hd", th.hd);
       $("lay").value = th.lay;
       var cur = rv("logo", "none");
@@ -1964,19 +2410,25 @@
       lastWarn = res.warn;
       var p = byId(PRESETS, s.p);
       $("custom").hidden = !p.custom;
-      $("presetNote").textContent = p.custom ? "Enter your panel width and height in inches." : (p.note || "") + " If your factory panel is a different size, choose Custom size.";
+      $("presetNote").textContent = p.custom ? "Enter your panel width and height in inches." : (s.pt === "boat" ? (p.note || "") + " " : "") + "If your panel is a different size, choose Custom size.";
       $("typeNote").textContent = byId(SWITCH_TYPES, s.st).note || "";
       $("holeFields").hidden = s.holes !== "reuse";
       $("holeNote").hidden = s.holes === "reuse";
       var thumbs = document.querySelectorAll("[data-thumb]");
       for (var i = 0; i < thumbs.length; i++) { if (!thumbs[i].dataset.done) { thumbs[i].dataset.done = "1"; thumbs[i].innerHTML = thumbSvg(thumbs[i].getAttribute("data-thumb")); } }
       $("themeNote").textContent = byId(THEMES, s.th).note || "";
+      $("botWrap").hidden = s.mt; $("lblTr").textContent = s.mt ? "Trim around each switch" : "Trim around each switch, top row(s)"; $("lblHd").textContent = s.mt ? "Header style" : "Header style, top row(s)";
       $("brandWrap").hidden = s.logo !== "brand";
       $("customWrap").hidden = s.logo !== "custom";
       $("labNote").hidden = s.lay !== "column";
       $("simpNote").hidden = !res.simplified;
       $("simpNote").textContent = res.logoDropped ? "The logo was left off and some trim simplified so everything fits this small panel." : "Some trim was simplified automatically so everything fits this panel size.";
       $("colorNote").textContent = "Colors: " + PARTS.map(function (pt) { return pt.name.toLowerCase() + " " + colorOf(s[pt.k]).name; }).join(", ") + ", " + byId(SWITCH_COLORS, DEFAULT_SWITCH_COLOR).name.toLowerCase() + " switches.";
+      updateSymButtons(s);
+      var iss = validate(s, res); showIssues(iss); fitOptions(s); updateSummaries(s, res); updatePickers(s); updateColorRows(s);
+      var fz = fastInfo();
+      $("fastReq").textContent = s.holes === "reuse" ? "(required)" : "(optional)";
+      $("fastNote").textContent = fz.d ? "The holes in the drawing are " + f2x(fz.d + FAST_CLEAR) + " in across: your fastener plus a little clearance." : "The holes in the drawing are sized to your fastener plus a little clearance.";
       updateHash();
     }
 
@@ -1993,8 +2445,8 @@
     var hashTimer = 0;
     function snapshot() {
       var s = readState();
-      return { v: 1, p: s.p, w: s.w, h: s.h, n: s.n, lay: s.lay, side: s.side ? 1 : 0, st: s.st, title: s.title, lab: s.lab.slice(0, s.n), rh: s.rh,
-               holes: s.holes, hc: s.hc, hh: s.hh, hv: s.hv, hox: s.hox, hoy: s.hoy, th: s.th, pc: s.pc, bc: s.bc, tc: s.tc, hdc: s.hdc, slc: s.slc, ec: s.ec, logo: s.logo, brand: s.brand, bd: s.bd, cr: s.cr, tr: s.tr, gp: s.gp, ls: s.ls, ft: s.ft, hd: s.hd, labels: s.labels, split: s.split };
+      return { v: 1, p: s.p, w: s.w, h: s.h, n: s.n, lay: s.lay, st: s.st, title: s.title, lab: s.lab.slice(0, s.n), rh: s.rh,
+               holes: s.holes, hc: s.hc, hh: s.hh, hv: s.hv, hox: s.hox, hoy: s.hoy, th: s.th, pc: s.pc, bc: s.bc, tc: s.tc, hdc: s.hdc, slc: s.slc, ec: s.ec, logo: s.logo, brand: s.brand, bd: s.bd, cr: s.cr, tr: s.tr, gp: s.gp, ls: s.ls, ft: s.ft, hd: s.hd, labels: s.labels, split: s.split, pt: s.pt, lm: s.lm, sy: s.sy, mt: s.mt ? 1 : 0, tr2: s.tr2, hd2: s.hd2, fdp: $("fdia").value, fcv: $("fcv").value, fcu: $("fcu").value };
     }
     function encode(o) { return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); }
     function decode(t) { t = t.replace(/-/g, "+").replace(/_/g, "/"); while (t.length % 4) t += "="; return JSON.parse(decodeURIComponent(escape(atob(t)))); }
@@ -2009,7 +2461,7 @@
       if (d.h) $("ch").value = d.h;
       if (d.n) $("count").value = d.n;
       if (d.lay) $("lay").value = d.lay;
-      $("side").value = d.side ? "side" : "up";
+      if (d.fdp != null) { $("fdia").value = d.fdp; if (d.fcv != null) $("fcv").value = d.fcv; if (d.fcu) $("fcu").value = d.fcu; }
       if (d.st) $("stype").value = d.st;
       $("title").value = d.title || "";
       labels = (d.lab || []).slice(); rowHeads = (d.rh || []).slice(); headsAuto = false;
@@ -2030,6 +2482,10 @@
       var tdef = byId(THEMES, d.th), keys = ["bd", "cr", "tr", "gp", "ls", "ft", "hd"], ki;
       for (ki = 0; ki < keys.length; ki++) setRadio(keys[ki], d[keys[ki]] || tdef[keys[ki]]);
       var lpr = d.labels && document.querySelector("input[name='labpos'][value='" + d.labels + "']"); if (lpr) lpr.checked = true;
+      if (d.pt) { setRadio('pt', d.pt); applyPtDefs(d.pt); }
+      if (d.lm) setRadio('lm', d.lm);
+      symbols = (d.sy || []).slice();
+      if (d.mt === 0) { $("mt").checked = false; if (d.tr2) setRadio("tr2", d.tr2); if (d.hd2) setRadio("hd2", d.hd2); }
       fillSplit();
       if (d.split) { $("split").value = String(d.split); if ($("split").selectedIndex < 0) $("split").value = "0"; }
     }
@@ -2040,17 +2496,19 @@
       lines.push("SWITCH PANEL DESIGN REQUEST (from the Design Your Switch Panel page)");
       lines.push("");
       lines.push("Panel size: " + f2(s.w) + " x " + f2(s.h) + " in (" + Math.round(s.w * MM) + " x " + Math.round(s.h * MM) + " mm)" + (p.custom ? " - custom size" : " - preset: " + p.name));
-      lines.push("Switch style: " + t.name + " (" + t.mm + (t.shape === "rect" ? ", " + f2(t.w) + " x " + f2(t.h) + " in" : ", " + f2(t.d) + " in") + ")" + (s.side && t.shape === "rect" ? ", mounted sideways" : ""));
+      lines.push("Switch style: " + t.name + " (" + t.mm + (t.shape === "rect" ? ", " + f2(t.w) + " x " + f2(t.h) + " in" : ", " + f2(t.d) + " in") + ")");
+      lines.push("Panel type: " + PT[s.pt].name + "; label mode: " + ({ text: "text only", sym: "symbols only", both: "symbol + text" })[s.lm]);
       lines.push("Switches: " + s.n + " in " + res.rows + (res.rows === 1 ? " row" : " rows") + "; layout: " + LAYOUT_NAMES[s.lay] + (res.rows === 2 && s.lay !== "column" ? "; rows: " + res.layout.counts.join(" + ") + (s.split ? " (chosen by the customer)" : "") : ""));
       if (s.title) lines.push("Panel title: " + s.title);
       for (i = 0; i < L.counts.length; i++) {
         lines.push("Row " + (i + 1) + (s.rh[i] ? " header: " + s.rh[i] : "") );
-        for (j = 0; j < L.counts[i]; j++, idx++) lines.push("   " + (idx + 1) + ". " + (s.lab[idx] || "(blank / spare)"));
+        for (j = 0; j < L.counts[i]; j++, idx++) lines.push("   " + (idx + 1) + ". " + (s.lab[idx] || "(blank / spare)") + (s.lm !== "text" && symFor(s, idx) ? "  [symbol: " + SYMS[symFor(s, idx)].n + "]" : ""));
       }
       if (s.holes === "reuse") {
         lines.push("Mounting holes: REUSE existing, " + s.hc + " holes, center to center " + f2(s.hh) + " in across x " + f2(s.hv) + " in up and down (outer holes)" + (s.hox !== null || s.hoy !== null ? "; first hole " + (s.hox !== null ? f2(s.hox) + " in from left edge" : "centered across") + ", " + (s.hoy !== null ? f2(s.hoy) + " in from top edge" : "centered up and down") : "; centered on panel"));
       } else lines.push("Mounting holes: NEW holes, we place them");
-      lines.push("Design theme: " + byId(THEMES, s.th).name + "; lettering: " + fontOf(s.ft).name + "; header style: " + HEAD_NAMES[s.hd] + "; pinstripe: " + BORDER_NAMES[s.bd] + "; corners: " + CORNER_NAMES[s.cr] + "; switch trim: " + TRIM_NAMES[s.tr] + "; grouping: " + GROUP_NAMES[s.gp] + "; label style: " + LABSTYLE_NAMES[s.ls] + "; labels: " + (s.lay === "column" ? "beside the switches (single column)" : s.labels === "above" ? "above the switches" : "below the switches"));
+      lines.push("Fastener diameter: " + (fastInfo().label || "not given"));
+      lines.push("Design theme: " + byId(THEMES, s.th).name + "; lettering: " + fontOf(s.ft).name + "; header style: " + HEAD_NAMES[s.hd] + "; pinstripe: " + BORDER_NAMES[s.bd] + "; corners: " + CORNER_NAMES[s.cr] + "; switch trim: " + TRIM_NAMES[s.tr] + (s.mt ? "" : " (top row(s)); bottom row(s): trim " + TRIM_NAMES[s.tr2] + ", header " + HEAD_NAMES[s.hd2]) + "; grouping: " + GROUP_NAMES[s.gp] + "; label style: " + LABSTYLE_NAMES[s.ls] + "; labels: " + (s.lay === "column" ? "beside the switches (single column)" : s.labels === "above" ? "above the switches" : "below the switches"));
       lines.push("Colors: " + PARTS.map(function (pt) { return pt.name + ": " + colorOf(s[pt.k]).name; }).join("; ") + "; switch color: " + byId(SWITCH_COLORS, DEFAULT_SWITCH_COLOR).name);
       lines.push("Emblem: " + (LOGO_NAMES[s.logo] || "None") + (s.logo === "brand" ? " (" + (s.brand || "not typed") + ")" : ""));
       if (s.logo === "custom") lines.push("CUSTOM LOGO UPLOADED: " + (customName || "(no file chosen)") + (customArt ? "; detail " + $("logoDetail").value + ($("logoInvert").checked ? ", inverted" : "") : "; could not be simplified") + ". The customer should email the original file to piferproductions@gmail.com with their name.");
@@ -2058,7 +2516,7 @@
       lines.push("Customer: " + $("name").value.trim());
       lines.push("Email: " + $("email").value.trim());
       if ($("phone").value.trim()) lines.push("Phone: " + $("phone").value.trim());
-      if ($("boat").value.trim()) lines.push("Boat: " + $("boat").value.trim());
+      if ($("boat").value.trim()) lines.push(PT[s.pt].veh + ": " + $("boat").value.trim());
       if ($("changes").value.trim()) { lines.push("CHANGES REQUESTED: " + $("changes").value.trim()); }
       if ($("notes").value.trim()) { lines.push("Notes: " + $("notes").value.trim()); }
       lines.push("");
@@ -2077,16 +2535,17 @@
       $("name").setAttribute("aria-invalid", name ? "false" : "true");
       $("email").setAttribute("aria-invalid", emailRe.test(email) ? "false" : "true");
       if (!name || !emailRe.test(email)) { status("error", !name ? "Please enter your name." : "Please enter a valid email."); (name ? $("email") : $("name")).focus(); return; }
+      if (issues.length) { status("error", "Fix " + issues.length + " issue" + (issues.length === 1 ? "" : "s") + " before sending."); return; }
       var s = readState(), res = buildSvg(s, "m", {});
       var msg = summary(s, res);
-      var btn = $("send"); btn.disabled = true; btn.textContent = "Sending…";
+      var btn = $("send"); sendingNow = true; btn.disabled = true; btn.textContent = "Sending…";
       var body = new FormData();
       body.append(FORM_ENDPOINT.nameEntry, name);
       body.append(FORM_ENDPOINT.emailEntry, email);
       body.append(FORM_ENDPOINT.messageEntry, msg);
       fetch(FORM_ENDPOINT.formAction, { method: "POST", mode: "no-cors", body: body })
-        .then(function () { btn.textContent = "Sent"; status("success", "Thanks! We got your design and will get back to you soon."); })
-        .catch(function () { btn.disabled = false; btn.textContent = "Send my design"; status("error", "Something went wrong. Try again, or use the contact form on the home page."); });
+        .then(function () { sentOk = true; sendingNow = false; applySendState(); btn.textContent = "Sent"; status("success", "Thanks! We got your design and will get back to you soon."); })
+        .catch(function () { sendingNow = false; applySendState(); btn.textContent = "Send my design"; status("error", "Something went wrong. Try again, or use the contact form on the home page."); });
     });
 
     $("zoom").addEventListener("click", function () {
@@ -2099,8 +2558,9 @@
     function galHeads(st) {
       var saveL = labels, saveH = rowHeads, saveA = headsAuto, out;
       labels = st.lab.slice(); rowHeads = st.rh.slice(); headsAuto = true;
+      var sPool = LABEL_POOL, sGrp = LABEL_GROUP, sHead = GROUP_HEAD; applyPtDefs("boat");
       try { autoHeads(layoutFor(st, rowsFor(st)).counts); out = rowHeads.slice(); } catch (e) { out = st.rh.slice(); }
-      labels = saveL; rowHeads = saveH; headsAuto = saveA;
+      labels = saveL; rowHeads = saveH; headsAuto = saveA; LABEL_POOL = sPool; LABEL_GROUP = sGrp; GROUP_HEAD = sHead;
       return out;
     }
     function galState(g) {
@@ -2111,14 +2571,14 @@
     }
     function galStateRaw(g) {
       var th = byId(THEMES, g.th), p = byId(PRESETS, g.p);
-      return { p: g.p, w: p.custom ? (th.w || 6) : p.w, h: p.custom ? (th.h || 4) : p.h, n: g.n, lay: th.lay, side: false, st: SWITCH_TYPES[0].id, title: "",
+      return { p: g.p, w: p.custom ? (th.w || 6) : p.w, h: p.custom ? (th.h || 4) : p.h, n: g.n, lay: th.lay, side: false, st: g.st || SWITCH_TYPES[0].id, title: "",
                lab: LBL_UP(g.lab), rh: g.rh.slice(), holes: "new", hc: 4, hh: 4, hv: 2.5, hox: null, hoy: null, split: g.split,
                th: th.id, pc: th.pc, bc: th.ac, tc: th.ac, hdc: themePart(th, "hdc"), slc: th.lc, ec: th.lc, logo: th.logo, brand: "", bd: th.bd, cr: th.cr, tr: th.tr, gp: th.gp, ls: th.ls, ft: th.ft, hd: th.hd, labels: th.labels };
     }
     function buildGallery() {
       $("gallery").innerHTML = GALLERY.map(function (g, i) {
         var svg = buildSvg(galState(g), "gal" + i, { thumb: true }).svg.replace('role="img"', 'aria-hidden="true"');
-        return '<div><button type="button" data-gal="' + i + '" aria-label="Start from ' + byId(THEMES, g.th).name + '">' + svg + '</button><em>' + byId(THEMES, g.th).name + '<small>' + g.n + ' switches, ' + g.sub + "</small></em></div>";
+        return '<div><button type="button" data-gal="' + i + '" aria-label="Start from ' + byId(THEMES, g.th).name + '">' + svg + '</button><em>' + byId(THEMES, g.th).name + '<small>' + g.n + ' switches, ' + g.sub + ({ "slim-lit": " \u00b7 slim switches", "round-3pos": " \u00b7 3-position", "wide-led": " \u00b7 large switches" })[g.st || ""] + "</small></em></div>";
       }).join("");
     }
     function loadGallery(i) {
@@ -2131,47 +2591,326 @@
       labels = g.lab.slice(); rowHeads = g.rh.slice(); headsAuto = true;
       fillSplit();
       $("split").value = String(g.split || 0); if ($("split").selectedIndex < 0) $("split").value = "0";
+      $("stype").value = st.st; curGal = i; markGal();
+      setRadio("pt", "boat"); applyPtDefs("boat"); setRadio("lm", "text"); symbols = [];
       lastSig = "";
       render(true);
-      var top = document.querySelector(".dz-preview"); if (top && top.scrollIntoView) top.scrollIntoView({ behavior: "smooth", block: "start" });
     }
+
+
+    /* ---------- round 11: accordion, tiles, color rows, fit checks, fasteners ---------- */
+    var MIN_TEXT = 0.12;
+    var FAST_CLEAR = 0.03;
+    var FASTENERS = { n6: { name: "#6", d: 0.138 }, n8: { name: "#8", d: 0.164 }, n10: { name: "#10", d: 0.190 }, q4: { name: "1/4 in", d: 0.25 },
+                      m4: { name: "M4", d: 4 / 25.4 }, m5: { name: "M5", d: 5 / 25.4 }, m6: { name: "M6", d: 6 / 25.4 } };
+    function fastInfo() {
+      var sel = $("fdia").value, d = null, label = "", bad = "", v, u;
+      $("fcustom").hidden = sel !== "custom";
+      if (FASTENERS[sel]) { d = FASTENERS[sel].d; label = FASTENERS[sel].name + " (" + d.toFixed(3) + " in / " + (d * MM).toFixed(1) + " mm)"; }
+      else if (sel === "custom") {
+        v = parseFloat($("fcv").value); u = $("fcu").value;
+        if (!(v > 0)) bad = "Enter your fastener diameter.";
+        else {
+          d = u === "mm" ? v / MM : v;
+          if (d < 0.06 || d > 0.5) { bad = "That fastener diameter looks off. Enter a size between 0.06 and 0.5 in (1.5 to 12.7 mm)."; d = null; }
+          else label = "custom " + v + " " + u + " (" + d.toFixed(3) + " in / " + (d * MM).toFixed(1) + " mm)";
+        }
+      }
+      return { sel: sel, d: d, label: label, bad: bad };
+    }
+
+    /* the same cosmetic simplifications buildSvg may apply, as a list */
+    function chainList(s) {
+      var c = { gp: s.gp, tr: s.tr, bd: s.bd }, list = [{ gp: c.gp, tr: c.tr, bd: c.bd }], i, full = [];
+      while (GP_NEXT[c.gp]) { c.gp = GP_NEXT[c.gp]; list.push({ gp: c.gp, tr: c.tr, bd: c.bd }); }
+      while (BD_NEXT[c.bd]) { c.bd = BD_NEXT[c.bd]; list.push({ gp: c.gp, tr: c.tr, bd: c.bd }); }
+      while (TR_NEXT[c.tr]) { c.tr = TR_NEXT[c.tr]; list.push({ gp: c.gp, tr: c.tr, bd: c.bd }); }
+      for (i = 0; i < list.length; i++) { full.push(list[i]); if (list[i].tr !== "none") full.push({ gp: list[i].gp, tr: list[i].tr, bd: list[i].bd, tk: 0.72 }); }
+      return full;
+    }
+    function rowS(s, i, r) {
+      if (s.mt !== false || r < 2 || i < Math.ceil(r / 2)) return s;
+      var o = cloneState(s); o.tr = s.tr2 || s.tr; o.hd = s.hd2 || s.hd; return o;
+    }
+    function cloneState(s) { var o = {}, k; for (k in s) o[k] = s[k]; return o; }
+    function anyHeadText(s) { var i; for (i = 0; i < s.rh.length; i++) if (s.rh[i] && s.h >= 2.4) return true; return false; }
+    /* can this many switches, in this layout, physically fit at a readable text size (allowing the cosmetic simplifications)? */
+    function layFits(s2) {
+      var lst = chainList(s2), i, s3, r, L, k;
+      for (i = 0; i < lst.length; i++) {
+        s3 = cloneState(s2); s3.gp = lst[i].gp; s3.tr = lst[i].tr; s3.bd = lst[i].bd; s3.tk = lst[i].tk || 1;
+        r = rowsFor(s3); L = layoutFor(s3, r);
+        if (L.fitsW && L.fitsH && L.labFs >= MIN_TEXT - 0.0005 && (!anyHeadText(s3) || L.headFs >= MIN_TEXT - 0.0005)) return true;
+      }
+      return false;
+    }
+    function doFix(k, v) {
+      if (k === "count") setSel("count", String(v));
+      else if (k === "nologo") { setRadio("logo", "none"); render(false); }
+    }
+    var capCache = { key: "", val: null };
+    function capInfo(s) {
+      var key = JSON.stringify([(s.sy || []).join(), s.mt, s.tr2, s.hd2, s.w, s.h, s.st, s.lay, s.gp, s.tr, s.bd, s.hd, s.ft, s.ls, s.labels, !!s.title, s.logo, !!customArt, !!s.brand, s.rh.map(function (x) { return x ? 1 : 0; }).join(""), s.split, s.n, s.lm || "", s.pt || ""]);
+      if (capCache.key === key) return capCache.val;
+      var ok = [false], max = 0, n, i, s2, spl = {}, opts = $("split").options;
+      for (n = 1; n <= 16; n++) {
+        s2 = cloneState(s); s2.n = n; s2.lab = []; for (i = 0; i < n; i++) s2.lab.push(s.lab[i] || "NAV");
+        ok[n] = layFits(s2); if (ok[n]) max = n;
+      }
+      for (i = 0; i < opts.length; i++) {
+        s2 = cloneState(s); s2.split = parseInt(opts[i].value, 10) || 0; s2.lab = s.lab.slice(0, s.n); while (s2.lab.length < s.n) s2.lab.push("NAV");
+        spl[opts[i].value] = layFits(s2);
+      }
+      capCache = { key: key, val: { ok: ok, max: max, split: spl } };
+      return capCache.val;
+    }
+    function sizeText(s) { return f2(s.w) + " \u00d7 " + f2(s.h) + " in"; }
+    var issues = [];
+    function validate(s, res) {
+      var iss = [], fi = res.fitInfo || {}, L = res.layout, i, cap = capInfo(s), q, fz = fastInfo();
+      function add(sec, ref, msg, fix) { iss.push({ sec: sec, ref: ref, msg: msg, fix: fix }); }
+      if (!res.fit) {
+        if (cap.max < s.n) add("sw", "count", "Max " + cap.max + " switch" + (cap.max === 1 ? "" : "es") + " on a " + sizeText(s) + " panel with this layout. Pick a larger size, or remove " + (s.n - cap.max) + ".", cap.max >= 1 ? { k: "count", v: cap.max, t: "Use " + cap.max } : null);
+        else add("sw", "count", "These " + s.n + " switches don't fit a " + sizeText(s) + " panel with this layout. Try another layout or a larger size.");
+      } else if (L.labFs < MIN_TEXT - 0.0005 && L.hasLabel) {
+        add("sw", "count", "The names would be smaller than " + MIN_TEXT + " in on a " + sizeText(s) + " panel with these rows and headers. Try fewer rows, no headers, fewer switches or a taller panel.");
+      } else if (L.headFs < MIN_TEXT - 0.0005 && anyHeadText(s)) {
+        add("sw", "count", "The row headers would be smaller than " + MIN_TEXT + " in at this size. Turn a header off, use fewer rows or a taller panel.");
+      }
+      if (res.layoutChanged) add("lay", "layout", "The " + LAYOUT_NAMES[s.lay].toLowerCase() + " layout doesn't fit a " + sizeText(s) + " panel. Choose Rows or a larger size.");
+      if (res.logoDropped) add("emb", "logo", "There's no room for the logo with " + s.n + " switches on a " + sizeText(s) + " panel. Use no logo, use fewer switches" + (cap.max >= 1 ? " (up to " + cap.max + " with the logo)" : "") + ", or pick a larger size.", { k: "nologo", v: "none", t: "Use no logo" });
+      if (res.fit && res.clash) add("size", "clash", "Something on this panel is too close to a mounting hole or the pinstripe at this size. Try fewer switches, plainer trim or pinstripe, or a larger panel.");
+      if (res.fit && L.labFs >= MIN_TEXT - 0.0005 && fi.labels) {
+        for (i = 0; i < fi.labels.length; i++) {
+          q = fi.labels[i];
+          if (q.nat < MIN_TEXT - 0.0005) add("sw", "lab:" + q.idx, "Switch " + (q.idx + 1) + " name \u201c" + q.txt + "\u201d is too long for this panel. The text would be under " + MIN_TEXT + " in. Shorten it or pick a larger size.");
+        }
+      }
+      if (res.fit && fi.heads) {
+        for (i = 0; i < fi.heads.length; i++) {
+          q = fi.heads[i];
+          if (q.fs < MIN_TEXT - 0.0005 && q.lim >= MIN_TEXT - 0.0005) add("sw", "head:" + q.row, "Row " + (q.row + 1) + " header \u201c" + q.txt + "\u201d is too long for this panel. Shorten it, turn it off, or pick a larger size.");
+        }
+      }
+      if (fi.title && fi.title.need > fi.title.avail + 0.02) add("sw", "title", "The panel title \u201c" + s.title + "\u201d is too long for this width. Shorten it or pick a larger size.");
+      if (s.logo === "brand" && s.brand) {
+        var bp = brandPlate(s), bfs = Math.min(0.27, (bp.w - 0.3) / (bp.txt.length * 0.72));
+        if (bfs < MIN_TEXT || measure(bp.txt, "sans", bfs) > bp.w - 0.16) add("emb", "brand", "The brand text \u201c" + s.brand + "\u201d is too long for the logo plate on this panel. Shorten it or pick a larger size.");
+      }
+      if (res.layout && res.layout.hasSym && res.layout.symS < MIN_SYM - 0.0005) add("sw", "count", "The symbols would be smaller than " + MIN_SYM + " in at this size. Use fewer rows, fewer switches or a bigger panel.");
+      if (s.lm === "sym") for (i = 0; i < s.n; i++) if (s.lab[i] && !symFor(s, i)) add("sw", "sym:" + i, "Switch " + (i + 1) + " (" + s.lab[i] + ") has no symbol. Pick one, or use Symbol + text.");
+      if (fz.bad) add("size", "fast", fz.bad);
+      else if (s.holes === "reuse" && !fz.d) add("size", "fast", "Choose your fastener diameter so we can size the holes.");
+      if (res.holeErr && res.holeErr.out) add("size", "holes", "Your hole spacing doesn't fit inside this panel size. Check the size and measurements.");
+      else if (res.holeErr && res.holeErr.hit) add("size", "holes", "A mounting hole lands on a switch spot. Check the hole measurements or choose a different layout.");
+      return iss;
+    }
+    var sentOk = false, sendingNow = false;
+    function applySendState() {
+      var b = $("send");
+      b.disabled = sentOk || sendingNow || issues.length > 0;
+      $("sendWhy").textContent = issues.length && !sentOk ? "Fix " + issues.length + " issue" + (issues.length === 1 ? "" : "s") + " before sending." : "";
+    }
+    function showIssues(iss) {
+      issues = iss;
+      var fx = $("fixes"), i, secs = {}, boxes = document.querySelectorAll(".dz-errbox"), b, inp, ins;
+      fx.hidden = !iss.length;
+      fx.innerHTML = iss.length ? "<b>Fix " + iss.length + " issue" + (iss.length === 1 ? "" : "s") + " before sending</b><ul style=\"margin:0;padding:0;list-style:none\">" + iss.map(function (x) { return "<li>" + esc(x.msg) + "</li>"; }).join("") + "</ul>" : "";
+      for (i = 0; i < iss.length; i++) (secs[iss[i].sec] = secs[iss[i].sec] || []).push(iss[i]);
+      for (b = 0; b < boxes.length; b++) {
+        var sec = boxes[b].getAttribute("data-sec"), list = secs[sec] || [];
+        boxes[b].innerHTML = list.map(function (x) { return '<p class="dz-err">' + esc(x.msg) + (x.fix ? ' <button type="button" class="dz-fix" data-fix="' + x.fix.k + '" data-v="' + x.fix.v + '">' + esc(x.fix.t) + "</button>" : "") + "</p>"; }).join("");
+      }
+      var accs = document.querySelectorAll(".acc");
+      for (i = 0; i < accs.length; i++) { var id = accs[i].getAttribute("data-acc"); accs[i].classList.toggle("has-err", !!secs[id]); }
+      ins = document.querySelectorAll("#dz-form .dz-bad"); for (i = 0; i < ins.length; i++) ins[i].classList.remove("dz-bad");
+      for (i = 0; i < iss.length; i++) {
+        var ref = iss[i].ref, m = /^(lab|head):(\d+)$/.exec(ref);
+        var m2 = /^sym:(\d+)$/.exec(ref);
+        if (m2) { inp = document.querySelector("button[data-sy='" + m2[1] + "']"); if (inp) inp.classList.add("dz-bad"); }
+        else if (m) { inp = document.querySelector("input[" + (m[1] === "lab" ? "data-lab" : "data-rh") + "='" + m[2] + "']"); if (inp) inp.classList.add("dz-bad"); }
+        else if (ref === "title") $("title").classList.add("dz-bad");
+        else if (ref === "brand") $("brand").classList.add("dz-bad");
+        else if (ref === "count") $("count").classList.add("dz-bad");
+        else if (ref === "fast") { $("fdia").classList.add("dz-bad"); if (!$("fcustom").hidden) $("fcv").classList.add("dz-bad"); }
+      }
+      applySendState();
+    }
+    /* grey out the counts and row splits that won't fit */
+    function fitOptions(s) {
+      var cap = capInfo(s), o = $("count").options, i, opts = $("split").options;
+      for (i = 0; i < o.length; i++) {
+        var n = parseInt(o[i].value, 10);
+        o[i].disabled = !cap.ok[n] && n !== s.n;
+        o[i].textContent = cap.ok[n] || n === s.n && cap.ok[n] ? String(n) : n + " (won't fit)";
+      }
+      $("countNote").textContent = cap.max < 16 ? "Max " + cap.max + " switch" + (cap.max === 1 ? "" : "es") + " fit" + (cap.max === 1 ? "s" : "") + " on a " + sizeText(s) + " panel with this layout. Pick a larger size for more." : "";
+      var nsp = 0;
+      for (i = 0; i < opts.length; i++) {
+        if (opts[i].getAttribute("data-t") === null) opts[i].setAttribute("data-t", opts[i].textContent);
+        var okS = cap.split[opts[i].value];
+        opts[i].disabled = !okS && opts[i].value !== String(s.split || 0);
+        opts[i].textContent = okS ? opts[i].getAttribute("data-t") : opts[i].getAttribute("data-t") + " (won't fit)";
+        if (!okS) nsp++;
+      }
+      $("splitNote").textContent = nsp ? "Grey options won't fit on a " + sizeText(s) + " panel at a readable text size." : "";
+    }
+
+    /* ---------- accordion ---------- */
+    function isPhone() { return window.innerWidth < 960; }
+    function openAcc(id, scroll) {
+      var accs = document.querySelectorAll(".acc"), i, target = null;
+      for (i = 0; i < accs.length; i++) {
+        var on = accs[i].getAttribute("data-acc") === id, b = accs[i].querySelector(".acc-b"), h = accs[i].querySelector(".acc-h");
+        accs[i].classList.toggle("is-open", on); b.hidden = !on; h.setAttribute("aria-expanded", on ? "true" : "false");
+        if (on) target = accs[i];
+      }
+      if (scroll && target) {
+        var pv = document.querySelector(".dz-preview"), off = isPhone() && pv ? pv.offsetHeight + 8 : 12;
+        var top = target.getBoundingClientRect().top;
+        if (top < off || top > window.innerHeight * 0.6) window.scrollTo(0, window.pageYOffset + top - off);
+      }
+    }
+    function toggleAcc(sec) {
+      var id = sec.getAttribute("data-acc");
+      if (sec.classList.contains("is-open")) { sec.classList.remove("is-open"); sec.querySelector(".acc-b").hidden = true; sec.querySelector(".acc-h").setAttribute("aria-expanded", "false"); }
+      else openAcc(id, true);
+    }
+
+    /* ---------- summaries on the closed section headers ---------- */
+    function shortType(t) { return t.name.replace(/,.*$/, "").replace(/ \(.*$/, ""); }
+    function updateSummaries(s, res) {
+      var p = byId(PRESETS, s.p), L = res.layout, th = byId(THEMES, s.th);
+      function set(id, txt, html) { var e = $("sum-" + id); if (html) e.innerHTML = html; else e.textContent = txt; }
+      set("tpl", th.name);
+      set("size", sizeText(s) + " \u00b7 " + (s.holes === "reuse" ? "your holes" : "new holes"));
+      set("sw", s.n + " switch" + (s.n === 1 ? "" : "es") + " \u00b7 " + shortType(byId(SWITCH_TYPES, s.st)));
+      set("lay", LAYOUT_NAMES[s.lay] + (L.counts.length > 1 ? " \u00b7 " + L.counts.join(" + ") : " \u00b7 1 row"));
+      set("style", fontOf(s.ft).name + " \u00b7 " + BORDER_NAMES[s.bd] + " \u00b7 " + TRIM_NAMES[s.tr] + (s.mt ? "" : " / " + TRIM_NAMES[s.tr2]));
+      set("col", "", PARTS.map(function (pt) { return '<i style="background:' + colorOf(s[pt.k]).hex + '"></i>'; }).join("") + " " + esc(colorOf(s.pc).name) + " panel");
+      set("emb", LOGO_NAMES[s.logo] + (s.logo === "brand" && s.brand ? " \u00b7 " + s.brand : ""));
+      set("info", $("name").value.trim() ? $("name").value.trim() : "Not filled in yet");
+      set("send", issues.length ? "Fix " + issues.length + " issue" + (issues.length === 1 ? "" : "s") + " first" : ($("changes").value.trim() ? "Changes added" : "Ready to send"));
+    }
+
+    /* ---------- tile pickers ---------- */
+    function tileState(kind, id) {
+      var o = { p: "x", w: 3.6, h: 2.0, n: 2, lay: "rows", side: false, st: SWITCH_TYPES[0].id, title: "", lab: ["NAV", "BILGE"], rh: [""], holes: "new", hc: 4, hh: 4, hv: 2.5, hox: null, hoy: null,
+        th: "signature", pc: "black", bc: "gray", tc: "white", hdc: "white", slc: "white", ec: "white", logo: "none", brand: "", bd: "none", cr: "round", tr: "none", gp: "none", ls: "plain", ft: "condensed", hd: "plain", labels: "below", split: 0 };
+      if (kind === "tr") { o.lab = [""]; o.n = 1; o.tr = id; if (id === "match") o.bd = "rope"; o.w = 2.2; o.h = 1.9; o.bc = "white"; o.tc = "white"; }
+      else if (kind === "tr" && id === "match") { o.bd = "rope"; o.lab = [""]; o.n = 1; o.tr = id; o.w = 2.2; o.h = 1.9; o.bc = "white"; o.tc = "white"; }
+      else if (kind === "bd") { o.lab = ["", ""]; o.bd = id; o.bc = "white"; o.w = 3.6; o.h = 2.1; }
+      else if (kind === "hd") { o.rh = ["LIGHTS"]; o.hd = id; o.h = 2.6; o.w = 3.6; o.n = 2; o.hdc = "white"; o.bc = "white"; }
+      else if (kind === "ls") { o.ls = id; o.h = 1.9; o.bc = "white"; }
+      return o;
+    }
+    function tilePic(kind, id) { return buildSvg(tileState(kind, id), "t" + kind + id, { thumb: true }).svg.replace('role="img"', 'aria-hidden="true"'); }
+    function fillTilePics() {
+      var els = document.querySelectorAll("[data-tile]"), i, p;
+      for (i = 0; i < els.length; i++) { p = els[i].getAttribute("data-tile").split(":"); els[i].innerHTML = tilePic(p[0], p[1]); }
+    }
+    function tiles(id, name, map, kind) {
+      $("chips-" + id).innerHTML = Object.keys(map).map(function (k) {
+        return '<label><input type="radio" name="' + name + '" value="' + k + '"><span class="dz-tile"><span class="dz-ti" data-tile="' + kind + ":" + k + '"></span><b>' + map[k] + "</b></span></label>";
+      }).join("");
+    }
+    function stypePic(t) {
+      var w = t.shape === "round" ? t.d : t.w, h = t.shape === "round" ? t.d : t.h, pad = 0.12;
+      var td = { t: t, w: w, h: h };
+      return '<svg viewBox="' + f2(-w / 2 - pad) + " " + f2(-h / 2 - pad) + " " + f2(w + 2 * pad) + " " + f2(h + 2 * pad) + '" aria-hidden="true"><rect x="' + f2(-w / 2 - pad) + '" y="' + f2(-h / 2 - pad) + '" width="' + f2(w + 2 * pad) + '" height="' + f2(h + 2 * pad) + '" rx="0.06" fill="#151515"/>' + switchSvg(0, 0, td, byId(SWITCH_COLORS, DEFAULT_SWITCH_COLOR).hex, "sty" + t.id, false) + "</svg>";
+    }
+    function buildStypeTiles() {
+      $("stypeTiles").innerHTML = SWITCH_TYPES.map(function (t) {
+        return '<button type="button" class="dz-tilebtn" data-st="' + t.id + '">' + stypePic(t) + "<b>" + esc(shortType(t)) + "</b><small>" + esc(t.mm) + "</small></button>";
+      }).join("");
+      $("stypeTiles").className = "dz-tiles dz-stypes";
+    }
+    var LAYPICS = {
+      rows: '<circle cx="9" cy="10" r="4"/><circle cx="24" cy="10" r="4"/><circle cx="39" cy="10" r="4"/><circle cx="9" cy="26" r="4"/><circle cx="24" cy="26" r="4"/><circle cx="39" cy="26" r="4"/>',
+      staggered: '<circle cx="9" cy="10" r="4"/><circle cx="24" cy="10" r="4"/><circle cx="39" cy="10" r="4"/><circle cx="16" cy="26" r="4"/><circle cx="31" cy="26" r="4"/><circle cx="46" cy="26" r="0" />',
+      grid: '<circle cx="8" cy="7" r="3.2"/><circle cx="20" cy="7" r="3.2"/><circle cx="32" cy="7" r="3.2"/><circle cx="44" cy="7" r="3.2"/><circle cx="8" cy="18" r="3.2"/><circle cx="20" cy="18" r="3.2"/><circle cx="32" cy="18" r="3.2"/><circle cx="44" cy="18" r="3.2"/><circle cx="8" cy="29" r="3.2"/><circle cx="20" cy="29" r="3.2"/><circle cx="32" cy="29" r="3.2"/><circle cx="44" cy="29" r="3.2"/>',
+      column: '<circle cx="24" cy="6" r="3.6"/><circle cx="24" cy="18" r="3.6"/><circle cx="24" cy="30" r="3.6"/>'
+    };
+    function buildLayTiles() {
+      $("layTiles").innerHTML = ["rows", "staggered", "grid", "column"].map(function (k) {
+        return '<button type="button" class="dz-tilebtn" data-lay="' + k + '"><svg viewBox="0 0 48 36" aria-hidden="true"><g fill="currentColor">' + LAYPICS[k] + "</g></svg><b>" + LAYOUT_NAMES[k] + "</b></button>";
+      }).join("");
+    }
+    function updatePickers(s) {
+      var b = document.querySelectorAll("[data-st]"), i;
+      for (i = 0; i < b.length; i++) b[i].classList.toggle("is-on", b[i].getAttribute("data-st") === s.st);
+      b = document.querySelectorAll("[data-lay]");
+      for (i = 0; i < b.length; i++) b[i].classList.toggle("is-on", b[i].getAttribute("data-lay") === s.lay);
+    }
+
+    /* ---------- colors: one row per part ---------- */
+    var QUICK = { black: 1, white: 1, gray: 1 };
+    function buildColorRows() {
+      $("colorRows").innerHTML = PARTS.map(function (pt) {
+        var one = function (c) { return '<label title="' + c.name + '"><input type="radio" name="' + pt.k + '" value="' + c.id + '"><span class="dz-chip"><i style="background:' + c.hex + '"></i><b class="dz-vh">' + c.name + "</b></span><small>" + c.name + "</small></label>"; };
+        var q = COLORS.filter(function (c) { return QUICK[c.id]; }).map(one).join(""), rest = COLORS.filter(function (c) { return !QUICK[c.id]; }).map(one).join("");
+        return '<div class="cr" data-part="' + pt.k + '"><button type="button" class="cr-h" aria-expanded="false"><i class="cr-dot"></i><span class="cr-name">' + pt.name + '</span><span class="cr-val"></span><span class="acc-chev" aria-hidden="true"></span></button>' +
+          '<div class="cr-pop" hidden><div class="cr-quick dz-swatches">' + q + '<button type="button" class="cr-more">Custom color\u2026</button></div><div class="cr-rest dz-swatches" hidden>' + rest + "</div></div></div>";
+      }).join("");
+    }
+    function updateColorRows(s) {
+      var rows = document.querySelectorAll(".cr"), i;
+      for (i = 0; i < rows.length; i++) {
+        var k = rows[i].getAttribute("data-part"), c = colorOf(s[k]);
+        rows[i].querySelector(".cr-dot").style.background = c.hex;
+        rows[i].querySelector(".cr-val").textContent = c.name;
+      }
+    }
+    function closeColorRows(except) {
+      var rows = document.querySelectorAll(".cr"), i;
+      for (i = 0; i < rows.length; i++) if (rows[i] !== except) { rows[i].classList.remove("is-open"); rows[i].querySelector(".cr-pop").hidden = true; rows[i].querySelector(".cr-h").setAttribute("aria-expanded", "false"); }
+    }
+    function toggleColorRow(row) {
+      var open = !row.classList.contains("is-open"), pop = row.querySelector(".cr-pop");
+      closeColorRows(row);
+      row.classList.toggle("is-open", open); pop.hidden = !open; row.querySelector(".cr-h").setAttribute("aria-expanded", open ? "true" : "false");
+      if (open) {
+        var cur = document.querySelector("input[name='" + row.getAttribute("data-part") + "']:checked"), custom = cur && !QUICK[cur.value];
+        row.querySelector(".cr-rest").hidden = !custom; row.querySelector(".cr-more").classList.toggle("is-on", !!custom);
+      }
+    }
+    var curGal = -1;
+    function markGal() { var b = document.querySelectorAll("#gallery button[data-gal]"), i; for (i = 0; i < b.length; i++) b[i].classList.toggle("is-on", parseInt(b[i].getAttribute("data-gal"), 10) === curGal); }
 
     /* ---------- init ---------- */
     function fill(sel, items, fn) { $(sel).innerHTML = items.map(fn).join(""); }
     fill("preset", PRESETS, function (p) { return '<option value="' + p.id + '">' + esc(p.name) + "</option>"; });
     fill("stype", SWITCH_TYPES, function (t) { return '<option value="' + t.id + '">' + esc(t.name) + "</option>"; });
-    $("typeWrap").hidden = SWITCH_TYPES.length < 2;
     var cnt = ""; for (var n = 1; n <= 16; n++) cnt += '<option value="' + n + '">' + n + "</option>";
     $("count").innerHTML = cnt;
     $("tpls").innerHTML = THEMES.map(function (t, i) {
-      return '<label><input type="radio" name="theme" value="' + t.id + '"' + (i === 0 ? " checked" : "") + '><span class="dz-thumb" data-thumb="' + t.id + '"></span><em>' + t.name + "</em></label>";
+      return '<label><input type="radio" name="theme" value="' + t.id + '"' + (i === 0 ? " checked" : "") + '><span class="dz-thumb"></span><em>' + t.name + "</em></label>";
     }).join("");
     function chips(id, name, map) { $("chips-" + id).innerHTML = Object.keys(map).map(function (k) { return '<label><input type="radio" name="' + name + '" value="' + k + '"><span>' + map[k] + "</span></label>"; }).join(""); }
-    chips("bd", "bd", BORDER_NAMES); chips("cr", "cr", CORNER_NAMES); chips("tr", "tr", TRIM_NAMES); chips("gp", "gp", GROUP_NAMES); chips("ls", "ls", LABSTYLE_NAMES); chips("hd", "hd", HEAD_NAMES);
-    $("chips-ft").innerHTML = Object.keys(FONTS).map(function (k) { var q = fontParts(k, false); return '<label><input type="radio" name="ft" value="' + k + '"><span style="font-family:' + q.fam + ';font-weight:' + q.w + ';font-style:' + q.st + '">' + FONTS[k].name + "</span></label>"; }).join("");
+    chips("pt", "pt", PT_NAMES); chips("lm", "lm", { text: "Text", sym: "Symbol", both: "Symbol + text" });
+    tiles("bd", "bd", BORDER_NAMES, "bd"); tiles("tr", "tr", TRIM_NAMES, "tr"); tiles("hd", "hd", HEAD_NAMES, "hd"); tiles("ls", "ls", LABSTYLE_NAMES, "ls"); tiles("tr2", "tr2", TRIM_NAMES, "tr"); tiles("hd2", "hd2", HEAD_NAMES, "hd"); chips("cr", "cr", CORNER_NAMES); chips("gp", "gp", GROUP_NAMES);
+    buildStypeTiles(); buildLayTiles(); fillTilePics();
+    $("chips-ft").innerHTML = Object.keys(FONTS).map(function (k) { var q = fontParts(k, false); return '<label><input type="radio" name="ft" value="' + k + '"><span class="dz-tile dz-fontname" style="font-family:' + q.fam + ';font-weight:' + q.w + ';font-style:' + q.st + '">' + FONTS[k].name + "</span></label>"; }).join("");
     buildGallery();
     $("gallery").addEventListener("click", function (e) {
       var b = e.target.closest ? e.target.closest("button[data-gal]") : null;
       if (b) loadGallery(parseInt(b.getAttribute("data-gal"), 10));
     });
-    $("emblems").innerHTML = EMBLEM_ORDER.map(function (id) {
+    function embTile(id) {
       var icon;
       if (id === "none") icon = '<span class="dz-embnone">&empty;</span>';
       else if (id === "pifer") icon = '<svg viewBox="' + LOGO_VIEWBOX.join(" ") + '" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="' + LOGO_PATH + '"/></svg>';
       else if (id === "brand") icon = '<span class="dz-embnone" style="font-size:0.8rem;font-weight:700;letter-spacing:0.05em">ABC</span>';
       else if (id === "custom") icon = '<span class="dz-embnone">&#8679;</span>';
       else icon = '<svg viewBox="' + EMBLEMS[id].vb.join(" ") + '" aria-hidden="true">' + EMBLEMS[id].d.split('C"').join('currentColor"') + "</svg>";
-      return '<label' + (id === "none" ? ' class="dz-embfirst"' : "") + '><input type="radio" name="logo" value="' + id + '"' + (id === "none" ? "" : "") + '><span class="dz-emb">' + icon + "<b>" + LOGO_NAMES[id] + "</b></span></label>";
-    }).join("");
+      return '<label><input type="radio" name="logo" value="' + id + '"><span class="dz-emb">' + icon + "<b>" + LOGO_NAMES[id] + "</b></span></label>";
+    }
+    $("emblems").innerHTML = '<label class="dz-embfirst"><input type="radio" name="logo" value="none"><span class="dz-emb"><span class="dz-embnone">&empty;</span><b>No logo</b></span></label>' +
+      EMB_GROUPS.map(function (g) { return '<p class="dz-grp">' + g[0] + "</p>" + g[1].map(embTile).join(""); }).join("");
     $("logoFile").addEventListener("change", function () { loadLogoFile(this.files && this.files[0]); });
     $("logoDetail").addEventListener("input", function () { if (customImg) simplifyLogo(); });
     $("logoInvert").addEventListener("change", function () { if (customImg) simplifyLogo(); });
-    function swatches(name, def) {
-      return COLORS.map(function (c) {
-        return '<label title="' + c.name + '"><input type="radio" name="' + name + '" value="' + c.id + '"' + (c.id === def ? " checked" : "") + '><span class="dz-chip"><i style="background:' + c.hex + '"></i><b class="dz-vh">' + c.name + "</b></span><small>" + c.name + "</small></label>";
-      }).join("");
-    }
-    PARTS.forEach(function (pt) { $(pt.k).innerHTML = swatches(pt.k, themePart(THEMES[0], pt.k)); });
+    buildColorRows();
     $("resetColors").addEventListener("click", function () {
       var th = byId(THEMES, (document.querySelector("input[name='theme']:checked") || { value: THEMES[0].id }).value);
       PARTS.forEach(function (pt) { setRadio(pt.k, themePart(th, pt.k)); });
@@ -2180,16 +2919,34 @@
     $("preset").value = "f4";    $("count").value = 4;
     fillSplit();
     labels = ["Nav", "Anchor", "Bilge", "Livewell"]; rowHeads = ["Lights", "Pumps"];
-    $("side").value = "up";
     $("title").value = "";
+    setRadio("pt", "boat"); setRadio("lm", "text");
     applyTheme(THEMES[0].id);
 
     if (/^#d=/.test(location.hash)) { try { applySnapshot(decode(location.hash.slice(3))); } catch (err) {} }
 
+    function setSel(id, v) { var e = $(id); e.value = v; e.dispatchEvent(new Event("change", { bubbles: true })); }
+    $("dz-form").addEventListener("click", function (e) {
+      var t = e.target, el;
+      if (!t.closest) return;
+      if ((el = t.closest(".acc-h"))) { toggleAcc(el.closest(".acc")); return; }
+      if ((el = t.closest(".cr-h"))) { toggleColorRow(el.closest(".cr")); return; }
+      if ((el = t.closest(".cr-more"))) { var rest = el.closest(".cr").querySelector(".cr-rest"); rest.hidden = !rest.hidden; el.classList.toggle("is-on", !rest.hidden); return; }
+      if (t.matches && t.matches(".cr-pop input")) { setTimeout(function () { closeColorRows(null); }, 0); return; }
+      if ((el = t.closest(".dz-symbtn"))) { openSymPop(el); return; }
+      if ((el = t.closest("[data-pick]"))) { pickSym(el.getAttribute("data-pick")); return; }
+      if ((el = t.closest("[data-fix]"))) { doFix(el.getAttribute("data-fix"), el.getAttribute("data-v")); return; }
+      if ((el = t.closest("[data-st]"))) { setSel("stype", el.getAttribute("data-st")); return; }
+      if ((el = t.closest("[data-lay]"))) { setSel("lay", el.getAttribute("data-lay")); return; }
+    });
     $("dz-form").addEventListener("change", function (e) {
       var t = e.target;
       if (t.id === "stype") refreshColors();
       if (t.name === "theme") applyTheme(t.value);
+      if (t.name === "pt") applyPanelType(t.value);
+      if (t.name === "tr" && $("mt").checked) setRadio("tr2", t.value);
+      if (t.name === "hd" && $("mt").checked) setRadio("hd2", t.value);
+      if (t.id === "mt" && t.checked) { setRadio("tr2", rv("tr", "none")); setRadio("hd2", rv("hd", "lines")); }
       if (t.id === "preset") { var p = byId(PRESETS, t.value); if (!p.custom && p.n) { var oldN = labels.length; $("count").value = p.n; fillNewLabels(0, p.n); $("split").value = "0"; fillSplit(); } }
       if (t.id === "count") { fillNewLabels(0, parseInt($("count").value, 10) || 1); fillSplit(); }
       render(false);
@@ -2204,7 +2961,7 @@
     });
     render(true);
     /* once the bundled lettering has loaded, measure again and redraw the preview and the theme pictures */
-    function fontsLoaded() { fontsReady = true; measureCache = {}; var th = document.querySelectorAll("[data-thumb]"); for (var q = 0; q < th.length; q++) th[q].dataset.done = ""; buildGallery(); render(false); }
+    function fontsLoaded() { fontsReady = true; measureCache = {}; capCache.key = ""; fillTilePics(); buildStypeTiles(); var th = document.querySelectorAll("[data-thumb]"); for (var q = 0; q < th.length; q++) th[q].dataset.done = ""; buildGallery(); render(false); }
     if (document.fonts && document.fonts.load) {
       var fl = []; for (var fi = 0; fi < FONT_LOAD.length; fi++) fl.push(document.fonts.load(FONT_LOAD[fi]));
       Promise.all(fl).then(fontsLoaded, fontsLoaded);
