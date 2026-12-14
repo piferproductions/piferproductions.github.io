@@ -223,6 +223,8 @@
     /* templates strip */
     .dz-gal { display: grid; grid-template-columns: none; grid-auto-flow: column; grid-template-rows: repeat(2, auto); grid-auto-columns: 8.6rem; gap: 0.55rem; overflow-x: auto; padding: 0.2rem 0 0.7rem; margin: 0.6rem -0.2rem 0; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; }
     .dz-gal > div { scroll-snap-align: start; min-width: 0; }
+    .dz-gal button { aspect-ratio: 1.45; display: flex; align-items: center; justify-content: center; background: #0b0d0f; }
+    .dz-gal svg { width: 100%; height: 100%; }
     .dz-gal em { font-size: 0.78rem; margin-top: 0.2rem; }
     .dz-gal em small { font-size: 0.68rem; }
     .dz-gal button.is-on { border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold); }
@@ -2578,7 +2580,7 @@
     function buildGallery() {
       $("gallery").innerHTML = GALLERY.map(function (g, i) {
         var svg = buildSvg(galState(g), "gal" + i, { thumb: true }).svg.replace('role="img"', 'aria-hidden="true"');
-        return '<div><button type="button" data-gal="' + i + '" aria-label="Start from ' + byId(THEMES, g.th).name + '">' + svg + '</button><em>' + byId(THEMES, g.th).name + '<small>' + g.n + ' switches, ' + g.sub + ({ "slim-lit": " \u00b7 slim switches", "round-3pos": " \u00b7 3-position", "wide-led": " \u00b7 large switches" })[g.st || ""] + "</small></em></div>";
+        return '<div><button type="button" data-gal="' + i + '" aria-label="Start from ' + byId(THEMES, g.th).name + '">' + svg + '</button><em>' + byId(THEMES, g.th).name + '<small>' + g.n + ' switches, ' + g.sub + (({ "slim-lit": " \u00b7 slim switches", "round-3pos": " \u00b7 3-position", "wide-led": " \u00b7 large switches" })[g.st || ""] || "") + "</small></em></div>";
       }).join("");
     }
     function loadGallery(i) {
