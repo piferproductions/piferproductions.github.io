@@ -847,7 +847,7 @@
     /* ---------- state ---------- */
     var labels = [], rowHeads = [];
     var LABEL_POOL = ["Nav", "Anchor", "Deck Lt", "Courtesy", "Spot", "Dock Lt", "Bilge", "Livewell", "Aerator", "Bait Well", "Pump", "Blower", "Horn", "Wiper", "Stereo", "USB", "Acc", "Troll"];
-    var LABEL_GROUP = { "NAV": "lights", "ANCHOR": "lights", "DECK LT": "lights", "COURTESY": "lights", "SPOT": "lights", "DOCK LT": "lights",
+    var LABEL_GROUP = { "NAV": "lights", "ANCHOR": "lights", "DECK LT": "lights", "COURTESY": "lights", "SPOT": "lights", "DOCK LT": "lights", "UNDERWATER LT": "lights",
       "BILGE": "pumps", "LIVEWELL": "pumps", "AERATOR": "pumps", "BAIT WELL": "pumps", "PUMP": "pumps", "BLOWER": "pumps",
       "HORN": "acc", "WIPER": "acc", "STEREO": "acc", "USB": "acc", "ACC": "acc", "TROLL": "acc" };
     var GROUP_HEAD = { lights: "Lights", pumps: "Pumps", acc: "Accessories" };
@@ -858,7 +858,7 @@
     var PT = {
       boat: { name: "Boat", veh: "Boat", model: "Boat make / model (optional)", ph: "e.g. 2018 Lund Alaskan", title: "Boat name, e.g. LUND ALASKAN", brand: "Boat brand or name", brandName: "Boat brand text",
         pool: ["Nav", "Anchor", "Deck Lt", "Courtesy", "Spot", "Dock Lt", "Bilge", "Livewell", "Aerator", "Bait Well", "Pump", "Blower", "Horn", "Wiper", "Stereo", "USB", "Acc", "Troll"],
-        grp: { "NAV": "lights", "ANCHOR": "lights", "DECK LT": "lights", "COURTESY": "lights", "SPOT": "lights", "DOCK LT": "lights", "BILGE": "pumps", "LIVEWELL": "pumps", "AERATOR": "pumps", "BAIT WELL": "pumps", "PUMP": "pumps", "BLOWER": "pumps", "HORN": "acc", "WIPER": "acc", "STEREO": "acc", "USB": "acc", "ACC": "acc", "TROLL": "acc" },
+        grp: { "NAV": "lights", "ANCHOR": "lights", "DECK LT": "lights", "COURTESY": "lights", "SPOT": "lights", "DOCK LT": "lights", "UNDERWATER LT": "lights", "BILGE": "pumps", "LIVEWELL": "pumps", "AERATOR": "pumps", "BAIT WELL": "pumps", "PUMP": "pumps", "BLOWER": "pumps", "HORN": "acc", "WIPER": "acc", "STEREO": "acc", "USB": "acc", "ACC": "acc", "TROLL": "acc" },
         head: { lights: "Lights", pumps: "Pumps", acc: "Accessories" } },
       gen: { name: "Generator", veh: "Generator", model: "Generator make / model (optional)", ph: "e.g. Honda EU2200i", title: "Panel name, e.g. POWER", brand: "Brand or name", brandName: "Brand text",
         pool: ["Power", "Start", "Stop", "Choke", "Outlet", "12V", "Inverter", "Hours", "Fuel", "Battery", "Eco", "USB", "Aux 1", "Aux 2", "Aux 3", "Aux 4"],
@@ -2401,7 +2401,16 @@
       if (headsAuto) { var r0 = rowsFor(s); autoHeads(layoutFor(s, r0).counts); s = readState(); }
       var td = typeDims(s);
       var res = buildSvg(s, "m", {});
-      var counts = res.layout.counts;
+      var counts = res.layout.counts, hTry = 0;
+      /* the drawn layout can differ from the first guess (a design may be simplified, or rows may change),
+         so pick the automatic headers again from the rows actually drawn and redraw until they agree */
+      while (headsAuto && hTry < 4) {
+        var hb = rowHeads.join("\u0001");
+        autoHeads(counts);
+        if (rowHeads.join("\u0001") === hb) break;
+        hTry++;
+        s = readState(); res = buildSvg(s, "m", {}); counts = res.layout.counts;
+      }
       var sig = counts.join(",") + "|" + s.n;
       if (forceRebuild || sig !== lastSig) { lastSig = sig; autoHeads(counts); rebuildLabels(counts); }
       currentSvg = res.svg;
@@ -2562,7 +2571,16 @@
       var saveL = labels, saveH = rowHeads, saveA = headsAuto, out;
       labels = st.lab.slice(); rowHeads = st.rh.slice(); headsAuto = true;
       var sPool = LABEL_POOL, sGrp = LABEL_GROUP, sHead = GROUP_HEAD; applyPtDefs("boat");
-      try { autoHeads(layoutFor(st, rowsFor(st)).counts); out = rowHeads.slice(); } catch (e) { out = st.rh.slice(); }
+      try {
+        autoHeads(layoutFor(st, rowsFor(st)).counts);
+        for (var t = 0; t < 4; t++) {
+          var s4 = {}, kk; for (kk in st) s4[kk] = st[kk]; s4.rh = rowHeads.slice();
+          var hb = rowHeads.join("\u0001");
+          autoHeads(buildSvg(s4, "gh", { thumb: true }).layout.counts);
+          if (rowHeads.join("\u0001") === hb) break;
+        }
+        out = rowHeads.slice();
+      } catch (e) { out = st.rh.slice(); }
       labels = saveL; rowHeads = saveH; headsAuto = saveA; LABEL_POOL = sPool; LABEL_GROUP = sGrp; GROUP_HEAD = sHead;
       return out;
     }
@@ -2919,7 +2937,7 @@
       PARTS.forEach(function (pt) { setRadio(pt.k, themePart(th, pt.k)); });
       render(false);
     });
-    $("preset").value = "f4";    $("count").value = 4;
+    $("preset").value = "f4sq";    $("count").value = 4;
     fillSplit();
     labels = ["Nav", "Anchor", "Bilge", "Livewell"]; rowHeads = ["Lights", "Pumps"];
     $("title").value = "";
