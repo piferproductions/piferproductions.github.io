@@ -256,6 +256,7 @@
     .acc.is-open .cr .acc-chev { transform: rotate(45deg); margin: -0.15rem 0 0; }
     .acc.is-open .cr.is-open .acc-chev { transform: rotate(-135deg); margin-top: 0.15rem; }
     .dz-hole-fields { margin-top: 0.8rem; }
+    .dz-row[hidden] { display: none; }
     .cr-pop { padding: 0.1rem 0 0.7rem 2.1rem; }
     .cr-pop[hidden] { display: none; }
     .cr-quick { display: flex; flex-wrap: wrap; gap: 0.35rem 0.5rem; align-items: flex-start; }
@@ -971,7 +972,7 @@
       $("title").placeholder = p.title; $("lblBoat").textContent = p.model; $("boat").placeholder = p.ph; $("lblBrand").textContent = p.brand;
       LOGO_NAMES.brand = p.brandName;
       var bt = document.querySelector("input[name='logo'][value='brand'] + .dz-emb b"); if (bt) bt.textContent = p.brandName;
-      $("ptNote").textContent = k === "other" ? "Generic names (Aux 1, Aux 2 ...) to start. Type anything you like." : "Starting names and symbols are for a " + p.veh.toLowerCase() + ". Change any of them.";
+      $("ptNote").textContent = k === "other" ? "Generic names (Aux 1, Aux 2 ...) to start. Type anything you like." : "Starting names and symbols are set up for " + ({ boat: "a boat", gen: "a generator", atv: "an ATV / UTV" })[k] + ". Change any of them.";
     }
     /* pick each row header from the switches in that row: Lights, Pumps or Accessories when they all belong together,
        otherwise no header. Headers the customer typed or cleared are left alone. */
