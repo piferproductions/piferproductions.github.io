@@ -246,7 +246,7 @@
               <label class="dz-l" for="title">Panel title (optional)</label>
               <input id="title" type="text" maxlength="28" placeholder="Boat name, e.g. LUND ALASKAN" autocomplete="off">
               <div id="labels" style="margin-top:0.9rem"></div>
-              <p class="dz-help">Type what each switch should say, like Bilge, Livewell or Nav. Row headers (like LIGHTS or WATER) are optional. Leave a label blank for a spare switch.</p>
+              <p class="dz-help">Type what each switch should say, like Bilge, Livewell or Nav. Row headers are filled in automatically to match the switches in each row (Lights, Pumps or Accessories). You can type your own, or clear one to turn it off. Leave a label blank for a spare switch.</p>
             </fieldset>
 
             <fieldset class="dz-sec">
@@ -522,36 +522,36 @@
         note: "A tall narrow panel with the switches in one column, labels beside them and stencil lettering." }
     ];
     var GALLERY = [
-      { th: "signature", n: 4, p: "f4sq", split: 0, lab: ["NAV", "ANCHOR", "BILGE", "LIVEWELL"], rh: ["LIGHTS", "WATER"], sub: "2 + 2" },
-      { th: "brackets", n: 6, p: "f6", split: 6, lab: ["NAV", "ANCHOR", "BILGE", "LIVEWELL", "AERATOR", "PUMP"], rh: ["LIGHTS"], sub: "1 row of 6" },
+      { th: "signature", n: 4, p: "f4sq", split: 0, lab: ["NAV", "ANCHOR", "BILGE", "LIVEWELL"], rh: ["LIGHTS", "PUMPS"], sub: "2 + 2" },
+      { th: "brackets", n: 6, p: "f6", split: 6, lab: ["NAV", "ANCHOR", "DECK LT", "COURTESY", "SPOT", "UNDERWATER LT"], rh: ["LIGHTS"], sub: "1 row of 6" },
       { th: "diamonds", n: 7, p: "f7", split: 4, lab: ["NAV", "ANCHOR", "DECK LT", "COURTESY", "BILGE", "LIVEWELL", "AERATOR"], rh: ["LIGHTS", "PUMPS"], sub: "4 over 3" },
-      { th: "michigan", n: 8, p: "f8", split: 4, lab: ["NAV", "ANCHOR", "DECK LT", "COURTESY", "BILGE", "LIVEWELL", "AERATOR", "PUMP"], rh: ["LIGHTS", "PUMPS"], sub: "4 + 4" },
-      { th: "racing", n: 12, p: "f12", split: 6, lab: ["NAV", "ANCHOR", "DECK LT", "COURTESY", "HORN", "WIPER", "BILGE", "LIVEWELL", "AERATOR", "PUMP", "SPOT", "BAIT WELL"], rh: ["LIGHTS", "PUMPS"], sub: "2 rows of 6" },
-      { th: "checker", n: 16, p: "f16", split: 8, lab: ["NAV", "ANCHOR", "DECK LT", "COURTESY", "HORN", "WIPER", "BILGE", "LIVEWELL", "AERATOR", "PUMP", "SPOT", "BAIT WELL", "ACC", "TROLL", "STEREO", "USB"], rh: ["LIGHTS", "PUMPS"], sub: "2 rows of 8" },
-      { th: "hotrod", n: 4, p: "f4sq", split: 0, lab: ["NAV", "ANCHOR", "BILGE", "LIVEWELL"], rh: ["LIGHTS", "WATER"], sub: "2 + 2" },
-      { th: "waves", n: 6, p: "f6", split: 0, lab: ["NAV", "ANCHOR", "BILGE", "LIVEWELL", "AERATOR", "PUMP"], rh: ["LIGHTS"], sub: "1 row of 6" },
-      { th: "rivets", n: 7, p: "f7", split: 3, lab: ["NAV", "ANCHOR", "DECK LT", "COURTESY", "BILGE", "LIVEWELL", "AERATOR"], rh: ["PUMPS", "LIGHTS"], sub: "3 over 4" },
-      { th: "triple", n: 8, p: "f8", split: 4, lab: ["NAV", "ANCHOR", "DECK LT", "COURTESY", "BILGE", "LIVEWELL", "AERATOR", "PUMP"], rh: ["LIGHTS", "PUMPS"], sub: "4 + 4" },
-      { th: "greek", n: 12, p: "f12", split: 6, lab: ["NAV", "ANCHOR", "DECK LT", "COURTESY", "HORN", "WIPER", "BILGE", "LIVEWELL", "AERATOR", "PUMP", "SPOT", "BAIT WELL"], rh: ["LIGHTS", "PUMPS"], sub: "2 rows of 6" },
-      { th: "speedline", n: 16, p: "f16", split: 8, lab: ["NAV", "ANCHOR", "DECK LT", "COURTESY", "HORN", "WIPER", "BILGE", "LIVEWELL", "AERATOR", "PUMP", "SPOT", "BAIT WELL", "ACC", "TROLL", "STEREO", "USB"], rh: ["LIGHTS", "PUMPS"], sub: "2 rows of 8" },
-      { th: "nautical", n: 6, p: "f6", split: 3, lab: ["NAV", "ANCHOR", "BILGE", "LIVEWELL", "AERATOR", "PUMP"], rh: ["LIGHTS", "WATER"], sub: "2 rows of 3" },
-      { th: "dashline", n: 6, p: "f6", split: 6, lab: ["NAV", "ANCHOR", "BILGE", "LIVEWELL", "AERATOR", "PUMP"], rh: [""], sub: "1 row of 6" },
+      { th: "michigan", n: 8, p: "f8", split: 4, lab: ["NAV", "ANCHOR", "DECK LT", "COURTESY", "BILGE", "LIVEWELL", "AERATOR", "BAIT WELL"], rh: ["LIGHTS", "PUMPS"], sub: "4 + 4" },
+      { th: "racing", n: 12, p: "f12", split: 6, lab: ["NAV", "ANCHOR", "DECK LT", "COURTESY", "SPOT", "UNDERWATER LT", "BILGE", "LIVEWELL", "AERATOR", "BAIT WELL", "PUMP", "BLOWER"], rh: ["LIGHTS", "PUMPS"], sub: "2 rows of 6" },
+      { th: "checker", n: 16, p: "f16", split: 8, lab: ["NAV", "ANCHOR", "DECK LT", "COURTESY", "SPOT", "UNDERWATER LT", "BILGE", "LIVEWELL", "AERATOR", "BAIT WELL", "PUMP", "BLOWER", "HORN", "WIPER", "STEREO", "USB"], rh: ["", ""], sub: "2 rows of 8" },
+      { th: "hotrod", n: 4, p: "f4sq", split: 0, lab: ["NAV", "ANCHOR", "BILGE", "LIVEWELL"], rh: ["LIGHTS", "PUMPS"], sub: "2 + 2" },
+      { th: "waves", n: 6, p: "f6", split: 0, lab: ["NAV", "ANCHOR", "DECK LT", "COURTESY", "SPOT", "UNDERWATER LT"], rh: ["LIGHTS"], sub: "1 row of 6" },
+      { th: "rivets", n: 7, p: "f7", split: 3, lab: ["NAV", "ANCHOR", "DECK LT", "BILGE", "LIVEWELL", "AERATOR", "BAIT WELL"], rh: ["LIGHTS", "PUMPS"], sub: "3 over 4" },
+      { th: "triple", n: 8, p: "f8", split: 4, lab: ["NAV", "ANCHOR", "DECK LT", "COURTESY", "BILGE", "LIVEWELL", "AERATOR", "BAIT WELL"], rh: ["LIGHTS", "PUMPS"], sub: "4 + 4" },
+      { th: "greek", n: 12, p: "f12", split: 6, lab: ["NAV", "ANCHOR", "DECK LT", "COURTESY", "SPOT", "UNDERWATER LT", "BILGE", "LIVEWELL", "AERATOR", "BAIT WELL", "PUMP", "BLOWER"], rh: ["LIGHTS", "PUMPS"], sub: "2 rows of 6" },
+      { th: "speedline", n: 16, p: "f16", split: 8, lab: ["NAV", "ANCHOR", "DECK LT", "COURTESY", "SPOT", "UNDERWATER LT", "BILGE", "LIVEWELL", "AERATOR", "BAIT WELL", "PUMP", "BLOWER", "HORN", "WIPER", "STEREO", "USB"], rh: ["", ""], sub: "2 rows of 8" },
+      { th: "nautical", n: 6, p: "f6", split: 3, lab: ["NAV", "ANCHOR", "DECK LT", "BILGE", "LIVEWELL", "AERATOR"], rh: ["LIGHTS", "PUMPS"], sub: "2 rows of 3" },
+      { th: "dashline", n: 6, p: "f6", split: 6, lab: ["NAV", "ANCHOR", "DECK LT", "COURTESY", "SPOT", "UNDERWATER LT"], rh: ["LIGHTS"], sub: "1 row of 6" },
       { th: "porthole", n: 7, p: "f7", split: 4, lab: ["NAV", "ANCHOR", "DECK LT", "COURTESY", "BILGE", "LIVEWELL", "AERATOR"], rh: ["LIGHTS", "PUMPS"], sub: "4 over 3" },
-      { th: "sunburst", n: 8, p: "f8", split: 4, lab: ["NAV", "ANCHOR", "DECK LT", "COURTESY", "BILGE", "LIVEWELL", "AERATOR", "PUMP"], rh: ["LIGHTS", "PUMPS"], sub: "4 + 4" },
-      { th: "twinflame", n: 12, p: "f12", split: 6, lab: ["NAV", "ANCHOR", "DECK LT", "COURTESY", "HORN", "WIPER", "BILGE", "LIVEWELL", "AERATOR", "PUMP", "SPOT", "BAIT WELL"], rh: ["LIGHTS", "PUMPS"], sub: "2 rows of 6" },
-      { th: "arrows", n: 4, p: "f4sq", split: 0, lab: ["NAV", "ANCHOR", "BILGE", "LIVEWELL"], rh: ["LIGHTS", "WATER"], sub: "2 + 2" },
-      { th: "tactical", n: 6, p: "f6", split: 3, lab: ["NAV", "ANCHOR", "BILGE", "LIVEWELL", "AERATOR", "PUMP"], rh: ["LIGHTS", "WATER"], sub: "2 rows of 3" },
+      { th: "sunburst", n: 8, p: "f8", split: 4, lab: ["NAV", "ANCHOR", "DECK LT", "COURTESY", "BILGE", "LIVEWELL", "AERATOR", "BAIT WELL"], rh: ["LIGHTS", "PUMPS"], sub: "4 + 4" },
+      { th: "twinflame", n: 12, p: "f12", split: 6, lab: ["NAV", "ANCHOR", "DECK LT", "COURTESY", "SPOT", "UNDERWATER LT", "BILGE", "LIVEWELL", "AERATOR", "BAIT WELL", "PUMP", "BLOWER"], rh: ["LIGHTS", "PUMPS"], sub: "2 rows of 6" },
+      { th: "arrows", n: 4, p: "f4sq", split: 0, lab: ["NAV", "ANCHOR", "BILGE", "LIVEWELL"], rh: ["LIGHTS", "PUMPS"], sub: "2 + 2" },
+      { th: "tactical", n: 6, p: "f6", split: 3, lab: ["NAV", "ANCHOR", "DECK LT", "BILGE", "LIVEWELL", "AERATOR"], rh: ["LIGHTS", "PUMPS"], sub: "2 rows of 3" },
       { th: "zigzag", n: 7, p: "f7", split: 4, lab: ["NAV", "ANCHOR", "DECK LT", "COURTESY", "BILGE", "LIVEWELL", "AERATOR"], rh: ["LIGHTS", "PUMPS"], sub: "4 over 3, staggered" },
-      { th: "laurel", n: 8, p: "f8", split: 4, lab: ["NAV", "ANCHOR", "DECK LT", "COURTESY", "BILGE", "LIVEWELL", "AERATOR", "PUMP"], rh: ["LIGHTS", "PUMPS"], sub: "4 + 4" },
-      { th: "decoluxe", n: 12, p: "f12", split: 6, lab: ["NAV", "ANCHOR", "DECK LT", "COURTESY", "HORN", "WIPER", "BILGE", "LIVEWELL", "AERATOR", "PUMP", "SPOT", "BAIT WELL"], rh: ["LIGHTS", "PUMPS"], sub: "2 rows of 6" },
-      { th: "classic", n: 4, p: "f4sq", split: 0, lab: ["NAV", "ANCHOR", "BILGE", "LIVEWELL"], rh: ["LIGHTS", ""], sub: "1 row of 4" },
-      { th: "varsity", n: 8, p: "f8", split: 4, lab: ["NAV", "ANCHOR", "DECK LT", "COURTESY", "BILGE", "LIVEWELL", "AERATOR", "PUMP"], rh: ["LIGHTS", "PUMPS"], sub: "4 + 4" },
-      { th: "harbor", n: 7, p: "f7", split: 3, lab: ["NAV", "ANCHOR", "DECK LT", "COURTESY", "BILGE", "LIVEWELL", "AERATOR"], rh: ["PUMPS", "LIGHTS"], sub: "3 over 4" },
-      { th: "scrollwork", n: 8, p: "f8", split: 4, lab: ["NAV", "ANCHOR", "DECK LT", "COURTESY", "BILGE", "LIVEWELL", "AERATOR", "PUMP"], rh: ["LIGHTS", "PUMPS"], sub: "4 + 4" },
-      { th: "deco", n: 6, p: "f6", split: 3, lab: ["NAV", "ANCHOR", "BILGE", "LIVEWELL", "AERATOR", "PUMP"], rh: ["LIGHTS", "WATER"], sub: "2 rows of 3" },
-      { th: "gauge", n: 6, p: "f6", split: 3, lab: ["NAV", "ANCHOR", "BILGE", "LIVEWELL", "AERATOR", "PUMP"], rh: ["LIGHTS", "PUMPS"], sub: "2 rows of 3" },
+      { th: "laurel", n: 8, p: "f8", split: 4, lab: ["NAV", "ANCHOR", "DECK LT", "COURTESY", "BILGE", "LIVEWELL", "AERATOR", "BAIT WELL"], rh: ["LIGHTS", "PUMPS"], sub: "4 + 4" },
+      { th: "decoluxe", n: 12, p: "f12", split: 6, lab: ["NAV", "ANCHOR", "DECK LT", "COURTESY", "SPOT", "UNDERWATER LT", "BILGE", "LIVEWELL", "AERATOR", "BAIT WELL", "PUMP", "BLOWER"], rh: ["LIGHTS", "PUMPS"], sub: "2 rows of 6" },
+      { th: "classic", n: 4, p: "f4sq", split: 0, lab: ["NAV", "ANCHOR", "DECK LT", "COURTESY"], rh: ["LIGHTS"], sub: "1 row of 4" },
+      { th: "varsity", n: 8, p: "f8", split: 4, lab: ["NAV", "ANCHOR", "DECK LT", "COURTESY", "BILGE", "LIVEWELL", "AERATOR", "BAIT WELL"], rh: ["LIGHTS", "PUMPS"], sub: "4 + 4" },
+      { th: "harbor", n: 7, p: "f7", split: 3, lab: ["NAV", "ANCHOR", "DECK LT", "BILGE", "LIVEWELL", "AERATOR", "BAIT WELL"], rh: ["LIGHTS", "PUMPS"], sub: "3 over 4" },
+      { th: "scrollwork", n: 8, p: "f8", split: 4, lab: ["NAV", "ANCHOR", "DECK LT", "COURTESY", "BILGE", "LIVEWELL", "AERATOR", "BAIT WELL"], rh: ["LIGHTS", "PUMPS"], sub: "4 + 4" },
+      { th: "deco", n: 6, p: "f6", split: 3, lab: ["NAV", "ANCHOR", "DECK LT", "BILGE", "LIVEWELL", "AERATOR"], rh: ["LIGHTS", "PUMPS"], sub: "2 rows of 3" },
+      { th: "gauge", n: 6, p: "f6", split: 3, lab: ["NAV", "ANCHOR", "DECK LT", "BILGE", "LIVEWELL", "AERATOR"], rh: ["LIGHTS", "PUMPS"], sub: "2 rows of 3" },
       { th: "column", n: 4, p: "custom", split: 0, lab: ["NAV", "ANCHOR", "BILGE", "LIVEWELL"], rh: ["", "", ""], sub: "1 column of 4" },
-      { th: "minimal", n: 4, p: "f4sq", split: 0, lab: ["NAV", "ANCHOR", "BILGE", "LIVEWELL"], rh: ["LIGHTS", "WATER"], sub: "2 + 2" },
+      { th: "minimal", n: 4, p: "f4sq", split: 0, lab: ["NAV", "ANCHOR", "BILGE", "LIVEWELL"], rh: ["LIGHTS", "PUMPS"], sub: "2 + 2" },
     ];
     var TRIM_NAMES = { none: "None", ring: "Single ring", ring2: "Double ring", gauge: "Gauge bezel with ticks", hex: "Hex nut", rope: "Rope ring", scallop: "Scalloped ring", shield: "Badge shield", flame: "Flame-tip swoosh", diamond: "Diamond", square: "Rounded square", ticks: "Corner ticks" };
     var BORDER_NAMES = { none: "None", single: "Single line", double: "Double line", scroll: "Hot rod scrolls", knots: "Double line, corner loops", deco: "Art deco corners", rope: "Rope border", swoosh: "Speed swooshes", flame: "Flame licks",
@@ -612,7 +612,30 @@
 
     /* ---------- state ---------- */
     var labels = [], rowHeads = [];
-    var LABEL_POOL = ["Nav", "Anchor", "Bilge", "Livewell", "Aerator", "Pump", "Deck Lt", "Courtesy", "Horn", "Wiper", "Spot", "Bait Well", "Acc", "Troll", "Stereo", "USB", "Underwater Lt", "Blower"];
+    var LABEL_POOL = ["Nav", "Anchor", "Deck Lt", "Courtesy", "Spot", "Underwater Lt", "Bilge", "Livewell", "Aerator", "Bait Well", "Pump", "Blower", "Horn", "Wiper", "Stereo", "USB", "Acc", "Troll"];
+    var LABEL_GROUP = { "NAV": "lights", "ANCHOR": "lights", "DECK LT": "lights", "COURTESY": "lights", "SPOT": "lights", "UNDERWATER LT": "lights",
+      "BILGE": "pumps", "LIVEWELL": "pumps", "AERATOR": "pumps", "BAIT WELL": "pumps", "PUMP": "pumps", "BLOWER": "pumps",
+      "HORN": "acc", "WIPER": "acc", "STEREO": "acc", "USB": "acc", "ACC": "acc", "TROLL": "acc" };
+    var GROUP_HEAD = { lights: "Lights", pumps: "Pumps", acc: "Accessories" };
+    var headsAuto = true;
+    /* pick each row header from the switches in that row: Lights, Pumps or Accessories when they all belong together,
+       otherwise no header. Headers the customer typed or cleared are left alone. */
+    function autoHeads(counts) {
+      if (!headsAuto) return;
+      var idx = 0, i, j;
+      for (i = 0; i < counts.length; i++) {
+        var grp = null, mixed = false, any = false;
+        for (j = 0; j < counts[i]; j++, idx++) {
+          var lb = (labels[idx] || "").trim().toUpperCase().replace(/\s+/g, " ");
+          if (!lb) continue;
+          any = true;
+          var g = LABEL_GROUP[lb];
+          if (!g) { mixed = true; continue; }
+          if (grp === null) grp = g; else if (grp !== g) mixed = true;
+        }
+        rowHeads[i] = (any && !mixed && grp) ? GROUP_HEAD[grp] : "";
+      }
+    }
     /* give newly added switches a realistic boat label that isn't already used */
     function fillNewLabels(from, to) {
       var used = {}, i, j;
@@ -1876,11 +1899,12 @@
     /* ---------- render ---------- */
     function render(forceRebuild) {
       var s = readState();
+      if (headsAuto) { var r0 = rowsFor(s); autoHeads(layoutFor(s, r0).counts); s = readState(); }
       var td = typeDims(s);
       var res = buildSvg(s, "m", {});
       var counts = res.layout.counts;
       var sig = counts.join(",") + "|" + s.n;
-      if (forceRebuild || sig !== lastSig) { lastSig = sig; rebuildLabels(counts); }
+      if (forceRebuild || sig !== lastSig) { lastSig = sig; autoHeads(counts); rebuildLabels(counts); }
       currentSvg = res.svg;
       $("stage").innerHTML = res.svg;
       $("dims").textContent = f2(s.w) + " x " + f2(s.h) + " in  (" + Math.round(s.w * MM) + " x " + Math.round(s.h * MM) + " mm)";
@@ -1939,7 +1963,7 @@
       $("side").value = d.side ? "side" : "up";
       if (d.st) $("stype").value = d.st;
       $("title").value = d.title || "";
-      labels = (d.lab || []).slice(); rowHeads = (d.rh || []).slice();
+      labels = (d.lab || []).slice(); rowHeads = (d.rh || []).slice(); headsAuto = false;
       var rd = document.querySelector("input[name='holes'][value='" + (d.holes === "reuse" ? "reuse" : "new") + "']"); if (rd) rd.checked = true;
       if (d.hc) $("hc").value = d.hc;
       if (d.hh != null) $("hh").value = d.hh;
@@ -2040,7 +2064,7 @@
       if (byId(PRESETS, g.p).custom) { $("cw").value = st.w; $("ch").value = st.h; }
       $("count").value = g.n;
       $("lay").value = st.lay;
-      labels = g.lab.slice(); rowHeads = g.rh.slice();
+      labels = g.lab.slice(); rowHeads = g.rh.slice(); headsAuto = true;
       fillSplit();
       $("split").value = String(g.split || 0); if ($("split").selectedIndex < 0) $("split").value = "0";
       lastSig = "";
@@ -2090,7 +2114,7 @@
     $("lc").innerHTML = swatches("lc", THEMES[0].lc);
     $("preset").value = "f4";    $("count").value = 4;
     fillSplit();
-    labels = ["Nav", "Anchor", "Bilge", "Livewell"]; rowHeads = ["Lights", "Water"];
+    labels = ["Nav", "Anchor", "Bilge", "Livewell"]; rowHeads = ["Lights", "Pumps"];
     $("side").value = "up";
     $("title").value = "";
     applyTheme(THEMES[0].id);
@@ -2108,7 +2132,7 @@
     $("dz-form").addEventListener("input", function (e) {
       var t = e.target;
       if (t.hasAttribute("data-lab")) labels[parseInt(t.getAttribute("data-lab"), 10)] = t.value;
-      else if (t.hasAttribute("data-rh")) rowHeads[parseInt(t.getAttribute("data-rh"), 10)] = t.value;
+      else if (t.hasAttribute("data-rh")) { rowHeads[parseInt(t.getAttribute("data-rh"), 10)] = t.value; headsAuto = false; }
       else if (t.tagName !== "INPUT" && t.tagName !== "TEXTAREA") return;
       if (t.type === "radio" || t.id === "name" || t.id === "email" || t.id === "phone" || t.id === "boat" || t.id === "notes" || t.id === "company") return;
       render(false);
