@@ -401,7 +401,7 @@
       { id: "racing", name: "Racing Stripes", pc: "black", ac: "red", lc: "white", labels: "below", plate: null, tfill: "T", tbg: "A", gap: 0.15,
         note: "Bold stripes run across the panel, with the labels set in the wide stripe." },
       { id: "tactical", name: "Tactical", pc: "black", ac: "gray", lc: "tan", labels: "below", plate: null, tfill: "T", stencil: true, shape: "chamfer", holeIns: 0.44, gap: 0.1,
-        note: "Cut corners, hex bezels and stencil-style lettering." },
+        note: "Cut corners, hex bezels and bold, wide-spaced lettering." },
       { id: "topo", name: "Topo", pc: "blue", ac: "tan", lc: "white", labels: "below", plate: "P", tfill: "T", hdr: "pill", gap: 0.12,
         note: "Raised contour lines across the panel, with a solid pad behind each switch and label." },
       { id: "flag", name: "Stars & Stripes", pc: "blue", ac: "red", lc: "white", labels: "below", plate: null, tfill: "T", gap: 0.1,
@@ -1048,7 +1048,7 @@
           o += pill(px, py, pw, ph, C[th.plate], th.plateR === undefined ? ph / 2 : th.plateR);
         }
         var fill = th.tfill === "P" ? P : T, extra = "";
-        if (th.stencil) {
+        if (false && th.stencil) {
           var mid = C.pre + "st" + q.idx, mx = q.anchor === "start" ? q.lx - 0.05 : q.lx - tw / 2 - 0.1;
           o += '<mask id="' + mid + '" maskUnits="userSpaceOnUse" x="' + f2(mx) + '" y="' + f2(q.ly - capH - 0.1) + '" width="' + f2(tw + 0.25) + '" height="' + f2(capH + 0.2) + '">' +
                '<rect x="' + f2(mx) + '" y="' + f2(q.ly - capH - 0.1) + '" width="' + f2(tw + 0.25) + '" height="' + f2(capH + 0.2) + '" fill="#fff"/>' +
