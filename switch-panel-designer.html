@@ -2045,7 +2045,21 @@
 
     /* ---------- gallery ---------- */
     var LBL_UP = function (a) { return a.slice(); };
+    /* gallery pictures get the same automatic row headers as the loaded design */
+    function galHeads(st) {
+      var saveL = labels, saveH = rowHeads, saveA = headsAuto, out;
+      labels = st.lab.slice(); rowHeads = st.rh.slice(); headsAuto = true;
+      try { autoHeads(layoutFor(st, rowsFor(st)).counts); out = rowHeads.slice(); } catch (e) { out = st.rh.slice(); }
+      labels = saveL; rowHeads = saveH; headsAuto = saveA;
+      return out;
+    }
     function galState(g) {
+      var th = byId(THEMES, g.th), p = byId(PRESETS, g.p);
+      var st = galStateRaw(g);
+      st.rh = galHeads(st);
+      return st;
+    }
+    function galStateRaw(g) {
       var th = byId(THEMES, g.th), p = byId(PRESETS, g.p);
       return { p: g.p, w: p.custom ? (th.w || 6) : p.w, h: p.custom ? (th.h || 4) : p.h, n: g.n, lay: th.lay, side: false, st: SWITCH_TYPES[0].id, title: "",
                lab: LBL_UP(g.lab), rh: g.rh.slice(), holes: "new", hc: 4, hh: 4, hv: 2.5, hox: null, hoy: null, split: g.split,
