@@ -93,6 +93,24 @@
     .dz-swatches input:checked + .dz-chip { border-color: var(--gold); color: var(--ivory); background: var(--gold-soft); }
     .dz-swatches input:focus-visible + .dz-chip { outline: 1px dotted var(--ivory); outline-offset: 2px; }
     .dz-l--top { margin-top: 1rem !important; }
+    .dz-emblems { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
+    .dz-emblems label { position: relative; cursor: pointer; display: block; }
+    .dz-emblems input { position: absolute; opacity: 0; pointer-events: none; }
+    .dz-emblems .dz-emb { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.3rem; min-height: 4.6rem; padding: 0.45rem 0.3rem; border: 2px solid var(--line); border-radius: 5px; color: var(--ivory-dim); font-size: 0.78rem; text-align: center; line-height: 1.15; }
+    .dz-emblems .dz-emb svg { width: 2.1rem; height: 2.1rem; display: block; }
+    .dz-emblems .dz-emb b { font-weight: 500; }
+    .dz-emblems .dz-emb .dz-embnone { width: 2.1rem; height: 2.1rem; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; opacity: 0.7; }
+    .dz-emblems input:checked + .dz-emb { border-color: var(--gold); background: var(--gold-soft); color: var(--ivory); }
+    .dz-emblems input:focus-visible + .dz-emb { outline: 1px dotted var(--ivory); outline-offset: 2px; }
+    .dz-customlogo { margin-top: 0.8rem; padding: 0.8rem; border: 1px solid var(--line); border-radius: 5px; }
+    .dz-customlogo input[type="file"] { display: block; width: 100%; margin-top: 0.3rem; color: var(--ivory-dim); font-size: 0.9rem; }
+    .dz-logoctl { display: flex; align-items: center; gap: 1rem; margin-top: 0.7rem; flex-wrap: wrap; }
+    .dz-logoctl label { display: flex; align-items: center; gap: 0.5rem; font-size: 0.92rem; color: var(--ivory-dim); }
+    .dz-logoctl input[type="range"] { width: 9rem; accent-color: var(--gold); }
+    .dz-logoctl .dz-inv input { width: 1.1rem; height: 1.1rem; accent-color: var(--gold); }
+    .dz-cprev { margin-top: 0.7rem; background: #151515; border: 1px dashed var(--line); border-radius: 4px; padding: 0.4rem; }
+    .dz-cprev:empty { display: none; }
+    .dz-cprev svg { display: block; width: 100%; height: 5.5rem; }
     .dz-sub { margin: 0.7rem 0 0.35rem; font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ivory-mute); }
     .dz-adv { margin-top: 1.1rem; border-top: 1px solid var(--line); padding-top: 0.8rem; }
     .dz-adv summary { cursor: pointer; color: var(--gold); font-size: 0.95rem; padding: 0.2rem 0; }
@@ -264,18 +282,25 @@
               <p class="dz-sub">Lettering and logo</p>
               <div class="dz-swatches" id="lc"></div>
               <p class="dz-help" id="colorNote"></p>
-              <p class="dz-l dz-l--top">Logo or icon</p>
-              <div class="dz-chips" role="radiogroup" aria-label="Logo">
-                <label><input type="radio" name="logo" value="none"><span>None</span></label>
-                <label><input type="radio" name="logo" value="pifer"><span>Pifer logo</span></label>
-                <label><input type="radio" name="logo" value="brand"><span>Boat brand text</span></label>
-                <label><input type="radio" name="logo" value="anchor"><span>Anchor icon</span></label>
-              </div>
+              <p class="dz-l dz-l--top">Emblem</p>
+              <p class="dz-help">Choose what goes in the emblem spot at the bottom of the panel, or take it off. Each design theme starts with its own emblem, and you can change it for any theme.</p>
+              <div class="dz-emblems" id="emblems" role="radiogroup" aria-label="Emblem"></div>
               <div id="brandWrap" hidden>
                 <label class="dz-l" for="brand">Boat brand or name</label>
                 <input id="brand" type="text" maxlength="18" placeholder="e.g. LUND" autocomplete="off">
               </div>
-              <p class="dz-help">Want your boat brand&rsquo;s logo? Mention it in the notes.</p>
+              <div id="customWrap" class="dz-customlogo" hidden>
+                <label class="dz-l" for="logoFile">Choose your logo file (PNG, JPG or SVG)</label>
+                <input id="logoFile" type="file" accept="image/png,image/jpeg,image/svg+xml,.png,.jpg,.jpeg,.svg">
+                <div class="dz-logoctl">
+                  <label for="logoDetail">Detail <input id="logoDetail" type="range" min="30" max="225" step="1" value="128"></label>
+                  <label class="dz-inv"><input id="logoInvert" type="checkbox"> Invert</label>
+                </div>
+                <div class="dz-cprev" id="customPrev"></div>
+                <p class="dz-help" id="customMsg">Your picture is turned into simple single-color art so it can be made. The panel shows that simplified version. Use Detail and Invert to adjust it.</p>
+                <p class="dz-help">After you submit, email your logo file to <a href="mailto:piferproductions@gmail.com">piferproductions&#64;gmail.com</a> with your name so we can match it to your panel.</p>
+              </div>
+              <p class="dz-help">Want your boat brand&rsquo;s logo? Upload it above, or mention it in the notes.</p>
               <details class="dz-adv">
                 <summary>More options</summary>
                 <p class="dz-l">Label placement</p>
@@ -421,7 +446,8 @@
     var GROUP_NAMES = { none: "None", divider: "Two groups, divider line", frames: "Two groups, each framed", frame: "One frame around the row", rest: "Frame the lower rows" };
     var LABSTYLE_NAMES = { plain: "Plain", rule: "Underlined", plaque: "Plaque", tag: "Outlined tag" };
     var LAYOUT_NAMES = { rows: "Rows", staggered: "Staggered", grid: "Grid", column: "Single column" };
-    var LOGO_NAMES = { none: "None", pifer: "Pifer logo", brand: "Boat brand text", anchor: "Anchor icon" };
+    var LOGO_NAMES = { none: "None", pifer: "Pifer logo", brand: "Boat brand text", anchor: "Anchor", mitten: "Michigan mitten", wheel: "Ship's wheel", compass: "Compass star", oars: "Crossed oars", custom: "Custom logo (uploaded)" };
+    var EMBLEM_ORDER = ["none", "pifer", "anchor", "mitten", "wheel", "compass", "oars", "brand", "custom"];
 
     /* Josh's real one-color PIFER walleye logo (vector), drawn in the lettering color. Do not replace with a drawn fish. */
     var LOGO_VIEWBOX = [1.85, 5.13, 71.33997803, 26.54000549];
@@ -520,9 +546,21 @@
     function colorOf(id) { return byId(COLORS, id); }
     function themeOf(s) { return byId(THEMES, s.th); }
     function defaultLettering(pcId) { return colorOf(pcId).dark ? "white" : "black"; }
-    function wantsLogo(s) { return s.logo === "pifer" || s.logo === "brand" || s.logo === "anchor"; }
-    function markW(s) { return s.logo === "pifer" ? logoSize(s).w : s.logo === "anchor" ? 0.62 : brandPlate(s).w; }
-    function markH(s) { return s.logo === "pifer" ? logoSize(s).h : s.logo === "anchor" ? 0.68 : brandPlate(s).h; }
+    function wantsLogo(s) { return s.logo !== "none" && !!LOGO_NAMES[s.logo] && !(s.logo === "custom" && !customArt); }
+    function markH(s) {
+      var side = s.h < 3.05, h;
+      if (s.logo === "pifer") return logoSize(s).h;
+      if (s.logo === "brand") return brandPlate(s).h;
+      h = side ? 0.62 : 0.78;
+      if (s.logo === "custom" && customArt && customArt.w / customArt.h > 1.6) h *= 0.8;
+      return h;
+    }
+    function markW(s) {
+      if (s.logo === "pifer") return logoSize(s).w;
+      if (s.logo === "brand") return brandPlate(s).w;
+      var w = markH(s) * emblemAspect(s.logo);
+      return Math.min(w, s.w * 0.42, 2.6);
+    }
     /* Short panels (strips) put the logo at the right end instead of along the bottom. */
     function sideLogo(s) { return wantsLogo(s) && s.h < 3.05; }
     function sideBand(s) {
@@ -684,6 +722,190 @@
       return o + "</g>";
     }
 
+    /* Emblem symbols. Bold shapes only, drawn in the lettering color. The Michigan mitten is the Lower Peninsula from the
+       real U.S. Census land boundary, simplified (Douglas-Peucker) so it stays bold and easy to make. */
+    var EMBLEMS = {
+      anchor: { vb: [0, 0, 100, 110], d: '<g fill="none" stroke="C" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><circle cx="50" cy="15" r="9"/><path d="M50,24V96"/><path d="M29,40H71"/><path d="M17,66C19,90 37,98 50,98C63,98 81,90 83,66"/></g><g fill="C"><polygon points="3,70 31,70 17,46"/><polygon points="69,70 97,70 83,46"/></g>' },
+      mitten: { vb: [0, 0, 541, 701], d: '<path fill="C" transform="translate(-441 -293)" d="M441,989L469,962L512,863L515,782L476,668L489,631L479,592L509,542L511,482L531,473L534,445L566,437L598,392L585,455L592,469L606,430L600,472L619,382L675,360L651,336L672,306L664,297L698,293L761,319L776,343L850,367L878,424L863,415L853,428L877,479L869,543L844,559L839,593L806,603L793,645L826,674L870,622L861,616L914,590L942,603L982,779L969,842L949,857L955,831L934,835L854,994Z"/>' },
+      wheel: { vb: [0, 0, 100, 100], d: '<g fill="none" stroke="#fff" stroke-width="9"><circle cx="50" cy="50" r="31"/><circle cx="50" cy="50" r="9"/></g><g fill="#fff"><line x1="57.0" y1="50.0" x2="81.0" y2="50.0" stroke="#fff" stroke-width="8" stroke-linecap="butt"/><line x1="54.9" y1="54.9" x2="71.9" y2="71.9" stroke="#fff" stroke-width="8" stroke-linecap="butt"/><line x1="50.0" y1="57.0" x2="50.0" y2="81.0" stroke="#fff" stroke-width="8" stroke-linecap="butt"/><line x1="45.1" y1="54.9" x2="28.1" y2="71.9" stroke="#fff" stroke-width="8" stroke-linecap="butt"/><line x1="43.0" y1="50.0" x2="19.0" y2="50.0" stroke="#fff" stroke-width="8" stroke-linecap="butt"/><line x1="45.1" y1="45.1" x2="28.1" y2="28.1" stroke="#fff" stroke-width="8" stroke-linecap="butt"/><line x1="50.0" y1="43.0" x2="50.0" y2="19.0" stroke="#fff" stroke-width="8" stroke-linecap="butt"/><line x1="54.9" y1="45.1" x2="71.9" y2="28.1" stroke="#fff" stroke-width="8" stroke-linecap="butt"/><line x1="83.0" y1="50.0" x2="96.0" y2="50.0" stroke="#fff" stroke-width="9" stroke-linecap="round"/><line x1="73.3" y1="73.3" x2="82.5" y2="82.5" stroke="#fff" stroke-width="9" stroke-linecap="round"/><line x1="50.0" y1="83.0" x2="50.0" y2="96.0" stroke="#fff" stroke-width="9" stroke-linecap="round"/><line x1="26.7" y1="73.3" x2="17.5" y2="82.5" stroke="#fff" stroke-width="9" stroke-linecap="round"/><line x1="17.0" y1="50.0" x2="4.0" y2="50.0" stroke="#fff" stroke-width="9" stroke-linecap="round"/><line x1="26.7" y1="26.7" x2="17.5" y2="17.5" stroke="#fff" stroke-width="9" stroke-linecap="round"/><line x1="50.0" y1="17.0" x2="50.0" y2="4.0" stroke="#fff" stroke-width="9" stroke-linecap="round"/><line x1="73.3" y1="26.7" x2="82.5" y2="17.5" stroke="#fff" stroke-width="9" stroke-linecap="round"/></g>' },
+      compass: { vb: [0, 0, 100, 100], d: '<polygon fill="#fff" points="50.0,2.0 55.4,37.1 68.4,31.6 62.9,44.6 98.0,50.0 62.9,55.4 68.4,68.4 55.4,62.9 50.0,98.0 44.6,62.9 31.6,68.4 37.1,55.4 2.0,50.0 37.1,44.6 31.6,31.6 44.6,37.1"/>' },
+      oars: { vb: [0, 0, 100, 100], d: '<g transform="translate(50 52) rotate(36)" fill="#fff"><rect x="-4.5" y="-22" width="9" height="68" rx="4"/><path d="M0,-50 C-11,-50 -14,-40 -13,-30 C-12,-22 -7,-18 -4.5,-16 L4.5,-16 C7,-18 12,-22 13,-30 C14,-40 11,-50 0,-50 Z"/><rect x="-7" y="40" width="14" height="8" rx="3"/></g><g transform="translate(50 52) rotate(-36)" fill="#fff"><rect x="-4.5" y="-22" width="9" height="68" rx="4"/><path d="M0,-50 C-11,-50 -14,-40 -13,-30 C-12,-22 -7,-18 -4.5,-16 L4.5,-16 C7,-18 12,-22 13,-30 C14,-40 11,-50 0,-50 Z"/><rect x="-7" y="40" width="14" height="8" rx="3"/></g>' }
+    };
+    /* aspect ratio (w / h) of each emblem */
+    function emblemAspect(id) {
+      if (id === "pifer") return 1 / LOGO_RATIO;
+      if (id === "custom") return customArt ? customArt.w / customArt.h : 1.4;
+      if (EMBLEMS[id]) return EMBLEMS[id].vb[2] / EMBLEMS[id].vb[3];
+      return 1;
+    }
+    function emblemSvg(id, cx, top, w, h, color) {
+      var e = EMBLEMS[id], o;
+      if (id === "custom") {
+        if (!customArt) return "";
+        return '<svg x="' + f2(cx - w / 2) + '" y="' + f2(top) + '" width="' + f2(w) + '" height="' + f2(h) + '" viewBox="' + customArt.vb + '" preserveAspectRatio="xMidYMid meet"><path fill="' + color + '" fill-rule="evenodd" d="' + customArt.d + '"/></svg>';
+      }
+      if (!e) return "";
+      o = e.d.split("C\"").join(color + "\"");
+      return '<svg x="' + f2(cx - w / 2) + '" y="' + f2(top) + '" width="' + f2(w) + '" height="' + f2(h) + '" viewBox="' + e.vb.join(" ") + '" preserveAspectRatio="xMidYMid meet">' + o + '</svg>';
+    }
+
+    /* ---------- custom logo: simplified in the browser into single-color art ---------- */
+    var customArt = null, customName = "", customImg = null;
+    function simplifyLogo() {
+      var img = customImg, msg = $("customMsg");
+      if (!img) return;
+      var maxSide = 360, sc = Math.min(1, maxSide / Math.max(img.naturalWidth || img.width, img.naturalHeight || img.height));
+      var W = Math.max(8, Math.round((img.naturalWidth || img.width) * sc)), H = Math.max(8, Math.round((img.naturalHeight || img.height) * sc));
+      var cv = document.createElement("canvas"), ctx, px, i, n = W * H;
+      cv.width = W; cv.height = H; ctx = cv.getContext("2d");
+      ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, W, H);
+      try { ctx.drawImage(img, 0, 0, W, H); } catch (e) { msg.textContent = "That file could not be read. Try a PNG or JPG."; return; }
+      var data;
+      try { px = ctx.getImageData(0, 0, W, H).data; } catch (e2) { msg.textContent = "That file could not be read. Try a PNG or JPG."; return; }
+      var thr = parseInt($("logoDetail").value, 10) || 128, inv = $("logoInvert").checked;
+      var g = new Float32Array(n), mn = 255, mx = 0;
+      for (i = 0; i < n; i++) {
+        var a = px[i * 4 + 3] / 255, lum = 0.299 * px[i * 4] + 0.587 * px[i * 4 + 1] + 0.114 * px[i * 4 + 2];
+        g[i] = lum * a + 255 * (1 - a);
+        if (g[i] < mn) mn = g[i]; if (g[i] > mx) mx = g[i];
+      }
+      /* stretch contrast a little so faint logos still separate from the background */
+      if (mx - mn > 20) for (i = 0; i < n; i++) g[i] = (g[i] - mn) * 255 / (mx - mn);
+      var bin = new Uint8Array(n);
+      for (i = 0; i < n; i++) bin[i] = (inv ? g[i] >= thr : g[i] < thr) ? 1 : 0;
+      cleanMask(bin, W, H);
+      var tr = traceMask(bin, W, H);
+      if (!tr) { customArt = null; msg.textContent = "Nothing solid was found in that picture. Move the Detail slider or try Invert."; drawCustomPreview(); render(false); return; }
+      customArt = tr;
+      msg.textContent = "Showing the simplified version of " + customName + ".";
+      drawCustomPreview();
+      render(false);
+    }
+    /* drop tiny specks and fill tiny holes */
+    function cleanMask(bin, W, H) {
+      var n = W * H, seen = new Uint8Array(n), minA = Math.max(6, Math.round(n * 0.0012)), pass, val;
+      for (pass = 0; pass < 2; pass++) {
+        val = pass === 0 ? 1 : 0;
+        seen = new Uint8Array(n);
+        for (var s = 0; s < n; s++) {
+          if (seen[s] || bin[s] !== val) continue;
+          var stack = [s], comp = [], edge = false;
+          seen[s] = 1;
+          while (stack.length) {
+            var p = stack.pop(), x = p % W, y = (p - x) / W, q;
+            comp.push(p);
+            if (x === 0 || y === 0 || x === W - 1 || y === H - 1) edge = true;
+            if (x > 0 && !seen[p - 1] && bin[p - 1] === val) { seen[p - 1] = 1; stack.push(p - 1); }
+            if (x < W - 1 && !seen[p + 1] && bin[p + 1] === val) { seen[p + 1] = 1; stack.push(p + 1); }
+            if (y > 0 && !seen[p - W] && bin[p - W] === val) { seen[p - W] = 1; stack.push(p - W); }
+            if (y < H - 1 && !seen[p + W] && bin[p + W] === val) { seen[p + W] = 1; stack.push(p + W); }
+          }
+          if (comp.length < minA && !(val === 0 && edge)) for (q = 0; q < comp.length; q++) bin[comp[q]] = 1 - val;
+        }
+      }
+    }
+    /* marching squares on the mask, chained into closed outlines, simplified, returned as one SVG path */
+    function traceMask(bin, W, H) {
+      var segs = [], x, y, k;
+      function at(xx, yy) { return (xx < 0 || yy < 0 || xx >= W || yy >= H) ? 0 : bin[yy * W + xx]; }
+      for (y = -1; y < H; y++) for (x = -1; x < W; x++) {
+        var tl = at(x, y), trr = at(x + 1, y), br = at(x + 1, y + 1), bl = at(x, y + 1);
+        var c = (tl << 3) | (trr << 2) | (br << 1) | bl;
+        if (c === 0 || c === 15) continue;
+        var T = [x + 1, y + 0.5], R = [x + 1.5, y + 1], B = [x + 1, y + 1.5], Lf = [x + 0.5, y + 1];
+        var add = function (a, b) { segs.push([a, b]); };
+        switch (c) {
+          case 1: add(Lf, B); break;
+          case 2: add(B, R); break;
+          case 3: add(Lf, R); break;
+          case 4: add(R, T); break;
+          case 5: add(Lf, T); add(R, B); break;
+          case 6: add(B, T); break;
+          case 7: add(Lf, T); break;
+          case 8: add(T, Lf); break;
+          case 9: add(T, B); break;
+          case 10: add(T, R); add(B, Lf); break;
+          case 11: add(T, R); break;
+          case 12: add(R, Lf); break;
+          case 13: add(R, B); break;
+          case 14: add(B, Lf); break;
+        }
+      }
+      if (!segs.length) return null;
+      var key = function (p) { return Math.round(p[0] * 2) + "_" + Math.round(p[1] * 2); };
+      var from = {};
+      for (k = 0; k < segs.length; k++) { var kk = key(segs[k][0]); (from[kk] = from[kk] || []).push(k); }
+      var used = new Uint8Array(segs.length), loops = [];
+      for (k = 0; k < segs.length; k++) {
+        if (used[k]) continue;
+        var loop = [segs[k][0]], cur = segs[k][1], guard = 0;
+        used[k] = 1; loop.push(cur);
+        while (guard++ < 200000) {
+          var lst = from[key(cur)] || [], nx = -1;
+          for (var j = 0; j < lst.length; j++) if (!used[lst[j]]) { nx = lst[j]; break; }
+          if (nx < 0) break;
+          used[nx] = 1; cur = segs[nx][1]; loop.push(cur);
+          if (key(cur) === key(loop[0])) break;
+        }
+        if (loop.length > 6) loops.push(loop);
+      }
+      if (!loops.length) return null;
+      var d = "", minX = 1e9, minY = 1e9, maxX = -1e9, maxY = -1e9, kept = 0;
+      for (k = 0; k < loops.length; k++) {
+        var raw = loops[k], far = 0, fd = -1, fi;
+        for (fi = 1; fi < raw.length; fi++) { var dd = (raw[fi][0] - raw[0][0]) * (raw[fi][0] - raw[0][0]) + (raw[fi][1] - raw[0][1]) * (raw[fi][1] - raw[0][1]); if (dd > fd) { fd = dd; far = fi; } }
+        var lp = simplifyPts(raw.slice(0, far + 1), 1.1).slice(0, -1).concat(simplifyPts(raw.slice(far), 1.1));
+        if (lp.length < 4) continue;
+        var area = 0;
+        for (var m = 0; m < lp.length - 1; m++) area += lp[m][0] * lp[m + 1][1] - lp[m + 1][0] * lp[m][1];
+        if (Math.abs(area) < 12) continue;
+        kept++;
+        d += "M" + r1(lp[0][0]) + "," + r1(lp[0][1]);
+        for (m = 1; m < lp.length; m++) {
+          d += "L" + r1(lp[m][0]) + "," + r1(lp[m][1]);
+          if (lp[m][0] < minX) minX = lp[m][0]; if (lp[m][0] > maxX) maxX = lp[m][0];
+          if (lp[m][1] < minY) minY = lp[m][1]; if (lp[m][1] > maxY) maxY = lp[m][1];
+        }
+        d += "Z";
+      }
+      if (!kept || maxX - minX < 2 || maxY - minY < 2) return null;
+      return { d: d, vb: r1(minX) + " " + r1(minY) + " " + r1(maxX - minX) + " " + r1(maxY - minY), w: maxX - minX, h: maxY - minY };
+    }
+    function r1(v) { return (Math.round(v * 10) / 10).toString(); }
+    function simplifyPts(p, eps) {
+      if (p.length < 3) return p;
+      var a = p[0], b = p[p.length - 1], best = 0, idx = 0, i;
+      var dx = b[0] - a[0], dy = b[1] - a[1], L = Math.sqrt(dx * dx + dy * dy) || 1e-9;
+      for (i = 1; i < p.length - 1; i++) {
+        var dist = Math.abs(dy * p[i][0] - dx * p[i][1] + b[0] * a[1] - b[1] * a[0]) / L;
+        if (dist > best) { best = dist; idx = i; }
+      }
+      if (best > eps) return simplifyPts(p.slice(0, idx + 1), eps).slice(0, -1).concat(simplifyPts(p.slice(idx), eps));
+      return [a, b];
+    }
+    function drawCustomPreview() {
+      var box = $("customPrev");
+      if (!box) return;
+      if (!customArt) { box.innerHTML = ""; return; }
+      box.innerHTML = '<svg viewBox="' + customArt.vb + '" preserveAspectRatio="xMidYMid meet" aria-label="Simplified logo"><path fill="#f2f2ee" fill-rule="evenodd" d="' + customArt.d + '"/></svg>';
+    }
+    function loadLogoFile(file) {
+      var msg = $("customMsg");
+      if (!file) return;
+      if (!/image\/(png|jpeg|svg\+xml)/.test(file.type) && !/\.(png|jpe?g|svg)$/i.test(file.name)) { msg.textContent = "Please choose a PNG, JPG or SVG file."; return; }
+      if (file.size > 12 * 1024 * 1024) { msg.textContent = "That file is too large. Please choose one under 12 MB."; return; }
+      customName = file.name;
+      var rd = new FileReader();
+      rd.onload = function () {
+        var im = new Image();
+        im.onload = function () { customImg = im; simplifyLogo(); };
+        im.onerror = function () { msg.textContent = "That file could not be read. Try a PNG or JPG."; };
+        im.src = rd.result;
+      };
+      rd.readAsDataURL(file);
+      setRadio("logo", "custom");
+    }
+
     /* ---------- logo artwork ---------- */
     function logoSvg(cx, cyTop, lw, color) {
       var vb = LOGO_VIEWBOX, lh = lw * vb[3] / vb[2];
@@ -758,8 +980,10 @@
     }
     function markSvg(s, cx, top, T, P) {
       if (s.logo === "pifer") return logoSvg(cx, top, logoSize(s).w, T);
-      if (s.logo === "anchor") return anchorSvg(cx, top, markW(s), T);
-      return brandSvg(s, cx, top, T, P);
+      if (s.logo === "brand") return brandSvg(s, cx, top, T, P);
+      var w = markW(s), h = markH(s);
+      if (s.logo === "custom" && customArt) h = w / (customArt.w / customArt.h) > h ? h : w / (customArt.w / customArt.h);
+      return emblemSvg(s.logo, cx, top + (markH(s) - h) / 2, w, h, T);
     }
 
     function hitCR(cx, cy, r, o) { var dx = Math.max(o.x0 - cx, 0, cx - o.x1), dy = Math.max(o.y0 - cy, 0, cy - o.y1); return dx * dx + dy * dy < r * r; }
@@ -994,6 +1218,7 @@
       var usesAccent = hasBorder || s.tr !== "none" || s.gp !== "none" || s.ls !== "plain";
       if (usesAccent && contrast(A, P) < 1.5 && cdist(A, P) < 90) warn.push("The accent color is too close to the panel color, so the lines won&rsquo;t show. Pick a different accent color.");
       if (s.logo === "brand" && !s.brand) warn.push("Type your boat brand or name to show it in the title plate.");
+      if (s.logo === "custom" && !customArt) warn.push("Choose a logo file to see your own logo on the panel.");
       if (s.holes === "reuse") {
         var hx = hp.map(function (p) { return p.x; }), hy2 = hp.map(function (p) { return p.y; });
         if (Math.min.apply(null, hx) < 0.15 || Math.max.apply(null, hx) > w - 0.15 || Math.min.apply(null, hy2) < 0.15 || Math.max.apply(null, hy2) > h - 0.15)
@@ -1088,7 +1313,8 @@
       setRadio("labpos", th.labels);
       setRadio("bd", th.bd); setRadio("cr", th.cr); setRadio("tr", th.tr); setRadio("gp", th.gp); setRadio("ls", th.ls);
       $("lay").value = th.lay;
-      if (rv("logo", "none") !== "brand") setRadio("logo", th.logo);
+      var cur = rv("logo", "none");
+      if (cur !== "brand" && cur !== "custom") setRadio("logo", th.logo);
     }
 
     /* ---------- render ---------- */
@@ -1116,6 +1342,7 @@
       for (var i = 0; i < thumbs.length; i++) { if (!thumbs[i].dataset.done) { thumbs[i].dataset.done = "1"; thumbs[i].innerHTML = thumbSvg(thumbs[i].getAttribute("data-thumb")); } }
       $("themeNote").textContent = byId(THEMES, s.th).note || "";
       $("brandWrap").hidden = s.logo !== "brand";
+      $("customWrap").hidden = s.logo !== "custom";
       $("labNote").hidden = s.lay !== "column";
       $("simpNote").hidden = !res.simplified;
       $("simpNote").textContent = res.logoDropped ? "The logo was left off and some trim simplified so everything fits this small panel." : "Some trim was simplified automatically so everything fits this panel size.";
@@ -1192,7 +1419,8 @@
       } else lines.push("Mounting holes: NEW holes, we place them");
       lines.push("Design theme: " + byId(THEMES, s.th).name + "; panel pinstripe: " + BORDER_NAMES[s.bd] + "; corners: " + CORNER_NAMES[s.cr] + "; switch trim: " + TRIM_NAMES[s.tr] + "; grouping: " + GROUP_NAMES[s.gp] + "; label style: " + LABSTYLE_NAMES[s.ls] + "; labels: " + (s.lay === "column" ? "beside the switches (single column)" : s.labels === "above" ? "above the switches" : "below the switches"));
       lines.push("Panel color: " + colorOf(s.pc).name + "; accent color: " + colorOf(s.ac).name + "; lettering and logo color: " + colorOf(s.lc).name + "; switch color: " + byId(SWITCH_COLORS, DEFAULT_SWITCH_COLOR).name);
-      lines.push("Logo or icon: " + LOGO_NAMES[s.logo] + (s.logo === "brand" ? " (" + (s.brand || "not typed") + ")" : ""));
+      lines.push("Emblem: " + (LOGO_NAMES[s.logo] || "None") + (s.logo === "brand" ? " (" + (s.brand || "not typed") + ")" : ""));
+      if (s.logo === "custom") lines.push("CUSTOM LOGO UPLOADED: " + (customName || "(no file chosen)") + (customArt ? "; detail " + $("logoDetail").value + ($("logoInvert").checked ? ", inverted" : "") : "; could not be simplified") + ". The customer should email the original file to piferproductions@gmail.com with their name.");
       lines.push("");
       lines.push("Customer: " + $("name").value.trim());
       lines.push("Email: " + $("email").value.trim());
@@ -1243,6 +1471,18 @@
     }).join("");
     function chips(id, name, map) { $("chips-" + id).innerHTML = Object.keys(map).map(function (k) { return '<label><input type="radio" name="' + name + '" value="' + k + '"><span>' + map[k] + "</span></label>"; }).join(""); }
     chips("bd", "bd", BORDER_NAMES); chips("cr", "cr", CORNER_NAMES); chips("tr", "tr", TRIM_NAMES); chips("gp", "gp", GROUP_NAMES); chips("ls", "ls", LABSTYLE_NAMES);
+    $("emblems").innerHTML = EMBLEM_ORDER.map(function (id) {
+      var icon;
+      if (id === "none") icon = '<span class="dz-embnone">&empty;</span>';
+      else if (id === "pifer") icon = '<svg viewBox="' + LOGO_VIEWBOX.join(" ") + '" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="' + LOGO_PATH + '"/></svg>';
+      else if (id === "brand") icon = '<span class="dz-embnone" style="font-size:0.8rem;font-weight:700;letter-spacing:0.05em">ABC</span>';
+      else if (id === "custom") icon = '<span class="dz-embnone">&#8679;</span>';
+      else icon = '<svg viewBox="' + EMBLEMS[id].vb.join(" ") + '" aria-hidden="true">' + EMBLEMS[id].d.split('C"').join('currentColor"') + "</svg>";
+      return '<label><input type="radio" name="logo" value="' + id + '"' + (id === "none" ? "" : "") + '><span class="dz-emb">' + icon + "<b>" + LOGO_NAMES[id] + "</b></span></label>";
+    }).join("");
+    $("logoFile").addEventListener("change", function () { loadLogoFile(this.files && this.files[0]); });
+    $("logoDetail").addEventListener("input", function () { if (customImg) simplifyLogo(); });
+    $("logoInvert").addEventListener("change", function () { if (customImg) simplifyLogo(); });
     function swatches(name, def) {
       return COLORS.map(function (c) {
         return '<label title="' + c.name + '"><input type="radio" name="' + name + '" value="' + c.id + '"' + (c.id === def ? " checked" : "") + '><span class="dz-chip"><i style="background:' + c.hex + '"></i><b class="dz-vh">' + c.name + "</b></span></label>";
