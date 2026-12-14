@@ -7,6 +7,7 @@
   <meta name="description" content="Boat accessories from Pifer in Saginaw, Michigan. Made to order. Custom switch panels starting at $45.">
   <meta name="theme-color" content="#07141a">
   <meta name="color-scheme" content="dark">
+  <meta http-equiv="Cache-Control" content="no-cache">
   <meta property="og:title" content="Boat Accessories — Pifer">
   <meta property="og:description" content="Boat accessories from Pifer in Saginaw, Michigan. Made to order. Custom switch panels starting at $45.">
   <meta property="og:type" content="website">
@@ -17,14 +18,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Outfit:wght@300;400;500&display=swap">
-  <link rel="stylesheet" href="styles.css?v=20261213c">
+  <link rel="stylesheet" href="styles.css?v=20261213d">
 </head>
 <body class="inner">
   <header class="masthead">
     <a class="brand" href="index.html">
       <picture>
-        <source srcset="img/pifer-logo.webp" type="image/webp">
-        <img class="brand-logo" src="img/pifer-logo.png" width="800" height="320" alt="Pifer">
+        <source srcset="img/pifer-logo.webp?v=20261213d" type="image/webp">
+        <img class="brand-logo" src="img/pifer-logo.png?v=20261213d" width="800" height="320" alt="Pifer">
       </picture>
     </a>
     <p class="locale"><span class="locale-theme">Walleye · Great Lakes &amp; Rivers<br></span>Saginaw, Michigan</p>
@@ -34,7 +35,7 @@
         <ul class="nav-list nav-list--drop">
           <li><a href="index.html">Home</a></li>
           <li><a href="bait-trays.html">Bait Trays</a></li>
-          <li><a href="leader-station.html">Leader Station</a></li>
+          <li><a href="fishing-accessories.html">Fishing Accessories</a></li>
           <li><a href="boat-accessories.html" aria-current="page">Boat Accessories</a></li>
           <li><a href="index.html#contact">Contact</a></li>
         </ul>
@@ -42,7 +43,7 @@
       <ul class="nav-list nav-list--bar">
           <li><a href="index.html">Home</a></li>
           <li><a href="bait-trays.html">Bait Trays</a></li>
-          <li><a href="leader-station.html">Leader Station</a></li>
+          <li><a href="fishing-accessories.html">Fishing Accessories</a></li>
           <li><a href="boat-accessories.html" aria-current="page">Boat Accessories</a></li>
           <li><a href="index.html#contact">Contact</a></li>
       </ul>
@@ -51,124 +52,67 @@
 
   <div class="page">
     <main>
-      <header class="item">
+      <header class="item item--compact">
         <p class="kicker">Fishing gear</p>
         <h1><em>Boat Accessories</em></h1>
         <p class="lede">Gear for the boat, made to order in Saginaw, Michigan.</p>
       </header>
 
-      <nav class="jump" aria-label="Boat accessory categories">
-        <a href="#switch-panels">Switch Panels</a>
-        <a href="#mounts">Mounts &amp; Quick Connects</a>
-        <a href="#lighting">Boat Lighting</a>
-        <a href="#storage">Storage &amp; Organizers</a>
-      </nav>
+      <!--
+        CATEGORY TILES
+        Tiles 2-4 are "coming soon" tiles: plain <div>s, not links.
 
-      <!-- 1) SWITCH PANELS: featured category -->
-      <section class="cat cat--featured" id="switch-panels" aria-labelledby="switch-panels-title">
-        <p class="cat__badge">Custom designs available</p>
-        <h2 id="switch-panels-title">Switch Panels</h2>
-        <p class="cat__desc">Custom switch panels to put your boat&rsquo;s switches in one clean, easy-to-reach spot. Built to fit your boat.</p>
-        <p class="cat__desc"><strong>Starting at $45</strong></p>
-        <p><a class="btn" href="index.html#contact">Contact me now</a></p>
+        To turn a coming-soon tile into a linked category page:
+        1. Create the category page (copy switch-panels.html and edit it).
+        2. Replace that tile's <div class="tile tile--soon"> ... </div> with:
 
-        <!--
-          SWITCH PANEL PHOTOS
-          To add a product photo, copy the PHOTO template below and paste it
-          inside <div class="photo-grid" data-photos="switch-panels">.
-          Paste it as plain HTML, not wrapped in a comment.
-          Repeat for each photo. Photos show in a grid: 1 column on phones,
-          2 on tablets, 3 on desktop.
-
-          PHOTO template:
-          <figure class="photo">
+        <a class="tile" href="CATEGORY-PAGE.html">
+          <span class="tile__media">
             <picture>
-              <source srcset="img/YOUR-PHOTO.webp" type="image/webp">
-              <img src="img/YOUR-PHOTO.jpg" width="1200" height="900" alt="Describe the photo" loading="lazy">
+              <source srcset="img/YOUR-PHOTO.webp?v=20261213d" type="image/webp">
+              <img src="img/YOUR-PHOTO.jpg?v=20261213d" width="1400" height="933" alt="Describe the photo">
             </picture>
-            <figcaption>Optional short caption</figcaption>
-          </figure>
+          </span>
+          <span class="tile__name">Category Name</span>
+          <span class="tile__tag">Optional tag</span>
+        </a>
 
-          BEFORE / AFTER
-          Put the before and after photos in
-          <div class="before-after" data-before-after="switch-panels">
-          using this template (side by side on desktop, stacked on phones):
+        3. If there is no photo yet, use <span class="tile__media tile__media--blank"></span>
+           instead of the picture.
+        Add a ?v= date to new image links so phones don't show an old cached copy.
+      -->
+      <div class="tiles">
+        <a class="tile" href="switch-panels.html">
+          <span class="tile__media">
+            <picture>
+              <source srcset="img/switch-panel-7.webp?v=20261213d" type="image/webp">
+              <img src="img/switch-panel-7.jpg?v=20261213d" width="1400" height="933" alt="Black 7-switch panel with red rocker switches and the Pifer fish logo">
+            </picture>
+          </span>
+          <span class="tile__name">Custom Switch Panels</span>
+          <span class="tile__tag tile__tag--gold">From $45</span>
+        </a>
 
-          <figure class="photo">
-            <picture>
-              <source srcset="img/BEFORE.webp" type="image/webp">
-              <img src="img/BEFORE.jpg" width="1200" height="900" alt="Before" loading="lazy">
-            </picture>
-            <figcaption>Before</figcaption>
-          </figure>
-          <figure class="photo">
-            <picture>
-              <source srcset="img/AFTER.webp" type="image/webp">
-              <img src="img/AFTER.jpg" width="1200" height="900" alt="After" loading="lazy">
-            </picture>
-            <figcaption>After</figcaption>
-          </figure>
-
-          Empty grids and the empty before/after slot are hidden automatically,
-          so nothing shows until photos are added. Once photos are in, you can
-          remove the "Coming soon" badge above if you like.
-        -->
-        <div class="photo-grid" data-photos="switch-panels">
-          <figure class="photo">
-            <picture>
-              <source srcset="img/switch-panel-7.webp" type="image/webp">
-              <img src="img/switch-panel-7.jpg" width="1400" height="933" alt="Black textured 7-switch panel with red rocker switches: a LIGHTS row labeled Nav, Anchor, Red, Storage, and a WATER row labeled Bilge, Livewell, Aerator, with the Pifer fish logo at the bottom" loading="lazy">
-            </picture>
-            <figcaption>7-switch panel with lights and water groups.</figcaption>
-          </figure>
+        <div class="tile tile--soon" aria-disabled="true">
+          <span class="tile__media tile__media--blank" aria-hidden="true"></span>
+          <span class="tile__name">Mounts &amp; Quick Connects</span>
+          <span class="tile__tag">Coming soon</span>
         </div>
 
-        <div class="before-after" data-before-after="switch-panels">
-          <figure class="photo">
-            <picture>
-              <source srcset="img/switch-panel-before.webp" type="image/webp">
-              <img src="img/switch-panel-before.jpg" width="1100" height="1210" alt="Before: the boat's original worn black switch panel with three knobs and three toggle switches, labeled Lights, Nav, Anc., Aerator and Bilge" loading="lazy">
-            </picture>
-            <figcaption>Before: the boat&rsquo;s original switch panel.</figcaption>
-          </figure>
-          <figure class="photo">
-            <picture>
-              <source srcset="img/switch-panel-after.webp" type="image/webp">
-              <img src="img/switch-panel-after.jpg" width="1100" height="1210" alt="After: a new black custom panel installed in the same spot, with red rocker switches labeled Nav, Anchor, Red, Storage, Bilge, Livewell and Aerator plus one spare, and LUND ALASKAN at the bottom" loading="lazy">
-            </picture>
-            <figcaption>After: a custom 8-switch panel built for this Lund Alaskan.</figcaption>
-          </figure>
+        <div class="tile tile--soon" aria-disabled="true">
+          <span class="tile__media tile__media--blank" aria-hidden="true"></span>
+          <span class="tile__name">Boat Lighting</span>
+          <span class="tile__tag">Coming soon</span>
         </div>
-      </section>
 
-      <!-- 2) MOUNTS & QUICK CONNECTS -->
-      <section class="cat" id="mounts" aria-labelledby="mounts-title">
-        <h2 id="mounts-title">Mounts &amp; Quick Connects</h2>
-        <p class="cat__badge">Coming soon</p>
-        <p class="cat__desc">Mounts and quick connects for setting up and swapping gear on the boat.</p>
-        <!-- Add photos here later, same PHOTO template as Switch Panels: -->
-        <div class="photo-grid" data-photos="mounts"></div>
-      </section>
+        <div class="tile tile--soon" aria-disabled="true">
+          <span class="tile__media tile__media--blank" aria-hidden="true"></span>
+          <span class="tile__name">Storage &amp; Organizers</span>
+          <span class="tile__tag">Coming soon</span>
+        </div>
+      </div>
 
-      <!-- 3) BOAT LIGHTING -->
-      <section class="cat" id="lighting" aria-labelledby="lighting-title">
-        <h2 id="lighting-title">Boat Lighting</h2>
-        <p class="cat__badge">Coming soon</p>
-        <p class="cat__desc">Lighting accessories for the boat.</p>
-        <!-- Add photos here later, same PHOTO template as Switch Panels: -->
-        <div class="photo-grid" data-photos="lighting"></div>
-      </section>
-
-      <!-- 4) STORAGE & ORGANIZERS -->
-      <section class="cat" id="storage" aria-labelledby="storage-title">
-        <h2 id="storage-title">Storage &amp; Organizers</h2>
-        <p class="cat__badge">Coming soon</p>
-        <p class="cat__desc">Storage and organizers to keep gear tidy and within reach on the boat.</p>
-        <!-- Add photos here later, same PHOTO template as Switch Panels: -->
-        <div class="photo-grid" data-photos="storage"></div>
-      </section>
-
-      <section class="coming" aria-labelledby="coming-title">
+      <section class="coming coming--compact" aria-labelledby="coming-title">
         <p class="signup-lead" id="coming-title">Join the list to hear when new boat accessories are ready.</p>
         <form class="signup" id="signup-form" action="#" method="post" novalidate>
           <label class="visually-hidden" for="signup-email">Email</label>
@@ -182,9 +126,9 @@
         </form>
       </section>
 
-      <section class="made">
-        <img src="img/michigan-made-metal@2x.png"
-             srcset="img/michigan-made-metal.webp 400w, img/michigan-made-metal@2x.png 400w, img/michigan-made-metal.png 1281w"
+      <section class="made made--compact">
+        <img src="img/michigan-made-metal@2x.png?v=20261213d"
+             srcset="img/michigan-made-metal.webp?v=20261213d 400w, img/michigan-made-metal@2x.png?v=20261213d 400w, img/michigan-made-metal.png?v=20261213d 1281w"
              sizes="(max-width: 859px) min(11.5rem, 58vw), 12.5rem"
              width="1281" height="1302" alt="Michigan Made">
       </section>
@@ -261,6 +205,6 @@
       }
     })();
   </script>
-  <script src="nav.js"></script>
+  <script src="nav.js?v=20261213d"></script>
 </body>
 </html>
