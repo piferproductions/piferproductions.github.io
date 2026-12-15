@@ -573,11 +573,10 @@
                 <div class="dz-errbox" data-sec="send"></div>
                 <p class="dz-l" id="swqLbl">Do you want switches included? <span aria-hidden="true">*</span></p>
                 <div class="dz-swq" id="swq" role="radiogroup" aria-labelledby="swqLbl" aria-required="true">
-                  <label><input type="radio" name="swq" value="panel"><span><b>Panel only</b> (I have my own switches)</span></label>
-                  <label><input type="radio" name="swq" value="both"><span><b>Panel + switches</b> (extra cost &mdash; we&rsquo;ll quote it)</span></label>
+                  <label><input type="radio" name="swq" value="panel"><span><b>Panel only</b></span></label>
+                  <label><input type="radio" name="swq" value="both"><span><b>Panel + switches</b></span></label>
                 </div>
                 <p class="dz-swq-err" id="swqErr" role="alert" hidden>Please tell us if you want switches included.</p>
-                <p class="dz-help">Switches are an added cost. If you want them, we&rsquo;ll quote them with your order.</p>
                 <label class="dz-l dz-l--top" for="changes">Changes you&rsquo;d like</label>
                 <textarea id="changes" placeholder="For example: remove the logo, swap the emblem for my name, thicker border, different font on the headers&hellip;"></textarea>
                 <p class="dz-help">Tell us anything you&rsquo;d like changed from what the preview shows. We&rsquo;ll go over it with you before we make your panel.</p>
@@ -2555,7 +2554,7 @@
     }
 
     function swqVal() { var e = document.querySelector("input[name='swq']:checked"); return e ? e.value : ""; }
-    function swqText() { var v = swqVal(); return v === "panel" ? "Panel only (customer has their own switches)" : v === "both" ? "Panel + switches (extra cost, to be quoted with the order)" : "not answered"; }
+    function swqText() { var v = swqVal(); return v === "panel" ? "Panel only" : v === "both" ? "Panel + switches" : "not answered"; }
     function status(kind, text) { var el = $("status"); el.hidden = false; el.className = "dz-status is-" + kind; el.textContent = text; }
 
     var emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
