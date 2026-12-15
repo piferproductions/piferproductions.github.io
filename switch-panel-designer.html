@@ -83,6 +83,14 @@
     .dz-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem; }
     .dz-help { margin: 0.4rem 0 0; font-size: 0.85rem; font-weight: 300; color: var(--ivory-mute); line-height: 1.45; }
     .dz-chips { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+    .dz-swq { display: grid; gap: 0.5rem; margin: 0.2rem 0 0.5rem; }
+    .dz-swq label { position: relative; display: block; cursor: pointer; }
+    .dz-swq input { position: absolute; opacity: 0; pointer-events: none; }
+    .dz-swq span { display: block; padding: 0.7rem 0.85rem; border: 1px solid var(--line); border-radius: 8px; color: var(--ivory-dim); line-height: 1.35; }
+    .dz-swq input:checked + span { border-color: var(--gold); background: var(--gold-soft); color: var(--ivory); }
+    .dz-swq input:focus-visible + span { outline: 1px dotted var(--ivory); outline-offset: 2px; }
+    .dz-swq.is-bad span { border-color: #d9534f; }
+    .dz-swq-err { color: #f08a86; margin: 0.2rem 0 0.4rem; }
     .dz-chips label { position: relative; cursor: pointer; }
     .dz-chips input { position: absolute; opacity: 0; pointer-events: none; }
     .dz-chips span { display: inline-block; padding: 0.5rem 0.8rem; border: 1px solid var(--line); border-radius: 999px; font-size: 0.92rem; color: var(--ivory-dim); }
@@ -563,7 +571,14 @@
               <h3 class="acc-t"><button type="button" class="acc-h" aria-expanded="false" aria-controls="accb-send"><span class="acc-n">9</span><span class="acc-name">Changes &amp; send</span><span class="acc-sum" id="sum-send"></span><span class="acc-chev" aria-hidden="true"></span></button></h3>
               <div class="acc-b" id="accb-send" hidden>
                 <div class="dz-errbox" data-sec="send"></div>
-                <label class="dz-l" for="changes">Changes you&rsquo;d like</label>
+                <p class="dz-l" id="swqLbl">Do you want switches included? <span aria-hidden="true">*</span></p>
+                <div class="dz-swq" id="swq" role="radiogroup" aria-labelledby="swqLbl" aria-required="true">
+                  <label><input type="radio" name="swq" value="panel"><span><b>Panel only</b> (I have my own switches)</span></label>
+                  <label><input type="radio" name="swq" value="both"><span><b>Panel + switches</b> (extra cost &mdash; we&rsquo;ll quote it)</span></label>
+                </div>
+                <p class="dz-swq-err" id="swqErr" role="alert" hidden>Please tell us if you want switches included.</p>
+                <p class="dz-help">Switches are an added cost. If you want them, we&rsquo;ll quote them with your order.</p>
+                <label class="dz-l dz-l--top" for="changes">Changes you&rsquo;d like</label>
                 <textarea id="changes" placeholder="For example: remove the logo, swap the emblem for my name, thicker border, different font on the headers&hellip;"></textarea>
                 <p class="dz-help">Tell us anything you&rsquo;d like changed from what the preview shows. We&rsquo;ll go over it with you before we make your panel.</p>
                 <label class="dz-l" for="notes">Notes</label>
@@ -2458,7 +2473,7 @@
     function snapshot() {
       var s = readState();
       return { v: 1, p: s.p, w: s.w, h: s.h, n: s.n, lay: s.lay, st: s.st, title: s.title, lab: s.lab.slice(0, s.n), rh: s.rh,
-               holes: s.holes, hc: s.hc, hh: s.hh, hv: s.hv, hox: s.hox, hoy: s.hoy, th: s.th, pc: s.pc, bc: s.bc, tc: s.tc, hdc: s.hdc, slc: s.slc, ec: s.ec, logo: s.logo, brand: s.brand, bd: s.bd, cr: s.cr, tr: s.tr, gp: s.gp, ls: s.ls, ft: s.ft, hd: s.hd, labels: s.labels, split: s.split, pt: s.pt, lm: s.lm, sy: s.sy, mt: s.mt ? 1 : 0, tr2: s.tr2, hd2: s.hd2, fdp: $("fdia").value, fcv: $("fcv").value, fcu: $("fcu").value };
+               holes: s.holes, hc: s.hc, hh: s.hh, hv: s.hv, hox: s.hox, hoy: s.hoy, th: s.th, pc: s.pc, bc: s.bc, tc: s.tc, hdc: s.hdc, slc: s.slc, ec: s.ec, logo: s.logo, brand: s.brand, bd: s.bd, cr: s.cr, tr: s.tr, gp: s.gp, ls: s.ls, ft: s.ft, hd: s.hd, labels: s.labels, split: s.split, pt: s.pt, lm: s.lm, sy: s.sy, mt: s.mt ? 1 : 0, tr2: s.tr2, hd2: s.hd2, fdp: $("fdia").value, fcv: $("fcv").value, fcu: $("fcu").value, swq: swqVal() };
     }
     function encode(o) { return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); }
     function decode(t) { t = t.replace(/-/g, "+").replace(/_/g, "/"); while (t.length % 4) t += "="; return JSON.parse(decodeURIComponent(escape(atob(t)))); }
@@ -2497,6 +2512,7 @@
       if (d.pt) { setRadio('pt', d.pt); applyPtDefs(d.pt); }
       if (d.lm) setRadio('lm', d.lm);
       symbols = (d.sy || []).slice();
+      if (d.swq) setRadio("swq", d.swq);
       if (d.mt === 0) { $("mt").checked = false; if (d.tr2) setRadio("tr2", d.tr2); if (d.hd2) setRadio("hd2", d.hd2); }
       fillSplit();
       if (d.split) { $("split").value = String(d.split); if ($("split").selectedIndex < 0) $("split").value = "0"; }
@@ -2529,6 +2545,7 @@
       lines.push("Email: " + $("email").value.trim());
       if ($("phone").value.trim()) lines.push("Phone: " + $("phone").value.trim());
       if ($("boat").value.trim()) lines.push(PT[s.pt].veh + ": " + $("boat").value.trim());
+      lines.push("Switches included? " + swqText());
       if ($("changes").value.trim()) { lines.push("CHANGES REQUESTED: " + $("changes").value.trim()); }
       if ($("notes").value.trim()) { lines.push("Notes: " + $("notes").value.trim()); }
       lines.push("");
@@ -2537,6 +2554,8 @@
       return lines.join("\n");
     }
 
+    function swqVal() { var e = document.querySelector("input[name='swq']:checked"); return e ? e.value : ""; }
+    function swqText() { var v = swqVal(); return v === "panel" ? "Panel only (customer has their own switches)" : v === "both" ? "Panel + switches (extra cost, to be quoted with the order)" : "not answered"; }
     function status(kind, text) { var el = $("status"); el.hidden = false; el.className = "dz-status is-" + kind; el.textContent = text; }
 
     var emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -2548,6 +2567,13 @@
       $("email").setAttribute("aria-invalid", emailRe.test(email) ? "false" : "true");
       if (!name || !emailRe.test(email)) { status("error", !name ? "Please enter your name." : "Please enter a valid email."); (name ? $("email") : $("name")).focus(); return; }
       if (issues.length) { status("error", "Fix " + issues.length + " issue" + (issues.length === 1 ? "" : "s") + " before sending."); return; }
+      if (!swqVal()) {
+        $("swqErr").hidden = false; $("swq").classList.add("is-bad");
+        status("error", "Please tell us if you want switches included.");
+        var sa = document.getElementById("acc-send"); if (!sa.classList.contains("is-open")) toggleAcc(sa);
+        $("swq").scrollIntoView({ block: "center" });
+        return;
+      }
       var s = readState(), res = buildSvg(s, "m", {});
       var msg = summary(s, res);
       var btn = $("send"); sendingNow = true; btn.disabled = true; btn.textContent = "Sending…";
@@ -2811,7 +2837,7 @@
       set("col", "", PARTS.map(function (pt) { return '<i style="background:' + colorOf(s[pt.k]).hex + '"></i>'; }).join("") + " " + esc(colorOf(s.pc).name) + " panel");
       set("emb", LOGO_NAMES[s.logo] + (s.logo === "brand" && s.brand ? " \u00b7 " + s.brand : ""));
       set("info", $("name").value.trim() ? $("name").value.trim() : "Not filled in yet");
-      set("send", issues.length ? "Fix " + issues.length + " issue" + (issues.length === 1 ? "" : "s") + " first" : ($("changes").value.trim() ? "Changes added" : "Ready to send"));
+      set("send", issues.length ? "Fix " + issues.length + " issue" + (issues.length === 1 ? "" : "s") + " first" : (swqVal() ? (swqVal() === "panel" ? "Panel only" : "Panel + switches") : "Switches question not answered"));
     }
 
     /* ---------- tile pickers ---------- */
@@ -2970,6 +2996,7 @@
       if (t.id === "mt" && t.checked) { setRadio("tr2", rv("tr", "none")); setRadio("hd2", rv("hd", "lines")); }
       if (t.id === "preset") { var p = byId(PRESETS, t.value); if (!p.custom && p.n) { var oldN = labels.length; $("count").value = p.n; fillNewLabels(0, p.n); $("split").value = "0"; fillSplit(); } }
       if (t.id === "count") { fillNewLabels(0, parseInt($("count").value, 10) || 1); fillSplit(); }
+      if (t.name === "swq") { $("swqErr").hidden = true; $("swq").classList.remove("is-bad"); }
       render(false);
     });
     $("dz-form").addEventListener("input", function (e) {
